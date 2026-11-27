@@ -1,0 +1,14 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --watch",
+        "build": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --minify"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.3.5",
+        "daisyui": "^5.8.2",
+        "tailwindcss": "^4.3.5"
+    }
+}
