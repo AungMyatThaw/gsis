@@ -1,6 +1,6 @@
 
 @import "tailwindcss";
-
+@import "@tabler/icons-webfont/dist/tabler-icons.min.css";
 @plugin "daisyui";
 
 @plugin "daisyui/theme" {

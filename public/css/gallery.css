@@ -1,22 +1,28 @@
-/* Gallery image container */
+/* Gallery figure */
 .image-container {
     width: 100%;
-    height: 260px;
+    height: 180px;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
 }
 
-/* Gallery images */
+
+/* Gallery image */
 .image-container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    margin: 0;
+    padding: 0;
+    border-radius: 6px;
     transition: transform 0.5s ease;
 }
 
-/* Hover zoom effect */
+/* Hover effect */
 .image-container:hover img {
-    transform: scale(1.08);
+    transform: scale(1.05);
 }
 
 /* Lightbox image animation */

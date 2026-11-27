@@ -21,9 +21,7 @@
                 {{-- Office Address --}}
                 <div class="flex items-start gap-3">
                     <div class="flex items-center justify-center w-10 h-10 shrink-0 rounded-lg border border-base-content">
-                        <img src="{{ asset('assets/icons/home.svg') }}"
-                            class="w-5 h-5"
-                            alt="Location">
+                        <i class="ti ti-map-pin"></i>
                     </div>
 
                     <div>
@@ -37,9 +35,7 @@
                 {{-- Phone --}}
                 <div class="flex items-start gap-3">
                     <div class="flex items-center justify-center w-10 h-10 shrink-0 rounded-lg border border-base-content">
-                        <img src="{{ asset('assets/icons/phone.svg') }}"
-                            class="w-5 h-5"
-                            alt="Phone">
+                        <i class="ti ti-phone"></i>
                     </div>
 
                     <div>
@@ -53,9 +49,7 @@
                 {{-- Email --}}
                 <div class="flex items-start gap-3">
                     <div class="flex items-center justify-center w-10 h-10 shrink-0 rounded-lg border border-base-content">
-                        <img src="{{ asset('assets/icons/mail.svg') }}"
-                            class="w-5 h-5"
-                            alt="Email">
+                        <i class="ti ti-mail"></i>
                     </div>
 
                     <div>

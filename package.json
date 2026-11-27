@@ -12,6 +12,7 @@
         "tailwindcss": "^4.3.5"
     },
     "dependencies": {
-        "@tabler/icons": "^3.53.0"
+        "@tabler/icons": "^3.53.0",
+        "@tabler/icons-webfont": "^3.53.0"
     }
 }

@@ -22,7 +22,7 @@
     ];
 @endphp
 
-<div class="container mx-auto px-6 py-10">
+<div class="container mx-auto px-8 md:px-16 lg:px-32 py-10">
 
     {{-- Gallery heading --}}
     <div class="mb-8">
@@ -43,23 +43,23 @@
             <div class="card bg-base-100 border border-base-200
                         shadow-sm hover:shadow-xl
                         transition-all duration-300
-                        hover:-translate-y-1 overflow-hidden">
+                        overflow-hidden rounded-lg">
 
                 <figure class="image-container cursor-pointer">
                     <img
                         src="{{ asset($image['path']) }}"
                         alt="{{ $image['title'] }}"
-                        class="w-full h-64 object-cover"
                     >
                 </figure>
 
-                <div class="card-body p-5">
+                <div class="card-body gap-1">
 
-                    <h2 class="card-title text-lg font-semibold">
+                    <h3 class="card-title text-md font-quicksand">
                         {{ $image['title'] }}
-                    </h2>
+                    </h3>
 
-                    <p class="text-sm text-base-content/60">
+                    <p class="text-sm text-base-content/60 font-quicksand 
+                              ">
                         {{ $image['date'] }}
                     </p>
 
@@ -90,6 +90,10 @@
 
             <button class="join-item btn btn-outline">
                 3
+            </button>
+
+            <button class="join-item btn btn-outline">
+                ...
             </button>
 
             <button class="join-item btn btn-outline">
@@ -141,7 +145,7 @@
     <span id="lightbox-counter"
         class="absolute bottom-6 left-1/2
                -translate-x-1/2
-               text-white text-sm font-semibold
+               text-white text-sm font-quicksand
                bg-black/60 px-5 py-2 rounded-full">
         1 / 9
     </span>
