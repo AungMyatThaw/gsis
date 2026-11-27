@@ -6,10 +6,12 @@
     <title>@yield('title') | GSIS</title>
 
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    @yield('styles')
 </head>
 <body>
 
     @yield('content')
-
+    @yield('scripts')
+</body>
 </body>
 </html>
