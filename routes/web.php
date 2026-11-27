@@ -9,3 +9,11 @@ Route::get('/', function () {
 Route::get('/gallery', function () {
     return view('pages.gallery');
 });
+
+Route::get('/receptions', function () {
+    return view('pages.receptions');
+});
+
+Route::get('/primary/overview', function () {
+    return view('pages.primary.overview');
+});
