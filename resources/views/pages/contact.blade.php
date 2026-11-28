@@ -72,7 +72,7 @@
         {{-- Right: map --}}
         <div class="rounded-xl overflow-hidden border border-base-300 min-h-[320px]">
             <iframe
-                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d543725.0705940532!2d128.0238614!3d26.6673572!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x36f2fd866f5ea365%3A0x6d966918794f0ce8!2sNanbu%20County%2C%20Nanchong%2C%20Sichuan%2C%20China!5e1!3m2!1sen!2snl!4v1795763196293!5m2!1sen!2snl"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d348142.114780858!2d96.01676559540176!3d16.83907673074682!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c1949e223e196b%3A0x56fbd271f8080bb4!2sYangon%2C%20Myanmar%20(Burma)!5e1!3m2!1sen!2snl!4v1795770680970!5m2!1sen!2snl"
                 class="w-full h-full min-h-[320px] border-0"
                 allowfullscreen=""
                 loading="lazy"

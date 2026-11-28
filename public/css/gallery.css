@@ -1,12 +1,19 @@
 /* Gallery figure */
 .image-container {
     width: 100%;
-    height: 180px;
+    height: 220px;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    overflow: visible;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.image-container:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+    z-index: 10;
+}
 
 /* Gallery image */
 .image-container img {
@@ -17,13 +24,10 @@
     margin: 0;
     padding: 0;
     border-radius: 6px;
-    transition: transform 0.5s ease;
+
 }
 
-/* Hover effect */
-.image-container:hover img {
-    transform: scale(1.05);
-}
+
 
 /* Lightbox image animation */
 #lightbox-img {

@@ -8,20 +8,6 @@
 
 @section('content')
 
-@php
-    $galleryImages = [
-        ['path' => 'images/gallery/image1.jpeg', 'title' => 'Planting Day', 'date' => '2024'],
-        ['path' => 'images/gallery/image2.jpeg', 'title' => 'Graduation and Prize giving', 'date' => '2025'],
-        ['path' => 'images/gallery/image3.jpeg', 'title' => 'Graduation and Prize giving', 'date' => '2024'],
-        ['path' => 'images/gallery/image4.jpeg', 'title' => 'Water Festival (Thingyan)', 'date' => '2024'],
-        ['path' => 'images/gallery/image5.jpeg', 'title' => 'Christmas', 'date' => '2025'],
-        ['path' => 'images/gallery/image6.jpeg', 'title' => 'Excursion', 'date' => '2026'],
-        ['path' => 'images/gallery/image7.jpeg', 'title' => 'Emergency Drill', 'date' => '2026'],
-        ['path' => 'images/gallery/image8.jpeg', 'title' => 'Graduation and Prize giving', 'date' => '2026'],
-        ['path' => 'images/gallery/image9.jpeg', 'title' => 'Dance', 'date' => '2026'],
-    ];
-@endphp
-
 <div class="container mx-auto px-8 md:px-16 lg:px-32 py-10">
 
     {{-- Gallery heading --}}
@@ -38,34 +24,19 @@
     {{-- Gallery grid --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        @foreach($galleryImages as $image)
+        @foreach ($images as $image)
 
-            <div class="card bg-base-100 border border-base-200
-                        shadow-sm hover:shadow-xl
-                        transition-all duration-300
-                        overflow-hidden rounded-lg">
+            <x-gallery-card :image="$image">
 
-                <figure class="image-container cursor-pointer">
-                    <img
-                        src="{{ asset($image['path']) }}"
-                        alt="{{ $image['title'] }}"
-                    >
-                </figure>
+                <h2 class="card-title text-md font-quicksand">
+                    {{ $image['title'] }}
+                </h2>
 
-                <div class="card-body gap-1">
+                <p class="text-sm text-base-content/60 font-quicksand">
+                    {{ $image['date'] }}
+                </p>
 
-                    <h3 class="card-title text-md font-quicksand">
-                        {{ $image['title'] }}
-                    </h3>
-
-                    <p class="text-sm text-base-content/60 font-quicksand 
-                              ">
-                        {{ $image['date'] }}
-                    </p>
-
-                </div>
-
-            </div>
+            </x-gallery-card>
 
         @endforeach
 
