@@ -2,8 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GalleryController;
-
-
+use App\Http\Controllers\ProgramController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -16,7 +15,12 @@ Route::get('/gallery', function () {
 Route::get('/gallery', [GalleryController::class, 'index'])
     ->name('gallery');
 
-
 Route::get('/contact', function () {
     return view('pages.contact');
 });
+
+Route::get('/programs/{program}/overview', [ProgramController::class, 'overview'])
+    ->whereIn('program', ['receptions', 'primary', 'secondary']);
+
+Route::get('/programs/{program}/curriculum', [ProgramController::class, 'curriculum'])
+    ->whereIn('program', ['receptions', 'primary', 'secondary']);
