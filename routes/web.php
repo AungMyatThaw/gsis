@@ -24,3 +24,6 @@ Route::get('/programs/{program}/overview', [ProgramController::class, 'overview'
 
 Route::get('/programs/{program}/curriculum', [ProgramController::class, 'curriculum'])
     ->whereIn('program', ['receptions', 'primary', 'secondary']);
+
+Route::get('/programs/{program}/principal-message', [ProgramController::class, 'principalMessage'])
+    ->whereIn('program', ['receptions', 'primary', 'secondary']);

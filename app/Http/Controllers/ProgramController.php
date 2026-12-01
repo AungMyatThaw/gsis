@@ -14,17 +14,26 @@ class ProgramController extends Controller
         return $this->render($program, 'curriculum');
     }
 
+    public function principalMessage(string $program)
+    {
+        return $this->render($program, 'principal-message');
+    }
+
     private function render(string $slug, string $page)
     {
         $data = $this->getProgram($slug);
+
+        $titles = [
+            'overview' => $data['name'] . ' Overview',
+            'curriculum' => $data['name'] . ' Curriculum',
+            'principal-message' => $data['name'] . ' Principal Message'
+        ];
 
         return view('pages.programs.show', [
             'slug'     => $slug,
             'name'     => $data['name'],
             'page'     => $page,
-            'title'    => $page === 'curriculum'
-                            ? $data['name'] . ' Curriculum'
-                            : $data['name'] . ' Overview',
+            'title'    => $titles[$page] ?? $data['name'],
             'sections' => $data[$page],
         ]);
     }
@@ -38,97 +47,97 @@ class ProgramController extends Controller
             'receptions' => [
                 'name' => 'Receptions',
                 'overview' => [
-                    [   
+                    [
                         'title' =>  'Pearson Edexcel iPrimary Early Years Curriculum',
                     ],
-                            'children' => [
-                                'title' => 'A Strong Foundation for Lifelong Learning',
-                                'paragraphs' => [
-                                    'At Global Stars International School (GSIS), we believe that every child deserves an engaging and meaningful educational experience that builds knowledge, confidence, curiosity and a love of learning.',
-                                    "Our Early Years programme follows Pearson's curriculum framework and structured lesson-planning approach, providing children with carefully planned learning experiences across English, Mathematics and World Around Us.",
-                                    'Through guided instruction, practical activities, exploration, discussion and purposeful play, children develop essential knowledge and skills while building a strong foundation for their future education.',
-                                ],
+                    'children' => [
+                        'title' => 'A Strong Foundation for Lifelong Learning',
+                        'paragraphs' => [
+                            'At Global Stars International School (GSIS), we believe that every child deserves an engaging and meaningful educational experience that builds knowledge, confidence, curiosity and a love of learning.',
+                            "Our Early Years programme follows Pearson's curriculum framework and structured lesson-planning approach, providing children with carefully planned learning experiences across English, Mathematics and World Around Us.",
+                            'Through guided instruction, practical activities, exploration, discussion and purposeful play, children develop essential knowledge and skills while building a strong foundation for their future education.',
                         ],
                     ],
-                
+                ],
+
                 'curriculum' => [
                     [
-                    'title' => '1. Our Pearson Curriculum',
-                    'paragraphs' => [    
-                                    'Our Early Years curriculum is organised around three key learning areas.',
-                                    ],
-                    'children' => [
-                    [
-                        'title' => '1. English',
+                        'title' => '1. Our Pearson Curriculum',
                         'paragraphs' => [
-                            'Building strong foundations in language, communication, early reading and writing.',
-                            'Children develop their English skills through:',
-                        
+                            'Our Early Years curriculum is organised around three key learning areas.',
+                        ],
+                        'children' => [
+                            [
+                                'title' => '1. English',
+                                'paragraphs' => [
+                                    'Building strong foundations in language, communication, early reading and writing.',
+                                    'Children develop their English skills through:',
+
+                                    ['list' => [
+                                        'Listening and speaking activities',
+                                        'Vocabulary development',
+                                        'Letter recognition and phonics',
+                                        'Letter names and sounds',
+                                        'Early reading and book handling',
+                                        'Handwriting and letter formation',
+                                    ]],
+                                ]
+                            ],
+
+                            [
+                                'title' => '2. Mathematics',
+                                'paragraphs' => [
+                                    'Developing early mathematical understanding through practical experiences and problem-solving.',
+                                    'Children explore:',
+                                    ['list' => [
+                                        'Counting and number recognition',
+                                        'Comparing quantities',
+                                        'More and fewer',
+                                        'Sorting and grouping',
+                                        'Representing numbers',
+                                        'Mathematical vocabulary and reasoning',
+                                    ]],
+                                ],
+                            ],
+                            [
+                                'title' => '3. World Around Us (WAU)',
+                                'paragraphs' => [
+                                    'Helping children understand themselves, their surroundings and the world they live in.',
+                                    'Children explore:',
+                                    ['list' => [
+                                        'Personal health and wellbeing',
+                                        'Hygiene and cleanliness',
+                                        'Healthy habits and nutrition',
+                                        'Physical activity and movement',
+                                        'Nature and the environment',
+                                        'Everyday experiences and real-life situations',
+                                    ]],
+                                ],
+                            ],
+                        ],
+                    ],
+                    [
+                        'title' => '2. How We Teach and Learn',
+                        'paragraphs' => [
+                            'We follow a structured approach to lesson planning, with each unit organised around clear learning objectives.',
+                            'Our lessons are designed to build on children\'s prior knowledge and gradually introduce new concepts and skills.',
+                            'Our learning process includes:',
                             ['list' => [
-                                'Listening and speaking activities',
-                                'Vocabulary development',
-                                'Letter recognition and phonics',
-                                'Letter names and sounds',
-                                'Early reading and book handling',
-                                'Handwriting and letter formation',
-                            ]],
-                        ]
-                    ],
-                    
-                        [
-                            'title' => '2. Mathematics',
-                            'paragraphs' => [
-                                'Developing early mathematical understanding through practical experiences and problem-solving.',
-                                'Children explore:',
-                                ['list' => [
-                                    'Counting and number recognition',
-                                    'Comparing quantities',
-                                    'More and fewer',
-                                    'Sorting and grouping',
-                                    'Representing numbers',
-                                    'Mathematical vocabulary and reasoning',
-                                ]],
-                            ],
-                        ],
-                        [
-                            'title' => '3. World Around Us (WAU)',
-                            'paragraphs' => [
-                                'Helping children understand themselves, their surroundings and the world they live in.',
-                                'Children explore:',
-                                ['list' => [
-                                    'Personal health and wellbeing',
-                                    'Hygiene and cleanliness',
-                                    'Healthy habits and nutrition',
-                                    'Physical activity and movement',
-                                    'Nature and the environment',
-                                    'Everyday experiences and real-life situations',
-                                ]],
-                            ],
+                                'Introduction to Learning: Teachers introduce topics, key vocabulary and new concepts.',
+                                'Guided Instruction: Teachers demonstrate, explain and model the skills children are expected to develop.',
+                                'Practical Activities: Children explore concepts through hands-on tasks, games and classroom activities.',
+                                'Discussion and Interaction: Teachers encourage children to answer questions, communicate ideas and explain their thinking.',
+                                'Plenary and Review: Children revisit important learning points and demonstrate their understanding.',
+                            ], 'style' => 'check'],
                         ],
                     ],
-                    ],
-                        [
-                            'title' => '2. How We Teach and Learn',
-                            'paragraphs' => [
-                                'We follow a structured approach to lesson planning, with each unit organised around clear learning objectives.',
-                                'Our lessons are designed to build on children\'s prior knowledge and gradually introduce new concepts and skills.',
-                                'Our learning process includes:',
-                                ['list' => [
-                                    'Introduction to Learning: Teachers introduce topics, key vocabulary and new concepts.',
-                                    'Guided Instruction: Teachers demonstrate, explain and model the skills children are expected to develop.',
-                                    'Practical Activities: Children explore concepts through hands-on tasks, games and classroom activities.',
-                                    'Discussion and Interaction: Teachers encourage children to answer questions, communicate ideas and explain their thinking.',
-                                    'Plenary and Review: Children revisit important learning points and demonstrate their understanding.',
-                                ], 'style' => 'check'],
-                            ],
+                    [
+                        'title' => '3. Learning Through Practical Experiences',
+                        'paragraphs' => [
+                            'We believe children understand concepts more effectively when they have opportunities to explore and practise what they learn.',
+                            'Our Pearson lesson plans incorporate a variety of meaningful classroom experiences.',
                         ],
-                        [
-                            'title' => '3. Learning Through Practical Experiences',
-                            'paragraphs' => [
-                                'We believe children understand concepts more effectively when they have opportunities to explore and practise what they learn.',
-                                'Our Pearson lesson plans incorporate a variety of meaningful classroom experiences.',
-                            ],
-                            'children' => [
+                        'children' => [
                             [
                                 'title' => 'English Activities',
                                 'paragraphs' => [
@@ -178,25 +187,41 @@ class ProgramController extends Controller
                     ],
                     [
                         'title' => '5. Assessment and Learning Progress',
-                        'paragraphs' => [ 
+                        'paragraphs' => [
                             'At GSIS, we recognise that every child develops at their own pace.',
                             "Teachers observe children's learning throughtout lessons and activities to understand their progress and indentify areas where additional support or further challenges may be appropriate.",
                             'We focus on:',
-                        
-                        [
-                            'list' => [
-                                'Understanding of key concepts and vocabulary.',
-                                'Participation in classroom activities.',
-                                'Ability to respond to questions.',
-                                'Deveopment of subject-specific skills.',
-                                'Application of previously learned knowledge.',
-                                'Progress towards the intended learning objectives.'
-                            ]
-                        ],
-                        
-                        
+
+                            [
+                                'list' => [
+                                    'Understanding of key concepts and vocabulary.',
+                                    'Participation in classroom activities.',
+                                    'Ability to respond to questions.',
+                                    'Deveopment of subject-specific skills.',
+                                    'Application of previously learned knowledge.',
+                                    'Progress towards the intended learning objectives.'
+                                ]
+                            ],
+
+
                             "These observations help teachers plan appropriate learning experiences and support children's continued development.",
                         ],
+                    ],
+                ],
+                'principal-message' => [
+                    'title' => 'Early Years Foundation Stage',
+                    'paragraph' => [
+                        "At Global Stars International School (GSIS), we believe that a child's first experiences of school play an important role in shaping their attitude towards learning and their development in the years ahead. We provide a safe, caring and stimulating environment where young children feel welcomed, valued and confident as they begin their educational journey.",
+                        "As an officially affiliated Pearson school, GSIS follows the Pearson curriculum and uses Pearson's teaching programmes, lesson plans and assessment materials to ensure a structured and consistent approach to learning. Our Early Years programme provides children with a strong foundation in English, Mathematics and their understanding of the world, while supporting their overall development through a variety of meaningful learning experiences.
+                        Our approach to teaching recognises that young children learn through both guided instruction and active exploration. Through a combination of structured classroom activities, play-based learning, practical experiences and creative activities, children are encouraged to ask  questions, investigate, communicate their ideas and develop an understanding of the world around them. Our teachers carefully plan and guide learning activities to suit children's different stages of development, interests and abilities.
+                        ",
+                        "We place equal importance on children's personal, social and emotional development. Alongside developing early literacy, numeracy and communication skills, we encourage independence, confidence, creativity, cooperation and positive relationships with others. Good habits, respect, responsibility and kindness are also encouraged as part of everyday school life.
+                        At GSIS, we recognise that every child develops at their own pace. Our teachers observe children's progress, identify their learning needs and provide appropriate guidance and encouragement to help them move forward. We aim to create an inclusive learning environment in which every child has opportunities to participate, explore and achieve.
+                        ",
+                        "We understand that the Early Years are an important foundation for lifelong learning. Our aim is not only to prepare children academically for Primary education but also to help them become curious, confident and responsible young learners who are ready to take on new challenges.
+                        We also believe that children's development is best supported when parents and teachers work together. We value open communication and a close partnership with families to ensure that every child receives the care, guidance and encouragement needed throughout their early learning journey.
+                        ",
+                        "At Global Stars International School, we are committed to helping every child build a strong foundation for a bright future. We look forward to welcoming you and your child to our GSIS family.",
                     ],
                 ],
             ],
@@ -271,8 +296,8 @@ class ProgramController extends Controller
                             'By nurturing knowledge, essential skills, confidence and responsibility, we support students as they grow into knowledgeable, capable and well-rounded individuals.',
                         ],
 
-                    
-                ]
+
+                    ]
 
                 ],
                 'curriculum' => [
@@ -288,9 +313,11 @@ class ProgramController extends Controller
                         'children' => [
                             [
                                 'title' => 'English',
-                                'paragraphs' => [   'English is an essential part of learning across the curriculum. The Pearson Edexcel iPrimary English curriculum is designed specifically for students whose first language is not English and who study most of their subjects in English.', 
-                                                    'It combines approaches from first-language English teaching with English as an Additional Language (EAL) progression, scaffolding and support.', 
-                                                    'Through English, students develop their language skills and become better prepared to communicate effectively and continue their studies in English.'],
+                                'paragraphs' => [
+                                    'English is an essential part of learning across the curriculum. The Pearson Edexcel iPrimary English curriculum is designed specifically for students whose first language is not English and who study most of their subjects in English.',
+                                    'It combines approaches from first-language English teaching with English as an Additional Language (EAL) progression, scaffolding and support.',
+                                    'Through English, students develop their language skills and become better prepared to communicate effectively and continue their studies in English.'
+                                ],
                             ],
                             [
                                 'title' => 'Mathematics',
@@ -298,23 +325,29 @@ class ProgramController extends Controller
                             ],
                             [
                                 'title' => 'Science',
-                                'paragraphs' => [   'Science encourages students to explore the world around them, ask questions and develop an understanding of scientific ideas.',
-                                                    'The Pearson Edexcel iPrimary Science curriculum places a strong emphasis on scientific enquiry and enquiry-based learning. Its content is based on the English National Curriculum (2014), with international learners in mind.',
-                                                    'Through Science, students are encouraged to develop curiosity, investigate questions and build their scientific understanding.']
+                                'paragraphs' => [
+                                    'Science encourages students to explore the world around them, ask questions and develop an understanding of scientific ideas.',
+                                    'The Pearson Edexcel iPrimary Science curriculum places a strong emphasis on scientific enquiry and enquiry-based learning. Its content is based on the English National Curriculum (2014), with international learners in mind.',
+                                    'Through Science, students are encouraged to develop curiosity, investigate questions and build their scientific understanding.'
+                                ]
                             ],
                             [
                                 'title' => 'Computing',
-                                'paragraphs' => [   'Computing helps students understand the fundamental principles and concepts of computer science and information technology.',
-                                                    'The Pearson Edexcel iPrimary Computing programme aims to develop students as responsible, confident and creative users of information and communication technology.',
-                                                    'It also supports the development of knowledge and skills that can prepare students for further study and an increasingly digital world.']
+                                'paragraphs' => [
+                                    'Computing helps students understand the fundamental principles and concepts of computer science and information technology.',
+                                    'The Pearson Edexcel iPrimary Computing programme aims to develop students as responsible, confident and creative users of information and communication technology.',
+                                    'It also supports the development of knowledge and skills that can prepare students for further study and an increasingly digital world.'
+                                ]
                             ],
                             [
                                 'title' => 'Global Citizenship',
-                                'paragraphs' => [   'Global Citizenship encourages students to understand the wider world and consider different perspectives.',
-                                                    'The Pearson Edexcel Global Citizenship programme is designed to encourage discussion, collaboration and critical thinking about a wide range of global issues. It presents thought-provoking topics in a sensitive way and encourages students to consider different viewpoints.',
-                                                    'Through this subject, students develop transferable skills and broaden their understanding of the world around them.' ]
+                                'paragraphs' => [
+                                    'Global Citizenship encourages students to understand the wider world and consider different perspectives.',
+                                    'The Pearson Edexcel Global Citizenship programme is designed to encourage discussion, collaboration and critical thinking about a wide range of global issues. It presents thought-provoking topics in a sensitive way and encourages students to consider different viewpoints.',
+                                    'Through this subject, students develop transferable skills and broaden their understanding of the world around them.'
+                                ]
                             ],
-                        
+
                         ],
                     ],
                     [
@@ -378,10 +411,10 @@ class ProgramController extends Controller
             'secondary' => [
                 'name' => 'Secondary',
                 'overview' => [
-                    [   
+                    [
                         'title' => 'SECONDARY SCHOOL OVERVIEW & KEY STAGES',
                     ],
-                        'children' => [
+                    'children' => [
                         'title' => 'Developing Knowledge, Confidence and Future Readiness',
                         'paragraphs' => [
                             'Secondary education is an important stage in preparing students for further study and future opportunities. At GSIS, we aim to provide a supportive and engaging learning environment where students can strengthen their academic knowledge, develop independent thinking and build the skills needed to face new challenges with confidence.',
@@ -389,7 +422,7 @@ class ProgramController extends Controller
                             'Through a broad range of academic subjects and additional learning experiences, students are encouraged to become thoughtful, responsible and motivated learners.'
                         ],
                     ],
-                    
+
                     [
                         'title' => 'Our Approach to Secondary Education',
                         'paragraphs' => [
@@ -414,28 +447,28 @@ class ProgramController extends Controller
                     [
                         'title' => 'Key Stage 3 (Years 7 – 9: Ages 11 – 14)',
                         'paragraphs' => [
-                                        'Key Stage 3 provides a broad foundation for secondary education. Students study a range of subjects through the Pearson Edexcel iLowerSecondary curriculum, including English, Mathematics, Science, Computing and Global Citizenship.',
-                                        'During these years, students build on their previous learning, strengthen essential subject knowledge and develop the confidence to explore ideas, ask questions and solve problems.',
-                                        'They are also encouraged to develop independent learning habits, communicate effectively and understand different perspectives.'
-                                    ],
+                            'Key Stage 3 provides a broad foundation for secondary education. Students study a range of subjects through the Pearson Edexcel iLowerSecondary curriculum, including English, Mathematics, Science, Computing and Global Citizenship.',
+                            'During these years, students build on their previous learning, strengthen essential subject knowledge and develop the confidence to explore ideas, ask questions and solve problems.',
+                            'They are also encouraged to develop independent learning habits, communicate effectively and understand different perspectives.'
                         ],
+                    ],
                     [
                         'title' => 'Key Stage 4 (Years 10 – 11: Ages 14 – 16)',
                         'paragraphs' => [
-                                    'Key Stage 4 is the stage at which students prepare for Pearson Edexcel International GCSE examinations.',
-                                    'Students study selected subjects in greater depth, developing the knowledge, understanding and examination skills required for their chosen qualifications.',
-                                    'The International GCSE programme encourages students to apply concepts, analyse information, think critically and demonstrate their understanding through formal assessment.',
-                                    'Successful completion of this stage provides a foundation for progression to further education, including International A Level pathways.'
-                                ],
-                        
+                            'Key Stage 4 is the stage at which students prepare for Pearson Edexcel International GCSE examinations.',
+                            'Students study selected subjects in greater depth, developing the knowledge, understanding and examination skills required for their chosen qualifications.',
+                            'The International GCSE programme encourages students to apply concepts, analyse information, think critically and demonstrate their understanding through formal assessment.',
+                            'Successful completion of this stage provides a foundation for progression to further education, including International A Level pathways.'
+                        ],
+
                     ],
                     [
                         'title' => 'Key Stage 5 (Years 12 – 13: Ages 16 – 18)',
                         'paragraphs' => [
-                                    'Key Stage 5 represents the next stage of secondary education, where students typically move towards more specialised study and prepare for higher education or other future pathways.',
-                                    'Within the Pearson pathway, students may progress to Pearson Edexcel International A Level qualifications, which allow them to study selected subjects in greater depth.',
-                                    'This stage encourages academic independence, subject expertise, research and analytical thinking, helping students prepare for the demands of university-level study and future careers.'
-                                ],
+                            'Key Stage 5 represents the next stage of secondary education, where students typically move towards more specialised study and prepare for higher education or other future pathways.',
+                            'Within the Pearson pathway, students may progress to Pearson Edexcel International A Level qualifications, which allow them to study selected subjects in greater depth.',
+                            'This stage encourages academic independence, subject expertise, research and analytical thinking, helping students prepare for the demands of university-level study and future careers.'
+                        ],
                     ],
                 ],
 
@@ -446,7 +479,7 @@ class ProgramController extends Controller
                             'During Key Stage 3, students follow the Pearson Edexcel iLowerSecondary curriculum, an international programme based on the UK National Curriculum for learners aged 11 - 14.',
                             'The curriculum covers five main subject areas: English, Mathematics, Science, Computing and Global Citizenship. Alongside these subjects, GSIS provides additional learning in History, Geography, Myanmar Language, Chinese, Art, Music and Physical Education.',
                             'Through this broad curriculum, students develop essential academic knowledge, practical skills and a wider understanding of the world. They are encouraged to ask questions, explore different ideas, work collaboratively and become increasingly independent learners. The knowledge and skills developed during this stage provide a foundation for progression to International GCSE studies.',
-                            ],
+                        ],
                         'children' => [
                             [
                                 'title' => 'English',
@@ -477,7 +510,7 @@ class ProgramController extends Controller
                                 'paragraphs' => [
                                     'The Pearson Edexcel iLowerSecondary Computing curriculum introduces students to the principles of computer science and the wider use of digital technology.',
                                     'Students develop their understanding of computational thinking, algorithms, programming and how digital systems work. They are encouraged to analyse problems, develop logical solutions and use technology creatively and responsibly.',
-                                    'Through Computing, students build the knowledge and digital skills needed to participate confidently in an increasingly technology-driven world.',                                    
+                                    'Through Computing, students build the knowledge and digital skills needed to participate confidently in an increasingly technology-driven world.',
                                 ],
                             ],
                             [
@@ -635,7 +668,7 @@ class ProgramController extends Controller
                 ],
             ],
 
-            
+
         ];
 
         return $programs[$slug] ?? abort(404);
