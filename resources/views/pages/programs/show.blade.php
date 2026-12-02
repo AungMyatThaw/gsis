@@ -19,7 +19,7 @@
             </ul>
         </div>
 
-        <h1 class="text-4xl font-bold text-gray-900 mb-6 border-b-2 border-navy/20 pb-3">{{ $title }}</h1>
+        <h1 class="text-4xl font-bold text-gray-900 mb-6 border-b-2 border-navy/20 pb-3 bg-">{{ $title }}</h1>
 
         @foreach ($sections as $section)
             <x-program-section :section="$section" />

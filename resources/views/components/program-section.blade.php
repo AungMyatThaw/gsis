@@ -24,14 +24,18 @@
 
     // Counts paragraphs (strings only) so the 2nd one onward can be indented
     $paraCount = 0;
+
+    // Only show outer border for the first 2 nested levels (level 2 and level 3)
+    $showBorder = $level <= 3;
+
 @endphp
 
 <section
-    class="bg-white rounded-xl p-6 shadow-sm border border-base-200 mb-6 {{ $level > 2 && !$markerChar ? 'ml-4 pl-4 border-l-4 border-navy/40 border-base-200' : '' }}">
+    class="text-justify bg-white rounded-xl p-6 shadow-sm mb-6 @if ($showBorder) border border-base-100 {{ $level > 2 && !$markerChar ? 'ml-4 pl-4 border-l-4 border-orange/60 border-base-200' : '' }} @endif">
 
     @if (!empty($section['title']))
         <{{ $tag }}
-            class="{{ $sizes[$level] ?? 'text-base font-medium' }} mb-4 text-gray-900 font-semibold {{ $markerChar ? 'flex gap-3 items-center' : '' }}">
+            class="{{ $sizes[$level] ?? 'text-base font-medium' }} mb-4 text-gray-900 {{ $markerChar ? 'flex gap-3 items-center' : '' }}">
             @if ($markerChar)
                 <span class="shrink-0 text-navy" aria-hidden="true">{{ $markerChar }}</span>
             @endif
@@ -50,7 +54,8 @@
                 $beforeList = is_array($next) && isset($next['list']);
             @endphp
 
-            <p class="mb-4 text-gray-700 leading-relaxed {{ $paraCount > 1 && !$beforeList ? 'indent-8' : '' }}">
+            <p class="mb-4
+    text-gray-700 leading-relaxed">
                 {{ $block }}</p>
         @elseif (isset($block['list']))
             @php $style = $block['style'] ?? 'bullet'; @endphp

@@ -209,19 +209,21 @@ class ProgramController extends Controller
                     ],
                 ],
                 'principal-message' => [
-                    'title' => 'Early Years Foundation Stage',
-                    'paragraph' => [
-                        "At Global Stars International School (GSIS), we believe that a child's first experiences of school play an important role in shaping their attitude towards learning and their development in the years ahead. We provide a safe, caring and stimulating environment where young children feel welcomed, valued and confident as they begin their educational journey.",
-                        "As an officially affiliated Pearson school, GSIS follows the Pearson curriculum and uses Pearson's teaching programmes, lesson plans and assessment materials to ensure a structured and consistent approach to learning. Our Early Years programme provides children with a strong foundation in English, Mathematics and their understanding of the world, while supporting their overall development through a variety of meaningful learning experiences.
+                    [
+                        'title' => 'Early Years Foundation Stage',
+                        'paragraphs' => [
+                            "At Global Stars International School (GSIS), we believe that a child's first experiences of school play an important role in shaping their attitude towards learning and their development in the years ahead. We provide a safe, caring and stimulating environment where young children feel welcomed, valued and confident as they begin their educational journey.",
+                            "As an officially affiliated Pearson school, GSIS follows the Pearson curriculum and uses Pearson's teaching programmes, lesson plans and assessment materials to ensure a structured and consistent approach to learning. Our Early Years programme provides children with a strong foundation in English, Mathematics and their understanding of the world, while supporting their overall development through a variety of meaningful learning experiences.
                         Our approach to teaching recognises that young children learn through both guided instruction and active exploration. Through a combination of structured classroom activities, play-based learning, practical experiences and creative activities, children are encouraged to ask  questions, investigate, communicate their ideas and develop an understanding of the world around them. Our teachers carefully plan and guide learning activities to suit children's different stages of development, interests and abilities.
                         ",
-                        "We place equal importance on children's personal, social and emotional development. Alongside developing early literacy, numeracy and communication skills, we encourage independence, confidence, creativity, cooperation and positive relationships with others. Good habits, respect, responsibility and kindness are also encouraged as part of everyday school life.
+                            "We place equal importance on children's personal, social and emotional development. Alongside developing early literacy, numeracy and communication skills, we encourage independence, confidence, creativity, cooperation and positive relationships with others. Good habits, respect, responsibility and kindness are also encouraged as part of everyday school life.
                         At GSIS, we recognise that every child develops at their own pace. Our teachers observe children's progress, identify their learning needs and provide appropriate guidance and encouragement to help them move forward. We aim to create an inclusive learning environment in which every child has opportunities to participate, explore and achieve.
                         ",
-                        "We understand that the Early Years are an important foundation for lifelong learning. Our aim is not only to prepare children academically for Primary education but also to help them become curious, confident and responsible young learners who are ready to take on new challenges.
+                            "We understand that the Early Years are an important foundation for lifelong learning. Our aim is not only to prepare children academically for Primary education but also to help them become curious, confident and responsible young learners who are ready to take on new challenges.
                         We also believe that children's development is best supported when parents and teachers work together. We value open communication and a close partnership with families to ensure that every child receives the care, guidance and encouragement needed throughout their early learning journey.
                         ",
-                        "At Global Stars International School, we are committed to helping every child build a strong foundation for a bright future. We look forward to welcoming you and your child to our GSIS family.",
+                            "At Global Stars International School, we are committed to helping every child build a strong foundation for a bright future. We look forward to welcoming you and your child to our GSIS family.",
+                        ]
                     ],
                 ],
             ],
@@ -406,6 +408,21 @@ class ProgramController extends Controller
                         ],
                     ],
                 ],
+                'principal-message' => [
+                    [
+                        'title' => 'Primary Education',
+                        'paragraphs' => [
+                            "At Global Stars International School (GSIS), we believe that primary education is an important stage in a child's academic and personal development. It is a time when children build essential knowledge, develop new skills and begin to understand their strengths and interests. We aim to provide a supportive, engaging and well-structured learning environment where every child is encouraged to achieve their potential.",
+                            "As an officially affiliated Pearson school, GSIS follows the Pearson curriculum and uses Pearson's prescribed teaching programmes, lesson plans and assessment materials. Our Primary programme provides a broad and balanced education designed to develop students' knowledge and understanding across a range of subjects while establishing strong foundations in English, Mathematics, Science and other areas of learning.",
+                            "Our teaching approach combines clear instruction, practical activities, collaborative learning and opportunities for independent work. Students are encouraged to participate actively in lessons, ask questions, share ideas, solve problems and apply what they have learned in different situations. Through these experiences, they develop essential skills in communication, critical thinking, creativity and problem-solving.",
+                            "We recognise that every child has individual learning needs, abilities and interests. Our teachers monitor students' progress through regular assessments and classroom activities, providing guidance and support to help them improve. We encourage students to take responsibility for their learning, develop good study habits and become increasingly independent and confident learners.",
+                            "Academic achievement is an important part of our Primary programme, but we also believe that education should develop the whole child. We place importance on good character, discipline, respect, responsibility, cooperation and positive relationships. Through classroom learning and everyday school experiences, students learn to work with others, respect different perspectives and contribute positively to their school community.",
+                            "Our aim is to ensure that students leave the Primary stage with a solid academic foundation, essential learning skills and the confidence to face new challenges as they progress to Secondary education.",
+                            "We also value the partnership between school and home. By maintaining open communication and working closely with parents, we can support each child's progress and create a positive learning experience throughout their primary years.",
+                            "At Global Stars International School, we are committed to nurturing knowledgeable, responsible and well-rounded students who are prepared for the next stage of their education and beyond. We look forward to being part of every child's journey towards a successful future.",
+                        ],
+                    ],
+                ],
             ],
 
             'secondary' => [
@@ -572,103 +589,116 @@ class ProgramController extends Controller
                                     'Students develop basic physical skills and learn the importance of taking turns, following rules and working as part of a team. Through participation and cooperation, they build confidence, coordination, respect for others and an understanding of healthy, active lifestyles.'
                                 ]
                             ],
-                            [
-                                'title' => 'Key Stage 4 Curriculum (Years 10 – 11)',
-                                'paragraphs' => [
-                                    'During Key Stage 4, students follow the Pearson Edexcel International GCSE programme. Designed for international learners aged 14 - 16, International GCSE qualifications provide opportunities for students to develop subject knowledge, strengthen analytical and problem-solving abilities, and prepare for further academic study.',
+                        ],
+                    ],
+                    [
+                        'title' => 'Key Stage 4 Curriculum (Years 10 – 11)',
+                        'paragraphs' => [
+                            'During Key Stage 4, students follow the Pearson Edexcel International GCSE programme. Designed for international learners aged 14 - 16, International GCSE qualifications provide opportunities for students to develop subject knowledge, strengthen analytical and problem-solving abilities, and prepare for further academic study.',
 
-                                    'Students study selected subjects in greater depth and develop the knowledge and examination skills required for their chosen qualifications. The subjects offered at GSIS include English as a Second Language, Mathematics, Further Pure Mathematics, Biology, Chemistry, Physics, Information and Communication Technology, Computer Science, Business Studies and Accounting.',
-                                ],
-                                'children' => [
-                                    [
-                                        'title' => 'English as a Second Language (ESL) (4XES2)',
-                                        'paragraphs' => [
-                                            'Pearson Edexcel International GCSE English as a Second Language develops students\' ability to communicate effectively in English.',
-                                            'Students strengthen their reading, writing, listening and speaking skills through a variety of contexts. They learn to understand information, express ideas clearly and use appropriate language for different purposes and audiences.',
-                                            'The subject supports students in developing the English communication skills needed for further education and wider international communication.',
-                                        ],
-                                    ],
-                                    [
-                                        'title' => 'Mathematics A (4MA1)',
-                                        'paragraphs' => [
-                                            'Pearson Edexcel International GCSE Mathematics A develops students\' understanding of mathematical principles and their ability to apply them to different problems.',
-                                            'Students study mathematical concepts and techniques that develop their numerical fluency, logical reasoning and problem-solving abilities. They are encouraged to interpret information, recognise relationships and apply mathematics in both abstract and real-life contexts.',
-                                        ],
-                                    ],
-                                    [
-                                        'title' => 'Mathematics B (4MB1)',
-                                        'paragraphs' => [
-                                            'Pearson Edexcel International GCSE Mathematics B provides students with opportunities to develop and apply mathematical knowledge through a range of topics and problems.',
-                                            'The subject strengthens students\' mathematical understanding, reasoning and ability to work accurately with numbers, algebraic relationships and other mathematical concepts.',
-                                        ],
-                                    ],
-                                    [
-                                        'title' => 'Further Pure Mathematics (4PM1)',
-                                        'paragraphs' => [
-                                            'Further Pure Mathematics provides an opportunity for students to explore more advanced mathematical concepts beyond the standard Mathematics course.',
-                                            'Students develop deeper mathematical reasoning and problem-solving skills while exploring more challenging areas of pure mathematics. The subject is particularly relevant to students who have a strong interest in Mathematics and wish to pursue further mathematical study.',
-                                        ],
-                                    ],
-                                    [
-                                        'title' => 'Biology (4BI1)',
-                                        'paragraphs' => [
-                                            'Pearson Edexcel International GCSE Biology develops students\' understanding of living organisms and the processes that sustain life.',
-                                            'Students explore biological concepts, including the structure and functions of living organisms, life processes and interactions within the natural world. They also develop scientific enquiry skills, interpret biological information and learn to apply scientific knowledge to different situations.',
-                                        ],
-                                    ],
-                                    [
-                                        'title' => 'Chemistry (4CH1)',
-                                        'paragraphs' => [
-                                            'Pearson Edexcel International GCSE Chemistry introduces students to the composition, properties and behaviour of substances.',
-                                            'Students explore chemical principles and reactions, developing an understanding of how materials interact and change. They also strengthen their ability to interpret scientific information, analyse experimental results and apply chemical knowledge to practical and everyday contexts.',
-                                        ],
-                                    ],
-                                    [
-                                        'title' => 'Physics (4PH1 / 4SD0)',
-                                        'paragraphs' => [
-                                            'Pearson Edexcel International GCSE Physics helps students understand the fundamental principles that explain the physical world.',
-                                            'Students study areas such as forces, motion, energy, electricity, waves and matter. Through theoretical learning and scientific investigation, they develop analytical thinking, problem-solving and the ability to apply physical principles to different situations.',
-                                        ],
-                                    ],
-                                    [
-                                        'title' => 'Information and Communication Technology (ICT) (4IT1/01) (4IT1/02)',
-                                        'paragraphs' => [
-                                            'Pearson Edexcel International GCSE ICT develops students\' understanding and practical use of information and communication technology.',
-                                            'Students learn how digital applications and systems can be used to organise, process, present and communicate information. They also explore how technology is applied in different settings and develop the ability to use ICT effectively and appropriately.',
-                                        ],
-                                    ],
-                                    [
-                                        'title' => 'Computer Science (4CP0/01) (4CP0/02)',
-                                        'paragraphs' => [
-                                            'Pearson Edexcel International GCSE Computer Science introduces students to the principles and practical applications of computing.',
-                                            'Students develop their understanding of computational thinking, algorithms, programming and computer systems. They learn to analyse problems, design logical solutions, write and test programs, and evaluate their effectiveness.',
-                                            'The subject builds a foundation for further study in computing and technology-related fields.',
-                                        ],
-                                    ],
-                                    [
-                                        'title' => 'Business Studies (4BS1/01) (4BS1/02)',
-                                        'paragraphs' => [
-                                            'Pearson Edexcel International GCSE Business Studies introduces students to the way businesses operate and make decisions.',
-                                            'Students explore areas such as business activity, marketing, finance, operations and the role of people within organisations. They develop the ability to interpret business information, analyse different situations and make reasoned decisions.',
-                                            'The subject also helps students understand how businesses respond to opportunities, challenges and changes in their operating environment.',
-                                        ],
-                                    ],
-                                    [
-                                        'title' => 'Accounting (4AC1)',
-                                        'paragraphs' => [
-                                            'Pearson Edexcel International GCSE Accounting introduces students to the principles and practices of financial recording and reporting.',
-                                            'Students learn how financial transactions are recorded, organised and presented. They develop skills in working with financial information, preparing accounts and interpreting financial data to understand the financial position and performance of a business.',
-                                            'The subject builds numerical accuracy, attention to detail and an understanding of how accounting information supports business decisions.',
-                                        ],
-                                    ],
+                            'Students study selected subjects in greater depth and develop the knowledge and examination skills required for their chosen qualifications. The subjects offered at GSIS include English as a Second Language, Mathematics, Further Pure Mathematics, Biology, Chemistry, Physics, Information and Communication Technology, Computer Science, Business Studies and Accounting.',
+                        ],
+                        'children' => [
+                            [
+                                'title' => 'English as a Second Language (ESL) (4XES2)',
+                                'paragraphs' => [
+                                    'Pearson Edexcel International GCSE English as a Second Language develops students\' ability to communicate effectively in English.',
+                                    'Students strengthen their reading, writing, listening and speaking skills through a variety of contexts. They learn to understand information, express ideas clearly and use appropriate language for different purposes and audiences.',
+                                    'The subject supports students in developing the English communication skills needed for further education and wider international communication.',
                                 ],
                             ],
+                            [
+                                'title' => 'Mathematics A (4MA1)',
+                                'paragraphs' => [
+                                    'Pearson Edexcel International GCSE Mathematics A develops students\' understanding of mathematical principles and their ability to apply them to different problems.',
+                                    'Students study mathematical concepts and techniques that develop their numerical fluency, logical reasoning and problem-solving abilities. They are encouraged to interpret information, recognise relationships and apply mathematics in both abstract and real-life contexts.',
+                                ],
+                            ],
+                            [
+                                'title' => 'Mathematics B (4MB1)',
+                                'paragraphs' => [
+                                    'Pearson Edexcel International GCSE Mathematics B provides students with opportunities to develop and apply mathematical knowledge through a range of topics and problems.',
+                                    'The subject strengthens students\' mathematical understanding, reasoning and ability to work accurately with numbers, algebraic relationships and other mathematical concepts.',
+                                ],
+                            ],
+                            [
+                                'title' => 'Further Pure Mathematics (4PM1)',
+                                'paragraphs' => [
+                                    'Further Pure Mathematics provides an opportunity for students to explore more advanced mathematical concepts beyond the standard Mathematics course.',
+                                    'Students develop deeper mathematical reasoning and problem-solving skills while exploring more challenging areas of pure mathematics. The subject is particularly relevant to students who have a strong interest in Mathematics and wish to pursue further mathematical study.',
+                                ],
+                            ],
+                            [
+                                'title' => 'Biology (4BI1)',
+                                'paragraphs' => [
+                                    'Pearson Edexcel International GCSE Biology develops students\' understanding of living organisms and the processes that sustain life.',
+                                    'Students explore biological concepts, including the structure and functions of living organisms, life processes and interactions within the natural world. They also develop scientific enquiry skills, interpret biological information and learn to apply scientific knowledge to different situations.',
+                                ],
+                            ],
+                            [
+                                'title' => 'Chemistry (4CH1)',
+                                'paragraphs' => [
+                                    'Pearson Edexcel International GCSE Chemistry introduces students to the composition, properties and behaviour of substances.',
+                                    'Students explore chemical principles and reactions, developing an understanding of how materials interact and change. They also strengthen their ability to interpret scientific information, analyse experimental results and apply chemical knowledge to practical and everyday contexts.',
+                                ],
+                            ],
+                            [
+                                'title' => 'Physics (4PH1 / 4SD0)',
+                                'paragraphs' => [
+                                    'Pearson Edexcel International GCSE Physics helps students understand the fundamental principles that explain the physical world.',
+                                    'Students study areas such as forces, motion, energy, electricity, waves and matter. Through theoretical learning and scientific investigation, they develop analytical thinking, problem-solving and the ability to apply physical principles to different situations.',
+                                ],
+                            ],
+                            [
+                                'title' => 'Information and Communication Technology (ICT) (4IT1/01) (4IT1/02)',
+                                'paragraphs' => [
+                                    'Pearson Edexcel International GCSE ICT develops students\' understanding and practical use of information and communication technology.',
+                                    'Students learn how digital applications and systems can be used to organise, process, present and communicate information. They also explore how technology is applied in different settings and develop the ability to use ICT effectively and appropriately.',
+                                ],
+                            ],
+                            [
+                                'title' => 'Computer Science (4CP0/01) (4CP0/02)',
+                                'paragraphs' => [
+                                    'Pearson Edexcel International GCSE Computer Science introduces students to the principles and practical applications of computing.',
+                                    'Students develop their understanding of computational thinking, algorithms, programming and computer systems. They learn to analyse problems, design logical solutions, write and test programs, and evaluate their effectiveness.',
+                                    'The subject builds a foundation for further study in computing and technology-related fields.',
+                                ],
+                            ],
+                            [
+                                'title' => 'Business Studies (4BS1/01) (4BS1/02)',
+                                'paragraphs' => [
+                                    'Pearson Edexcel International GCSE Business Studies introduces students to the way businesses operate and make decisions.',
+                                    'Students explore areas such as business activity, marketing, finance, operations and the role of people within organisations. They develop the ability to interpret business information, analyse different situations and make reasoned decisions.',
+                                    'The subject also helps students understand how businesses respond to opportunities, challenges and changes in their operating environment.',
+                                ],
+                            ],
+                            [
+                                'title' => 'Accounting (4AC1)',
+                                'paragraphs' => [
+                                    'Pearson Edexcel International GCSE Accounting introduces students to the principles and practices of financial recording and reporting.',
+                                    'Students learn how financial transactions are recorded, organised and presented. They develop skills in working with financial information, preparing accounts and interpreting financial data to understand the financial position and performance of a business.',
+                                    'The subject builds numerical accuracy, attention to detail and an understanding of how accounting information supports business decisions.',
+                                ],
+                            ],
+                        ],
+                    ]
+                ],
+                'principal-message' => [
+                    [
+                        'title' => 'Secondary Education',
+                        'paragraphs' => [
+                            "At Global Stars International School (GSIS), we believe that secondary education is a significant stage in preparing students for their future academic and personal lives. During these years, students deepen their knowledge, develop their abilities and begin to take greater responsibility for their learning. We aim to provide a challenging yet supportive learning environment in which students are encouraged to achieve academic success, discover their strengths and develop confidence in their abilities.",
+                            "As an officially affiliated Pearson school, GSIS follows the Pearson curriculum, using its prescribed teaching programmes, lesson plans and assessment materials to provide a structured and consistent approach to teaching and learning. Our Secondary programme offers a broad range of subjects that develop students' understanding, subject knowledge and essential academic skills, providing a strong foundation for progression to IGCSE studies",
+                            "Our teaching approach encourages active participation, independent thinking and meaningful engagement with subject content. Through classroom discussions, practical activities, research, projects and collaborative learning, students are given opportunities to analyse information, evaluate ideas, solve problems and apply their knowledge in different contexts. We encourage them to become thoughtful learners who can express their opinions clearly and approach challenges with confidence.",
+                            "We place strong emphasis on academic progress and achievement. Students' learning is monitored through regular assessments, classroom activities and feedback, enabling teachers to identify areas of strength and areas requiring further development. Through appropriate guidance and support, we help students strengthen their understanding, improve their performance and develop effective study habits.",
+                            "Beyond academic learning, we believe that secondary education should also prepare young people to become responsible and respectful members of society. We encourage self-discipline, integrity, independence, leadership, cooperation and respect for different perspectives. Students are given opportunities to develop their communication skills, build positive relationships and understand the importance of making responsible decision.",
+                            "As students progress towards the International General Certificate of Secondary Education (IGCSE), we focus on developing the subject knowledge, examination skills and independent learning abilities needed for success in internationally recognised qualifications. We also aim to help students identify their interests and consider the academic pathways that will support their future educational goals.",
+                            "At GSIS, we are committed to providing an education that balances academic excellence with personal growth and good character. Our aim is to nurture knowledgeable, confident and responsible young people who are prepared to meet future challenges and contribute positively to society.",
+                            "We value the partnership between school and home and believe that effective communication between teachers, parents and students plays an important role in achieving educational success. We warmly welcome families to learn more about our Secondary programme and the opportunities available at Global Stars International School.",
                         ],
                     ],
                 ],
             ],
-
-
         ];
 
         return $programs[$slug] ?? abort(404);
