@@ -72,7 +72,7 @@
     ];
 @endphp
 
-<body class="min-h-screen flex flex-col font-sans">
+<body class="min-h-screen flex flex-col font-sans bg-gradient-to-b from-white via-navy/40 to-orange/20">
 
     <!-- ===== Header & Navbar ===== -->
     <header class="sticky top-0 z-50 bg-navy text-white shadow-md">

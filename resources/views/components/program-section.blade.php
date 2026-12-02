@@ -4,7 +4,7 @@
     $tag = 'h' . min($level, 6);
 
     $sizes = [
-        2 => 'text-2xl font-semibold',
+        2 => 'text-3xl font-semibold',
         3 => 'text-xl font-semibold',
         4 => 'text-lg font-medium',
     ];
@@ -25,19 +25,34 @@
     // Counts paragraphs (strings only) so the 2nd one onward can be indented
     $paraCount = 0;
 
-    // Only show outer border for the first 2 nested levels (level 2 and level 3)
-    $showBorder = $level <= 3;
+    // Only the top-level section (level 2) keeps border, shadow and title background
+    // All children (level 3+) are plain: separated by font size and indentation only
+    $showBorder = $level === 2;
+    $showShadow = $level === 2;
+    $showTitleBg = $level === 2;
+    $paragraphIndent = match ($level) {
+        2 => 'pl-4',
+        3 => 'pl-6',
+        default => 'pl-8',
+    };
+
+    // Spacing: top-level gets full padding + centered container, children get compact spacing
+    $sectionPadding = $level === 2 ? 'p-6' : 'p-4';
+    $sectionMargin = $level === 2 ? 'mb-6' : 'mb-4';
+    $sectionContainer = $level === 2 ? 'max-w-[1000px] mx-auto' : '';
+    $sectionBox = $level === 2 ? 'bg-white rounded-xl shadow-sm border border-base-200' : '';
 
 @endphp
 
 <section
-    class="text-justify bg-white rounded-xl p-6 shadow-sm mb-6 @if ($showBorder) border border-base-100 {{ $level > 2 && !$markerChar ? 'ml-4 pl-4 border-l-4 border-orange/60 border-base-200' : '' }} @endif">
+    class="text-justify {{ $sectionPadding }} {{ $sectionMargin }} {{ $sectionContainer }} {{ $sectionBox }}
+    @if ($level > 2) ml-4 pl-4 @endif">
 
     @if (!empty($section['title']))
         <{{ $tag }}
-            class="{{ $sizes[$level] ?? 'text-base font-medium' }} mb-4 text-gray-900 {{ $markerChar ? 'flex gap-3 items-center' : '' }}">
+            class="{{ $sizes[$level] ?? 'text-base font-medium' }} mb-4 text-navy {{ $markerChar ? 'flex gap-3 items-center' : '' }} {{ !$showTitleBg ? 'text-navy/80' : '' }}">
             @if ($markerChar)
-                <span class="shrink-0 text-navy" aria-hidden="true">{{ $markerChar }}</span>
+                <span class="shrink-0 text-orange" aria-hidden="true">{{ $markerChar }}</span>
             @endif
             <span>{{ $section['title'] }}</span>
             </{{ $tag }}>
@@ -54,23 +69,22 @@
                 $beforeList = is_array($next) && isset($next['list']);
             @endphp
 
-            <p class="mb-4
-    text-gray-700 leading-relaxed">
+            <p class="mb-4 text-gray-700 leading-relaxed text-base {{ $paragraphIndent }}">
                 {{ $block }}</p>
         @elseif (isset($block['list']))
             @php $style = $block['style'] ?? 'bullet'; @endphp
 
             @if (isset($markers[$style]))
-                <ul role="list" class="mb-4 ml-4 space-y-3">
+                <ul role="list" class="mb-4 ml-6 space-y-3">
                     @foreach ($block['list'] as $item)
                         <li class="flex gap-3">
-                            <span class="shrink-0 text-navy" aria-hidden="true">{{ $markers[$style] }}</span>
+                            <span class="shrink-0 text-orange" aria-hidden="true">{{ $markers[$style] }}</span>
                             <span class="text-gray-700">{{ $item }}</span>
                         </li>
                     @endforeach
                 </ul>
             @else
-                <ul class="list-disc ml-6 mb-4 space-y-2 text-gray-700">
+                <ul class="list-disc ml-10 mb-4 space-y-2 text-gray-700">
                     @foreach ($block['list'] as $item)
                         <li class="text-gray-700">{{ $item }}</li>
                     @endforeach

@@ -47,9 +47,9 @@ class ProgramController extends Controller
             'receptions' => [
                 'name' => 'Receptions',
                 'overview' => [
-                    [
-                        'title' =>  'Pearson Edexcel iPrimary Early Years Curriculum',
-                    ],
+                    // [
+                    //     'title' =>  'Pearson Edexcel iPrimary Early Years Curriculum',
+                    // ],
                     'children' => [
                         'title' => 'A Strong Foundation for Lifelong Learning',
                         'paragraphs' => [
@@ -163,7 +163,6 @@ class ProgramController extends Controller
                                 ],
                             ],
                         ],
-                        'child_marker' => 'arrow',
                     ],
 
                     [
@@ -233,9 +232,9 @@ class ProgramController extends Controller
 
                 'overview' => [
 
-                    [
-                        'title' => 'Primary (Overview Key Stage 1 & 2)',
-                    ],
+                    // [
+                    //     'title' => 'Primary (Overview Key Stage 1 & 2)',
+                    // ],
                     'children' => [
                         'title' => 'Building Knowledge, Confidence and a Love of Learning',
                         'paragraphs' => [
@@ -363,6 +362,7 @@ class ProgramController extends Controller
                                 'paragraphs' => [
                                     'Through History and Geography, students develop a deeper understanding of the world, its people, places and environments, both past and present. They explore local and international topics that help them connect what they learn in the classroom with the world around them.'
                                 ],
+                                'child_marker' => 'arrow',
                                 'children' => [
                                     [
                                         'title' => 'History',
@@ -428,9 +428,9 @@ class ProgramController extends Controller
             'secondary' => [
                 'name' => 'Secondary',
                 'overview' => [
-                    [
-                        'title' => 'SECONDARY SCHOOL OVERVIEW & KEY STAGES',
-                    ],
+                    // [
+                    //     'title' => 'SECONDARY SCHOOL OVERVIEW & KEY STAGES',
+                    // ],
                     'children' => [
                         'title' => 'Developing Knowledge, Confidence and Future Readiness',
                         'paragraphs' => [
