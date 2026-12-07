@@ -3511,6 +3511,9 @@
       color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
     }
   }
+  .text-black {
+    color: var(--color-black);
+  }
   .text-current {
     color: currentcolor;
   }

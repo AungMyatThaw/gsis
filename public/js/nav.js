@@ -1,8 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Target every <details> inside the header/navbar
+    // Target every <details> inside both desktop and mobile menus
     const dropdowns = document.querySelectorAll(
-        "#desktop-menu details",
-        "#mobile-menu details",
+        "#desktop-menu details, #mobile-menu details",
     );
 
     function closeAllExcept(active) {
@@ -13,13 +12,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 1. When a dropdown opens, close every other open dropdown
+    // 1. When a dropdown opens, close every other open dropdown (no overlap)
     dropdowns.forEach(function (details) {
         const summary = details.querySelector("summary");
         if (!summary) return;
 
         summary.addEventListener("click", function () {
-            // Use a tiny timeout so the native toggle finishes first
+            // Timeout lets the native toggle finish before we close others
             setTimeout(function () {
                 if (details.open) {
                     closeAllExcept(details);
@@ -38,5 +37,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             });
         }
+    });
+
+    // 3. Clicking a nav link inside a dropdown closes that dropdown
+    dropdowns.forEach(function (details) {
+        details.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                details.open = false;
+            });
+        });
     });
 });

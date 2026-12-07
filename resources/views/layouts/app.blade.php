@@ -22,30 +22,41 @@
         ['label' => 'About Us', 'url' => '#'],
         [
             'label' => 'Receptions',
-            'children' => [['label' => 'Overview', 'url' => '#'], ['label' => 'Curriculum', 'url' => '#']],
+            'children' => [
+                ['label' => 'Overview', 'url' => route('programs.overview', 'receptions')],
+                ['label' => 'Curriculum', 'url' => route('programs.curriculum', 'receptions')],
+                ['label' => 'Principal Message', 'url' => route('programs.principal-message', 'receptions')],
+            ],
         ],
         [
             'label' => 'Primary',
-            'children' => [['label' => 'Overview', 'url' => '#'], ['label' => 'Curriculum', 'url' => '#']],
+            'children' => [
+                ['label' => 'Overview', 'url' => route('programs.overview', 'primary')],
+                ['label' => 'Curriculum', 'url' => route('programs.curriculum', 'primary')],
+                ['label' => 'Principal Message', 'url' => route('programs.principal-message', 'primary')],
+            ],
         ],
         [
             'label' => 'Secondary',
-            'children' => [['label' => 'Overview', 'url' => '#'], ['label' => 'Curriculum', 'url' => '#']],
+            'children' => [
+                ['label' => 'Overview', 'url' => route('programs.overview', 'secondary')],
+                ['label' => 'Curriculum', 'url' => route('programs.curriculum', 'secondary')],
+                ['label' => 'Principal Message', 'url' => route('programs.principal-message', 'secondary')],
+            ],
         ],
         ['label' => 'Gallery', 'url' => '#'],
         [
             'label' => 'Information',
-            'children' => [['label' => 'Link 1', 'url' => '#'], ['label' => 'Link 2', 'url' => '#']],
+            'children' => [['label' => 'Register', 'url' => '#'], ['label' => 'Academic Calendar', 'url' => '#']],
         ],
     ];
 
     // Social icons: "icon" must match a name in components/icon.blade.php
     $socials = [
         ['icon' => 'facebook', 'label' => 'Facebook', 'url' => '#'],
-        ['icon' => 'x', 'label' => 'X', 'url' => '#'],
-        ['icon' => 'instagram', 'label' => 'Instagram', 'url' => '#'],
-        ['icon' => 'linkedin', 'label' => 'LinkedIn', 'url' => '#'],
+        ['icon' => 'viber', 'label' => 'Viber', 'url' => '#'],
         ['icon' => 'tiktok', 'label' => 'TikTok', 'url' => '#'],
+        ['icon' => 'telegram', 'label' => 'Telegram', 'url' => '#'],
     ];
 @endphp
 
@@ -93,8 +104,7 @@
             <!-- Mobile menu (hidden from lg screens and up) -->
             <div class="dropdown dropdown-end lg:hidden flex-none">
                 <div tabindex="0" role="button" class="btn btn-ghost btn-square" aria-label="Open menu">
-                    {{-- <x-icon name="menu" class="w-7 h-7 text-white" /> --}}
-                    <i class="ti ti-menu w-8 h-8 text-white"></i>
+                    <x-icon name="menu" class="w-7 h-7 text-white" />
                 </div>
 
                 <ul id="mobile-menu" tabindex="0"
