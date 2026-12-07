@@ -16,7 +16,7 @@
                 Get in touch with us directly via phone, email, or visit our office.
             </p>
 
-            <div class="flex flex-col gap-5">
+            <div class="flex flex-col gap-3">
 
                 {{-- Office Address --}}
                 <div class="flex items-start gap-3">
@@ -27,7 +27,7 @@
                     <div>
                         <h2 class="font-semibold">Office Address</h2>
                         <p class="text-sm text-base-content/70">
-                            No. 123, Ko Nyein Maung Road, Yangon, Myanmar
+                            No.43, Aung Chan Tha (2) Street, Aung Myay Tha Si Housing, Kamayut Township, Yangon.
                         </p>
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                     <div>
                         <h2 class="font-semibold">Phone Number</h2>
                         <p class="text-sm text-base-content/70">
-                            +95 9 123 456 789
+                            09786738115, 09771098582
                         </p>
                     </div>
                 </div>
@@ -55,18 +55,31 @@
                     <div>
                         <h2 class="font-semibold">Email Address</h2>
                         <p class="text-sm text-base-content/70">
-                            info@example.com
+                            gsis@globalstarsis.com, hr@globalstarsis.com
                         </p>
                     </div>
+                </div>
+                <div class="divider p-0 m-0"></div>
+                
+                {{-- Application Form --}}
+                <div class="flex items-center justify-center gap-3">
+                    <span>If you want to apply for waiting application list:</span>
+
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcynJP7aF9HBBY5Ldtmkomd316Hupmjz43hHQjCpSrQHGcdw/viewform" class="btn btn-secondary whitespace-nowrap">
+                        Book Here >>>
+                    </a>
                 </div>
 
 
             </div>
 
             {{-- Divider + working hours --}}
-            <div class="divider my-4"></div>
-            <p class="text-sm">Working Hours: Mon – Fri, 9:00 AM – 5:00 PM</p>
-
+            <div class="divider my-2"></div>
+            <div class="flex flex-col md:flex-row justify-center items-center p-0 m-0 gap-5">
+                
+                <p class="text-sm">Working Hours: Mon – Fri, 9:00 AM – 5:00 PM</p>
+                
+            </div>
         </div>
 
         {{-- Right: map --}}
@@ -79,6 +92,8 @@
                 referrerpolicy="strict-origin-when-cross-origin">
             </iframe>
         </div>
+
+
 
     </div>
 
