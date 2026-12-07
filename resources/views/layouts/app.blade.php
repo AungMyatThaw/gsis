@@ -7,6 +7,7 @@
     <title>@yield('title') | GSIS</title>
 
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/main.css') }}" rel="stylesheet">
     <link href="{{ asset('css/home.css') }}" rel="stylesheet">
     <link href="{{ asset('css/alert.css') }}" rel="stylesheet">
     <link href="{{ asset('css/nav&footer.css') }}" rel="stylesheet">
@@ -58,12 +59,12 @@
         ],
     ];
 
-    // Social icons: "icon" must match a name in components/icon.blade.php
+    // Social icons: Tabler icon classes
     $socials = [
-        ['icon' => 'facebook', 'label' => 'Facebook', 'url' => '#'],
-        ['icon' => 'viber', 'label' => 'Viber', 'url' => '#'],
-        ['icon' => 'tiktok', 'label' => 'TikTok', 'url' => '#'],
-        ['icon' => 'telegram', 'label' => 'Telegram', 'url' => '#'],
+        ['icon' => 'ti-brand-facebook', 'label' => 'Facebook', 'url' => '#'],
+        ['icon' => 'ti-phone-call', 'label' => 'Viber', 'url' => '#'],
+        ['icon' => 'ti-brand-tiktok', 'label' => 'TikTok', 'url' => '#'],
+        ['icon' => 'ti-brand-telegram', 'label' => 'Telegram', 'url' => '#'],
     ];
 @endphp
 
@@ -149,23 +150,16 @@
 
 
     <!-- ===== Footer ===== -->
-    <footer class="bg-navy text-white py-4">
+    <footer class="bg-navy text-white">
         <div
-            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8
-                    flex flex-col md:flex-row items-center justify-between gap-6">
+            class="footer-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+                    flex flex-col md:flex-row items-center justify-between gap-4">
 
-            <!-- Logo + Copyright -->
-            <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-                <div class="w-9 h-9 bg-gray-300 rounded-md shrink-0"></div>
-
-                <!-- Divider only on bigger screens -->
-                <div class="hidden sm:block h-8 w-px bg-white/30"></div>
-
-                <p class="text-xs sm:text-sm text-white/70">
-                    © {{ date('Y') }} Global Stars International School.
-                    All rights reserved.
-                </p>
-            </div>
+            <!-- Copyright -->
+            <p class="text-xs sm:text-sm text-white/70 text-center md:text-left">
+                © {{ date('Y') }} Global Stars International School.
+                All rights reserved.
+            </p>
 
             <!-- Social links -->
             <div class="flex items-center gap-3">
@@ -173,7 +167,7 @@
                     <a href="{{ $social['url'] }}" aria-label="{{ $social['label'] }}"
                         class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center
                                text-white hover:text-white transition-colors">
-                        <x-icon :name="$social['icon']" class="w-5 h-5 text-current" />
+                        <i class="ti {{ $social['icon'] }}" aria-hidden="true"></i>
                     </a>
                 @endforeach
             </div>
