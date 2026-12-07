@@ -16,12 +16,6 @@
 
     @yield('styles')
 </head>
-
-    <x-alert />
-
-    @yield('content')
-
-    <script src="{{ asset('js/alert.js') }}" defer></script>
 @php
     // Menu data: edit here, and both desktop and mobile menus update.
     $menu = [
@@ -68,6 +62,8 @@
 @endphp
 
 <body class="min-h-screen flex flex-col font-sans bg-gradient-to-b from-white via-navy/40 to-orange/20">
+
+    <x-alert />
 
     <!-- ===== Header & Navbar ===== -->
     <header class="sticky top-0 z-50 bg-navy text-white shadow-md">
@@ -179,6 +175,7 @@
         </div>
     </footer>
 
+    <script src="{{ asset('js/alert.js') }}" defer></script>
     <script src="{{ asset('js/nav.js') }}" defer></script>
     @yield('scripts')
 

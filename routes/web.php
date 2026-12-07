@@ -32,8 +32,12 @@ Route::get('/programs/{program}/overview', [ProgramController::class, 'overview'
     ->name('programs.overview');
 
 Route::get('/programs/{program}/curriculum', [ProgramController::class, 'curriculum'])
-    ->whereIn('program', ['receptions', 'primary', 'secondary']);
+    ->whereIn('program', ['receptions', 'primary', 'secondary'])
+    ->name('programs.curriculum');
 
+Route::get('/programs/{program}/principal-message', [ProgramController::class, 'principalMessage'])
+    ->whereIn('program', ['receptions', 'primary', 'secondary'])
+    ->name('programs.principal-message');
 Route::get('/news', function () {
     return view('pages.news');
 })->name('news');
