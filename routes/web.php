@@ -28,7 +28,8 @@ Route::get('/contact', function () {
 })->name('contact');
 
 Route::get('/programs/{program}/overview', [ProgramController::class, 'overview'])
-    ->whereIn('program', ['receptions', 'primary', 'secondary']);
+    ->whereIn('program', ['receptions', 'primary', 'secondary'])
+    ->name('programs.overview');
 
 Route::get('/programs/{program}/curriculum', [ProgramController::class, 'curriculum'])
     ->whereIn('program', ['receptions', 'primary', 'secondary']);

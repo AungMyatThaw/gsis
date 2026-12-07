@@ -1,6 +1,6 @@
-
 @import "tailwindcss";
 @import "@tabler/icons-webfont/dist/tabler-icons.min.css";
+@import url("https://fonts.googleapis.com");
 @plugin "daisyui";
 
 @plugin "daisyui/theme" {
@@ -32,17 +32,23 @@
     --color-base-content: #111827;
 }
 
+/* Custom colors */
+@theme {
+    --color-navy: #243b82;
+    --color-orange: #e85d45;
+}
+
 /* Typography */
 @theme {
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
-    --text-base: 1rem;
-    --text-lg: 1.125rem;
-    --text-xl: 1.25rem;
+    --text-base: 1rem; /* 16px */
+    --text-lg: 1.125rem; /* 18px */
+    --text-xl: 1.25rem; /* 20px */
     --text-2xl: 1.5rem;
-    --text-3xl: 1.875rem;
+    --text-3xl: 1.875rem; /* 30px */
     --text-4xl: 2.25rem;
-    --text-5xl: 3rem;
+    --text-5xl: 3rem; /* 48px */
 }
 
 /* Custom spacing */
@@ -59,6 +65,25 @@
     --spacing-16: 64px;
     --spacing-20: 80px;
     --spacing-24: 96px;
+}
+
+/* Set Source Serif 4 as the default app font (--font-sans) and register Be Vietnam Pro */
+@theme {
+    --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Source Serif 4", ui-serif, Georgia, serif;
+}
+
+/* Apply Be Vietnam Pro automatically to all h1 - h6 elements */
+@layer base {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-heading);
+    }
 }
 
 /* Blade and JS scanning */

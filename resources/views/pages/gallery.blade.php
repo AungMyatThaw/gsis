@@ -76,51 +76,46 @@
     </div>
 </main>
 
-
-{{-- Lightbox --}}
-<div id="lightbox"
-    class="hidden fixed inset-0 z-50
+    {{-- Lightbox --}}
+    <div id="lightbox"
+        class="hidden fixed inset-0 z-50
            bg-black/90 backdrop-blur-sm
            items-center justify-center">
 
-    {{-- Close button --}}
-    <button id="lightbox-close"
-        class="btn btn-circle btn-lg btn-ghost
+        {{-- Close button --}}
+        <button id="lightbox-close"
+            class="btn btn-circle btn-lg btn-ghost
                text-white absolute top-5 right-5 z-10">
-        ✕
-    </button>
+            ✕
+        </button>
 
-    {{-- Previous button --}}
-    <button id="lightbox-prev"
-        class="btn btn-circle btn-lg btn-ghost
+        {{-- Previous button --}}
+        <button id="lightbox-prev" class="btn btn-circle btn-lg btn-ghost
                text-white absolute left-5 z-10">
-        ❮
-    </button>
+            ❮
+        </button>
 
-    {{-- Selected image --}}
-    <img id="lightbox-img"
-        src=""
-        alt=""
-        class="max-w-[85vw] max-h-[80vh]
+        {{-- Selected image --}}
+        <img id="lightbox-img" src="" alt=""
+            class="max-w-[85vw] max-h-[80vh]
                object-contain rounded-lg shadow-2xl">
 
-    {{-- Next button --}}
-    <button id="lightbox-next"
-        class="btn btn-circle btn-lg btn-ghost
+        {{-- Next button --}}
+        <button id="lightbox-next" class="btn btn-circle btn-lg btn-ghost
                text-white absolute right-5 z-10">
-        ❯
-    </button>
+            ❯
+        </button>
 
-    {{-- Image counter --}}
-    <span id="lightbox-counter"
-        class="absolute bottom-6 left-1/2
+        {{-- Image counter --}}
+        <span id="lightbox-counter"
+            class="absolute bottom-6 left-1/2
                -translate-x-1/2
                text-white text-sm font-quicksand
                bg-black/60 px-5 py-2 rounded-full">
-        1 / 9
-    </span>
+            1 / 9
+        </span>
 
-</div>
+    </div>
 
 @endsection
 
