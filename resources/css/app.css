@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@tabler/icons-webfont/dist/tabler-icons.min.css";
+@import url("https://fonts.googleapis.com");
 @plugin "daisyui";
 
 @plugin "daisyui/theme" {
@@ -66,8 +67,23 @@
     --spacing-24: 96px;
 }
 
+/* Set Source Serif 4 as the default app font (--font-sans) and register Be Vietnam Pro */
 @theme {
-    --font-sans: "Quicksand", sans-serif;
+    --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Source Serif 4", ui-serif, Georgia, serif;
+}
+
+/* Apply Be Vietnam Pro automatically to all h1 - h6 elements */
+@layer base {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-heading);
+    }
 }
 
 /* Blade and JS scanning */

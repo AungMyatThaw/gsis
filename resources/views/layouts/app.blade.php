@@ -1,26 +1,3 @@
-{{-- <!DOCTYPE html>
-<html lang="en" data-theme="mytheme">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title') | GSIS</title>
-
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-    @yield('styles')
-</head>
-
-<body>
-
-    @yield('content')
-    @yield('scripts')
-
-</body>
-</body>
-
-</html> --}}
-
-
 <!DOCTYPE html>
 <html lang="en" data-theme="mytheme">
 
@@ -93,7 +70,7 @@
 
             <!-- Desktop menu (shows from lg screens and up) -->
             <div class="hidden lg:flex flex-none">
-                <ul class="menu menu-horizontal px-1 gap-1">
+                <ul id="desktop-menu" class="menu menu-horizontal px-1 gap-1">
                     @foreach ($menu as $item)
                         @if (isset($item['children']))
                             <li>
@@ -116,11 +93,12 @@
             <!-- Mobile menu (hidden from lg screens and up) -->
             <div class="dropdown dropdown-end lg:hidden flex-none">
                 <div tabindex="0" role="button" class="btn btn-ghost btn-square" aria-label="Open menu">
-                    <x-icon name="menu" class="w-7 h-7" />
+                    {{-- <x-icon name="menu" class="w-7 h-7 text-white" /> --}}
+                    <i class="ti ti-menu w-8 h-8 text-white"></i>
                 </div>
 
-                <ul tabindex="0"
-                    class="menu dropdown-content bg-base-100 text-base-content rounded-box
+                <ul id="mobile-menu" tabindex="0"
+                    class="menu dropdown-content bg-white text-base-content rounded-box
                            z-50 mt-3 w-64 p-2 shadow-lg max-h-[80vh] overflow-y-auto flex-nowrap">
                     @foreach ($menu as $item)
                         @if (isset($item['children']))
@@ -184,6 +162,7 @@
         </div>
     </footer>
 
+    <script src="{{ asset('js/nav.js') }}" defer></script>
     @yield('scripts')
 
 </body>

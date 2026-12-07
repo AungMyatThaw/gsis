@@ -31,26 +31,37 @@
     $showShadow = $level === 2;
     $showTitleBg = $level === 2;
     $paragraphIndent = match ($level) {
-        2 => 'pl-4',
-        3 => 'pl-6',
-        default => 'pl-8',
+        default => '',
     };
 
     // Spacing: top-level gets full padding + centered container, children get compact spacing
-    $sectionPadding = $level === 2 ? 'p-6' : 'p-4';
-    $sectionMargin = $level === 2 ? 'mb-6' : 'mb-4';
+    // $sectionPadding = $level === 2 ? 'p-6' : 'p-2';
+
+    $sectionPadding = match (true) {
+        $level === 2 => 'py-6 px-8',
+        $level === 3 => 'p-2',
+        default => '',
+    };
+
+    // $sectionMargin = $level === 2 ? 'mb-6' : '';
+
+    $sectionMargin = match (true) {
+        $level === 2 => 'mb-6',
+        $level === 3 => 'mb-2',
+        default => '',
+    };
     $sectionContainer = $level === 2 ? 'max-w-[1000px] mx-auto' : '';
-    $sectionBox = $level === 2 ? 'bg-white rounded-xl shadow-sm border border-base-200' : '';
+    $sectionBox = $level === 2 ? 'bg-white rounded-xl shadow-xs border border-base-200' : '';
 
 @endphp
 
 <section
     class="text-justify {{ $sectionPadding }} {{ $sectionMargin }} {{ $sectionContainer }} {{ $sectionBox }}
-    @if ($level > 2) ml-4 pl-4 @endif">
+    @if ($level > 2) mx-4 px-4 @endif">
 
     @if (!empty($section['title']))
         <{{ $tag }}
-            class="{{ $sizes[$level] ?? 'text-base font-medium' }} mb-4 text-navy {{ $markerChar ? 'flex gap-3 items-center' : '' }} {{ !$showTitleBg ? 'text-navy/80' : '' }}">
+            class="{{ $sizes[$level] ?? 'text-base font-medium' }} {{ $level === 2 ? 'my-4' : ($level === 3 ? 'my-3' : 'my-2') }} text-navy {{ $markerChar ? 'flex gap-3 items-center' : '' }} {{ !$showTitleBg ? 'text-navy/80' : '' }}">
             @if ($markerChar)
                 <span class="shrink-0 text-orange" aria-hidden="true">{{ $markerChar }}</span>
             @endif
@@ -75,7 +86,7 @@
             @php $style = $block['style'] ?? 'bullet'; @endphp
 
             @if (isset($markers[$style]))
-                <ul role="list" class="mb-4 ml-6 space-y-3">
+                <ul role="list" class="mb-4 ml-4 space-y-3">
                     @foreach ($block['list'] as $item)
                         <li class="flex gap-3">
                             <span class="shrink-0 text-orange" aria-hidden="true">{{ $markers[$style] }}</span>
@@ -84,7 +95,7 @@
                     @endforeach
                 </ul>
             @else
-                <ul class="list-disc ml-10 mb-4 space-y-2 text-gray-700">
+                <ul class="list-disc ml-4 mb-4 space-y-3 text-gray-700">
                     @foreach ($block['list'] as $item)
                         <li class="text-gray-700">{{ $item }}</li>
                     @endforeach
