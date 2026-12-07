@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\ProgramController;
 
 Route::get('/', function () {
     return view('pages.index');
@@ -16,4 +18,26 @@ Route::get('/register', function () {
 
 Route::get('/gallery', function () {
     return view('pages.gallery');
-})->name('gallery');
+});
+
+Route::get('/gallery', [GalleryController::class, 'index'])
+    ->name('gallery');
+
+Route::get('/contact', function () {
+    return view('pages.contact');
+});
+
+Route::get('/programs/{program}/overview', [ProgramController::class, 'overview'])
+    ->whereIn('program', ['receptions', 'primary', 'secondary']);
+
+Route::get('/programs/{program}/curriculum', [ProgramController::class, 'curriculum'])
+    ->whereIn('program', ['receptions', 'primary', 'secondary']);
+
+Route::get('/news', function () {
+    return view('pages.news');
+});
+
+Route::get('/calendar/{type?}/{year?}', [App\Http\Controllers\CalendarController::class, 'filter'])
+    ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')
+    ->where('year', '[0-9]{4}-[0-9]{4}')
+    ->name('calendar.filter');

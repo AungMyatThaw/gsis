@@ -1,0 +1,26 @@
+.empty-news {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertical alignment */
+    align-items: center;     /* Horizontal alignment */
+    text-align: center;
+
+    min-height: 70vh;
+    padding: 60px 20px;
+}
+
+.news-gif {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+}
+
+.empty-news h2 {
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+.empty-news p {
+    color: #777;
+    font-size: 15px;
+}
