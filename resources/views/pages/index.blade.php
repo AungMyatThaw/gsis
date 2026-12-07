@@ -138,7 +138,7 @@
                             Sed dignissim lacinia nunc. Curabitur tortor pellentesque nibh aenean quam in scelerisque.
                         </p>
                         <div class="gsis-card-footer">
-                            <a href="#" class="btn-gsis-primary">Show More</a>
+                            <a href="{{ route('calendar.filter') }}" class="btn-gsis-primary">Show More</a>
                         </div>
                     </div>
                 </article>
@@ -154,7 +154,7 @@
                             Fusce nec tellus sed augue semper porta. Mauris massa vestibulum lacinia arcu eget nulla.
                         </p>
                         <div class="gsis-card-footer">
-                            <a href="#" class="btn-gsis-primary">Show More</a>
+                            <a href="{{ route('news') }}" class="btn-gsis-primary">Show More</a>
                         </div>
                     </div>
                 </article>

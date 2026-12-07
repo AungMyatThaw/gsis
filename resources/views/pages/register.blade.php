@@ -2,9 +2,9 @@
 
 @section('title', 'Register')
 
-@push('styles')
+@section('styles')
     <link href="{{ asset('css/register.css') }}" rel="stylesheet">
-@endpush
+@endsection
 
 @section('content')
 <main class="gsis-register">
@@ -49,6 +49,6 @@
 </main>
 @endsection
 
-@push('scripts')
+@section('scripts')
     <script src="{{ asset('js/register.js') }}" defer></script>
-@endpush
+@endsection

@@ -1,26 +1,177 @@
-.empty-news {
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* Vertical alignment */
-    align-items: center;     /* Horizontal alignment */
-    text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.53.0/dist/tabler-icons.min.css');
 
-    min-height: 70vh;
-    padding: 60px 20px;
+:root {
+    --gsis-bg: #F8F9FC;
+    --gsis-surface: #FFFFFF;
+    --gsis-primary: #243B82;
+    --gsis-primary-hover: #1E326D;
+    --gsis-accent: #E85D45;
+    --gsis-accent-hover: #D94D37;
+    --gsis-text: #1F2937;
+    --gsis-text-muted: #4B5563;
+    --gsis-border: #E5E7EB;
+
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, Cambria, serif;
+}
+
+.gsis-news-page {
+    background-color: var(--gsis-bg);
+    font-family: var(--font-sans);
+    color: var(--gsis-text);
+    padding: 4rem 1.5rem 5.5rem;
+    min-height: 75vh;
+}
+
+.news-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+.news-header {
+    text-align: left;
+    max-width: 680px;
+    margin: 0 0 3.25rem;
+}
+
+.news-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    color: var(--gsis-text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.news-breadcrumb a {
+    color: var(--gsis-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.news-breadcrumb a:hover {
+    color: var(--gsis-accent);
+}
+
+.news-title {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0 0 0.75rem;
+    line-height: 1.15;
+}
+
+@media (min-width: 768px) {
+    .news-title {
+        font-size: 2.75rem;
+    }
+}
+
+.news-subtitle {
+    font-size: 0.975rem;
+    line-height: 1.65;
+    color: var(--gsis-text-muted);
+    margin: 0;
+}
+
+/* Empty State */
+.empty-news {
+    max-width: 520px;
+    margin: 2rem auto 0;
+    background-color: var(--gsis-surface);
+    border: 1px solid var(--gsis-border);
+    border-radius: 1.25rem;
+    padding: 3rem 2rem;
+    text-align: center;
 }
 
 .news-gif {
-    width: 220px;
-    max-width: 100%;
+    width: 180px;
     height: auto;
+    margin: 0 auto 1.5rem;
+    display: block;
 }
 
 .empty-news h2 {
-    font-size: 28px;
-    margin-top: 20px;
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0 0 0.5rem;
 }
 
 .empty-news p {
-    color: #777;
-    font-size: 15px;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--gsis-text-muted);
+    margin: 0;
+}
+
+/* News Grid & Cards */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .news-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.news-card {
+    background-color: var(--gsis-surface);
+    border: 1px solid var(--gsis-border);
+    border-radius: 1rem;
+    padding: 1.5rem 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(36, 59, 130, 0.22);
+}
+
+.news-card-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: #EEF2FA;
+    margin-bottom: 1.25rem;
+}
+
+.news-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.news-card:hover .news-card-media img {
+    transform: scale(1.03);
+}
+
+.news-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0 0 0.65rem;
+}
+
+.news-card-text {
+    font-size: 0.925rem;
+    line-height: 1.7;
+    color: var(--gsis-text-muted);
+    margin: 0 0 1.25rem;
+    flex: 1 1 auto;
 }

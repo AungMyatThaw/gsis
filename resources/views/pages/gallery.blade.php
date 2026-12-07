@@ -8,74 +8,73 @@
 
 @section('content')
 
-<div class="container mx-auto px-8 md:px-16 lg:px-32 py-10">
+<main class="gsis-gallery-page">
+    <div class="gallery-container">
 
-    {{-- Gallery heading --}}
-    <div class="mb-8">
-        <h1 class="text-3xl font-bold text-base-content">
-            Our Photo Gallery
-        </h1>
+        {{-- Gallery heading --}}
+        <header class="gallery-header">
+            <h1 class="gallery-title">Our Photo Gallery</h1>
+            <p class="gallery-subtitle">
+                Explore our collection of photographs.
+            </p>
+        </header>
 
-        <p class="text-base-content/60 mt-2">
-            Explore our collection of photographs.
-        </p>
-    </div>
+        {{-- Gallery grid --}}
+        <div class="gallery-grid">
 
-    {{-- Gallery grid --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach ($images as $image)
 
-        @foreach ($images as $image)
+                <x-gallery-card :image="$image">
 
-            <x-gallery-card :image="$image">
+                    <h2 class="gallery-card-title">
+                        {{ $image['title'] }}
+                    </h2>
 
-                <h2 class="card-title text-md font-quicksand">
-                    {{ $image['title'] }}
-                </h2>
+                    <p class="gallery-card-date">
+                        {{ $image['date'] }}
+                    </p>
 
-                <p class="text-sm text-base-content/60 font-quicksand">
-                    {{ $image['date'] }}
-                </p>
+                </x-gallery-card>
 
-            </x-gallery-card>
+            @endforeach
 
-        @endforeach
+        </div>
 
-    </div>
+        {{-- Pagination UI --}}
+        <div class="gallery-pagination">
 
-    {{-- Pagination UI --}}
-    <div class="flex justify-center mt-10 mb-8">
+            <div class="join">
 
-        <div class="join">
+                <button class="join-item btn btn-outline" disabled>
+                    &laquo;
+                </button>
 
-            <button class="join-item btn btn-outline" disabled>
-                «
-            </button>
+                <button class="join-item btn btn-primary">
+                    1
+                </button>
 
-            <button class="join-item btn btn-primary">
-                1
-            </button>
+                <button class="join-item btn btn-outline">
+                    2
+                </button>
 
-            <button class="join-item btn btn-outline">
-                2
-            </button>
+                <button class="join-item btn btn-outline">
+                    3
+                </button>
 
-            <button class="join-item btn btn-outline">
-                3
-            </button>
+                <button class="join-item btn btn-outline">
+                    ...
+                </button>
 
-            <button class="join-item btn btn-outline">
-                ...
-            </button>
+                <button class="join-item btn btn-outline">
+                    &raquo;
+                </button>
 
-            <button class="join-item btn btn-outline">
-                »
-            </button>
+            </div>
 
         </div>
 
     </div>
-
-</div>
+</main>
 
 
 {{-- Lightbox --}}

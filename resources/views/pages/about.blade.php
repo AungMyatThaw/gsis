@@ -2,9 +2,9 @@
 
 @section('title', 'About Us')
 
-@push('styles')
+@section('styles')
     <link href="{{ asset('css/about.css') }}" rel="stylesheet">
-@endpush
+@endsection
 
 @section('content')
 <main class="gsis-about">
@@ -167,6 +167,6 @@
 </main>
 @endsection
 
-@push('scripts')
+@section('scripts')
     <script src="{{ asset('js/about.js') }}" defer></script>
-@endpush
+@endsection

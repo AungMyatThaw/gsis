@@ -25,7 +25,7 @@ Route::get('/gallery', [GalleryController::class, 'index'])
 
 Route::get('/contact', function () {
     return view('pages.contact');
-});
+})->name('contact');
 
 Route::get('/programs/{program}/overview', [ProgramController::class, 'overview'])
     ->whereIn('program', ['receptions', 'primary', 'secondary']);
@@ -35,7 +35,7 @@ Route::get('/programs/{program}/curriculum', [ProgramController::class, 'curricu
 
 Route::get('/news', function () {
     return view('pages.news');
-});
+})->name('news');
 
 Route::get('/calendar/{type?}/{year?}', [App\Http\Controllers\CalendarController::class, 'filter'])
     ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')

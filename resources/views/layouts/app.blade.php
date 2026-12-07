@@ -8,7 +8,7 @@
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('css/home.css') }}" rel="stylesheet">
     <link href="{{ asset('css/alert.css') }}" rel="stylesheet">
-    @stack('styles')
+    @yield('styles')
 </head>
 <body>
 
@@ -17,6 +17,6 @@
     @yield('content')
 
     <script src="{{ asset('js/alert.js') }}" defer></script>
-    @stack('scripts')
+    @yield('scripts')
 </body>
 </html>

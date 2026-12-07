@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.53.0/dist/tabler-icons.min.css');
+
+:root {
+    --gsis-bg: #F8F9FC;
+    --gsis-surface: #FFFFFF;
+    --gsis-primary: #243B82;
+    --gsis-primary-hover: #1E326D;
+    --gsis-accent: #E85D45;
+    --gsis-accent-hover: #D94D37;
+    --gsis-text: #1F2937;
+    --gsis-text-muted: #4B5563;
+    --gsis-border: #E5E7EB;
+
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, Cambria, serif;
+}
+
+.gsis-contact-page {
+    background-color: var(--gsis-bg);
+    font-family: var(--font-sans);
+    color: var(--gsis-text);
+    padding: 4rem 1.5rem 5.5rem;
+    min-height: 75vh;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+.contact-header {
+    text-align: left;
+    max-width: 680px;
+    margin: 0 0 2.75rem;
+}
+
+.contact-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    color: var(--gsis-text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.contact-breadcrumb a {
+    color: var(--gsis-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.contact-breadcrumb a:hover {
+    color: var(--gsis-accent);
+}
+
+.contact-title {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0 0 0.75rem;
+    line-height: 1.15;
+}
+
+@media (min-width: 768px) {
+    .contact-title {
+        font-size: 2.75rem;
+    }
+}
+
+.contact-subtitle {
+    font-size: 0.975rem;
+    line-height: 1.65;
+    color: var(--gsis-text-muted);
+    margin: 0;
+}
+
+/* Main Unified Card Grid */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    align-items: stretch;
+    background-color: var(--gsis-surface);
+    border: 1px solid var(--gsis-border);
+    border-radius: 1.25rem;
+    overflow: hidden;
+}
+
+@media (min-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1.05fr 1fr;
+        gap: 0;
+    }
+}
+
+/* Left Info Panel */
+.contact-info-card {
+    padding: 2.25rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .contact-info-card {
+        padding: 2.5rem;
+    }
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.contact-icon-box {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background-color: #EEF2FA;
+    border: 1px solid rgba(36, 59, 130, 0.14);
+    color: var(--gsis-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.contact-item-title {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0 0 0.25rem;
+}
+
+.contact-item-text {
+    font-size: 0.935rem;
+    line-height: 1.6;
+    color: var(--gsis-text-muted);
+    margin: 0;
+}
+
+.contact-divider {
+    height: 1px;
+    background-color: var(--gsis-border);
+    width: 100%;
+}
+
+/* Application CTA */
+.contact-apply-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background-color: var(--gsis-bg);
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.875rem;
+    padding: 1rem 1.25rem;
+}
+
+.contact-apply-text {
+    font-size: 0.925rem;
+    font-weight: 500;
+    color: var(--gsis-text);
+    margin: 0;
+}
+
+.btn-contact-book {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.4rem;
+    border-radius: 9999px;
+    background-color: var(--gsis-accent);
+    color: #FFFFFF;
+    border: 1.5px solid var(--gsis-accent);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-contact-book:hover {
+    background-color: var(--gsis-accent-hover);
+    border-color: var(--gsis-accent-hover);
+}
+
+/* Working Hours */
+.contact-hours {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--gsis-primary);
+    margin: 0;
+}
+
+.contact-hours i {
+    font-size: 1.15rem;
+    color: var(--gsis-accent);
+}
+
+/* Right Map Panel */
+.contact-map-card {
+    overflow: hidden;
+    min-height: 360px;
+}
+
+.contact-map-card iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    border: 0;
+    display: block;
+}

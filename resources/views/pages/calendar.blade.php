@@ -1,99 +1,118 @@
-
 @extends('layouts.app')
 
 @section('title', 'Academic Calendars')
 
+@section('styles')
+    <link href="{{ asset('css/calendar.css') }}" rel="stylesheet">
+@endsection
+
 @section('content')
+<main class="gsis-calendar-page">
+    <div class="calendar-container">
 
-<div class="mx-auto max-w-6xl px-6 py-12">
+        <header class="calendar-header">
+            <nav class="calendar-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ route('home') }}">Home</a>
+                <span aria-hidden="true">&gt;</span>
+                <span>Academic Calendars</span>
+            </nav>
 
-    <h1>Academic Calendars</h1>
+            <h1 class="calendar-title">Academic Calendars</h1>
+            <p class="calendar-subtitle">
+                Explore term dates, school holidays, and key academic events at Global Stars International School.
+            </p>
+        </header>
 
-    @if (collect($calendars)->flatten(1)->isEmpty())
+        @if (collect($calendars)->flatten(1)->isEmpty())
 
-        <div class="empty-news">
-            <img
-                src="{{ asset('assets/gif/news/Isometric Laptop.svg') }}"
-                alt="Coming soon"
-                class="news-gif"
-            >
-
-            <h2>Coming Soon!</h2>
-
-            <p>We're preparing our academic calendars.</p>
-        </div>
-
-    @else
-
-        <div class="mt-8 flex flex-wrap justify-center gap-8">
-
-            @foreach ($calendars as $category => $items)
-
-                @foreach ($items as $calendar)
-
-                    <div class="flex w-full max-w-[280px] flex-col items-center gap-3">
-
-                        <button
-                            type="button"
-                            onclick="openCalendar('{{ asset($calendar['fileURL']) }}', '{{ $calendar['year'] }}')"
-                            class="flex w-full justify-center overflow-hidden rounded-lg shadow hover:shadow-lg transition"
-                        >
-                            @if (!empty($calendar['image']))
-                                <img
-                                    src="{{ asset($calendar['image']) }}"
-                                    alt="{{ $calendar['year'] }} Calendar"
-                                    class="w-50 hover:scale-105 transition duration-300"
-                                >
-                            @else
-                                <div class="w-full h-[500px] flex flex-col items-center justify-center gap-2 bg-gray-100 text-gray-500 hover:scale-105 transition duration-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M9 13h6M9 17h6" />
-                                    </svg>
-                                    <span class="text-sm font-medium">PDF Calendar</span>
-                                </div>
-                            @endif
-                        </button>
-
-                        <p class="font-semibold text-center">
-                            {{ ucfirst($category) }} - {{ $calendar['year'] }}
-                        </p>
-
-                    </div>
-
-                @endforeach
-
-            @endforeach
-
-        </div>
-
-        <!-- PDF Modal -->
-        <div
-            id="calendarModal"
-            class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4"
-            onclick="if(event.target === this) closeCalendar()"
-        >
-
-            <div class="bg-white w-full max-w-5xl h-[85vh] rounded-lg overflow-hidden flex flex-col">
-
-                <iframe
-                    id="calendarFrame"
-                    class="w-full flex-1"
-                    src=""
-                    title="Academic Calendar PDF"
-                ></iframe>
-
+            <div class="calendar-empty">
+                <img
+                    src="{{ asset('assets/gif/news/Isometric Laptop.svg') }}"
+                    alt="Coming soon"
+                >
+                <h2>Coming Soon!</h2>
+                <p>We're preparing our academic calendars.</p>
             </div>
 
-        </div>
+        @else
 
+            <div class="calendar-grid">
+                @foreach ($calendars as $category => $items)
+                    @foreach ($items as $calendar)
+                        <article class="calendar-card">
+                            <button
+                                type="button"
+                                onclick="openCalendar('{{ asset($calendar['fileURL']) }}', '{{ ucfirst($category) }} - {{ $calendar['year'] }}')"
+                                class="calendar-preview-btn"
+                                aria-label="Preview {{ ucfirst($category) }} {{ $calendar['year'] }} Calendar"
+                            >
+                                @if (!empty($calendar['image']))
+                                    <img
+                                        src="{{ asset($calendar['image']) }}"
+                                        alt="{{ $calendar['year'] }} Calendar"
+                                    >
+                                @else
+                                    <div class="calendar-pdf-placeholder">
+                                        <i class="ti ti-file-type-pdf" aria-hidden="true"></i>
+                                        <span>PDF Calendar</span>
+                                    </div>
+                                @endif
+                            </button>
 
-    @endif
+                            <span class="calendar-category-badge">{{ ucfirst($category) }}</span>
 
-</div>
+                            <h2 class="calendar-card-title">{{ $calendar['year'] }}</h2>
 
+                            <button
+                                type="button"
+                                onclick="openCalendar('{{ asset($calendar['fileURL']) }}', '{{ ucfirst($category) }} - {{ $calendar['year'] }}')"
+                                class="btn-calendar-view"
+                            >
+                                <i class="ti ti-eye" aria-hidden="true"></i>
+                                <span>View Calendar</span>
+                            </button>
+                        </article>
+                    @endforeach
+                @endforeach
+            </div>
+
+            {{-- PDF Modal --}}
+            <div
+                id="calendarModal"
+                class="calendar-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="calendarModalTitle"
+                onclick="if (event.target === this) closeCalendar()"
+            >
+                <div class="calendar-modal-dialog">
+                    <div class="calendar-modal-header">
+                        <h3 class="calendar-modal-title" id="calendarModalTitle">Academic Calendar</h3>
+                        <button
+                            type="button"
+                            class="calendar-modal-close"
+                            onclick="closeCalendar()"
+                            aria-label="Close calendar modal"
+                        >
+                            <i class="ti ti-x" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <iframe
+                        id="calendarFrame"
+                        class="calendar-modal-frame"
+                        src=""
+                        title="Academic Calendar PDF"
+                    ></iframe>
+                </div>
+            </div>
+
+        @endif
+
+    </div>
+</main>
 @endsection
 
 @section('scripts')
-    <script src="{{ asset('js/calendar.js') }}"></script>
+    <script src="{{ asset('js/calendar.js') }}" defer></script>
 @endsection
