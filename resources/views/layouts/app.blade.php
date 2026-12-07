@@ -6,10 +6,17 @@
     <title>@yield('title') | GSIS</title>
 
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/home.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/alert.css') }}" rel="stylesheet">
+    @stack('styles')
 </head>
 <body>
 
+    <x-alert />
+
     @yield('content')
 
+    <script src="{{ asset('js/alert.js') }}" defer></script>
+    @stack('scripts')
 </body>
 </html>

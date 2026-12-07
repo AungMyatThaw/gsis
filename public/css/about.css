@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.53.0/dist/tabler-icons.min.css');
+
+:root {
+    --gsis-bg: #F8F9FC;
+    --gsis-surface: #FFFFFF;
+    --gsis-primary: #243B82;
+    --gsis-primary-hover: #1E326D;
+    --gsis-accent: #E85D45;
+    --gsis-accent-hover: #D94D37;
+    --gsis-text: #1F2937;
+    --gsis-text-muted: #4B5563;
+    --gsis-border: #E5E7EB;
+
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, Cambria, serif;
+}
+
+.gsis-about {
+    background-color: var(--gsis-bg);
+    font-family: var(--font-sans);
+    color: var(--gsis-text);
+}
+
+/* ================================
+   1. About Us + Mission & Vision
+   ================================ */
+.about-hero-section {
+    padding: 4rem 1.5rem 4.5rem;
+    background-color: var(--gsis-bg);
+}
+
+.about-container {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.about-page-title {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    letter-spacing: 0.02em;
+    margin: 0 0 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .about-page-title {
+        font-size: 2.75rem;
+    }
+}
+
+.about-section-subtitle {
+    font-family: var(--font-serif);
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    text-align: center;
+    margin: 0 0 2.75rem;
+}
+
+@media (min-width: 768px) {
+    .about-section-subtitle {
+        font-size: 2.35rem;
+    }
+}
+
+.mission-vision-grid {
+    max-width: 880px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: stretch;
+}
+
+@media (min-width: 768px) {
+    .mission-vision-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem;
+    }
+}
+
+.mv-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: var(--gsis-surface);
+    border-radius: 1rem;
+    padding: 2.25rem 1.75rem;
+    transition: transform 0.25s ease;
+}
+
+.mv-item:hover {
+    transform: translateY(-4px);
+}
+
+.mv-icon-wrap {
+    width: 4.5rem;
+    height: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.mv-icon-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) saturate(100%) invert(21%) sepia(56%) saturate(2250%) hue-rotate(212deg) brightness(88%) contrast(94%);
+    transition: filter 0.25s ease;
+}
+
+.mv-item:hover .mv-icon-wrap img {
+    filter: brightness(0) saturate(100%) invert(47%) sepia(67%) saturate(2016%) hue-rotate(338deg) brightness(95%) contrast(92%);
+}
+
+.mv-content {
+    flex: 1 1 auto;
+}
+
+.mv-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    letter-spacing: 0.05em;
+    margin: 0 0 0.5rem;
+    transition: color 0.25s ease;
+}
+
+.mv-item:hover .mv-title {
+    color: var(--gsis-accent);
+}
+
+.mv-text {
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: var(--gsis-text-muted);
+    margin: 0;
+}
+
+/* ================================
+   2. Mission & Vision Section (Primary Bg)
+   ================================ */
+.about-welcome-section {
+    background-color: var(--gsis-primary);
+    color: #FFFFFF;
+    padding: 4.5rem 1.5rem;
+}
+
+.about-welcome-columns {
+    max-width: 914px;
+    margin: 0 auto;
+    column-count: 1;
+}
+
+@media (min-width: 768px) {
+    .about-welcome-columns {
+        column-count: 2;
+        column-gap: 4rem;
+    }
+}
+
+.about-welcome-columns p {
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: var(--gsis-text-muted);
+    text-align: justify;
+    margin: 0 0 1.25rem;
+}
+
+.about-welcome-columns p:last-child {
+    margin-bottom: 0;
+}
+
+/* ================================
+   3. Principal's Message (Float + Quotes)
+   ================================ */
+.principal-section {
+    background-color: var(--gsis-bg);
+    padding: 5rem 1.5rem 6rem;
+}
+
+.principal-container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.principal-heading {
+    font-family: var(--font-serif);
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    text-align: center;
+    margin: 0 0 2.75rem;
+}
+
+@media (min-width: 768px) {
+    .principal-heading {
+        font-size: 2.35rem;
+    }
+}
+
+.principal-card {
+    position: relative;
+    background-color: var(--gsis-surface);
+    border: 1px solid var(--gsis-border);
+    border-radius: 1.25rem;
+    padding: 2.25rem 1.75rem;
+    box-shadow: 0 10px 30px -8px rgba(36, 59, 130, 0.1);
+}
+
+@media (min-width: 768px) {
+    .principal-card {
+        padding: 3rem 3.25rem;
+    }
+}
+
+.principal-card::after {
+    content: '';
+    display: block;
+    clear: both;
+}
+
+.principal-photo-wrap {
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto 1.75rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: rgba(50, 50, 93, 0.22) 0px 8px 18px -4px, rgba(0, 0, 0, 0.2) 0px 4px 10px -4px;
+    border: 3px solid var(--gsis-surface);
+}
+
+@media (min-width: 768px) {
+    .principal-photo-wrap {
+        float: left;
+        width: 260px;
+        margin: 0.25rem 2.25rem 1.25rem 0;
+    }
+}
+
+.principal-photo-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.principal-message p {
+    font-family: var(--font-sans);
+    font-size: 0.975rem;
+    line-height: 1.85;
+    color: var(--gsis-text-muted);
+    text-align: justify;
+    margin: 0 0 1.15rem;
+}
+
+.principal-salutation {
+    font-weight: 600;
+    color: var(--gsis-primary) !important;
+}
+
+.principal-signoff-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--gsis-border);
+}
+
+.principal-signoff {
+    font-family: var(--font-serif);
+    color: var(--gsis-primary);
+    line-height: 1.6;
+    text-align: right;
+}
+
+.principal-signoff strong {
+    display: block;
+    font-size: 1.05rem;
+}
+
+/* Scroll reveal utility */
+.about-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.about-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}

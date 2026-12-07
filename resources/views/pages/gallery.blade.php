@@ -11,13 +11,7 @@
         Our Photo Gallery
     </h1>
 
-    @if(galleryType('multiple'))
-        @foreach($galleryImages as $image)
-            <div class="card-body">
-                <h2 class="card-title">Image 1</h2>
-                <p>@{{ $created_at }}</p>
-            </div>
-        @endforeach
+
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
 
         <div class="card bg-base-100 shadow-xl">
