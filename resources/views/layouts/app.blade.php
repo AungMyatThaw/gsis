@@ -11,17 +11,17 @@
     <link href="{{ asset('css/alert.css') }}" rel="stylesheet">
     <link href="{{ asset('css/nav&footer.css') }}" rel="stylesheet">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    {{-- <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"> --}}
 
     @yield('styles')
 </head>
 @php
     // Menu data: edit here, and both desktop and mobile menus update.
     $menu = [
-        ['label' => 'Home', 'url' => '#'],
-        ['label' => 'About Us', 'url' => '#'],
+        ['label' => 'Home', 'url' => route('home')],
+        ['label' => 'About Us', 'url' => route('about')],
         [
             'label' => 'Receptions',
             'children' => [
@@ -46,10 +46,15 @@
                 ['label' => 'Principal Message', 'url' => route('programs.principal-message', 'secondary')],
             ],
         ],
-        ['label' => 'Gallery', 'url' => '#'],
+        ['label' => 'Gallery', 'url' => route('gallery')],
         [
             'label' => 'Information',
-            'children' => [['label' => 'Register', 'url' => '#'], ['label' => 'Academic Calendar', 'url' => '#']],
+            'children' => [
+                ['label' => 'Contact Us', 'url' => route('contact')],
+                ['label' => 'Registration Form', 'url' => route('register')],
+                ['label' => 'News', 'url' => route('news')],
+                ['label' => 'Academic Calendar', 'url' => route('calendar.filter')],
+            ],
         ],
     ];
 

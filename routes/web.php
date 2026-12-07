@@ -12,10 +12,6 @@ Route::get('/about', function () {
     return view('pages.about');
 })->name('about');
 
-Route::get('/register', function () {
-    return view('pages.register');
-})->name('register');
-
 Route::get('/gallery', function () {
     return view('pages.gallery');
 });
@@ -23,9 +19,22 @@ Route::get('/gallery', function () {
 Route::get('/gallery', [GalleryController::class, 'index'])
     ->name('gallery');
 
+Route::get('/register', function () {
+    return view('pages.register');
+})->name('register');
+
 Route::get('/contact', function () {
     return view('pages.contact');
 })->name('contact');
+
+Route::get('/news', function () {
+    return view('pages.news');
+})->name('news');
+
+Route::get('/calendar/{type?}/{year?}', [App\Http\Controllers\CalendarController::class, 'filter'])
+    ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')
+    ->where('year', '[0-9]{4}-[0-9]{4}')
+    ->name('calendar.filter');
 
 Route::get('/programs/{program}/overview', [ProgramController::class, 'overview'])
     ->whereIn('program', ['receptions', 'primary', 'secondary'])
@@ -38,11 +47,3 @@ Route::get('/programs/{program}/curriculum', [ProgramController::class, 'curricu
 Route::get('/programs/{program}/principal-message', [ProgramController::class, 'principalMessage'])
     ->whereIn('program', ['receptions', 'primary', 'secondary'])
     ->name('programs.principal-message');
-Route::get('/news', function () {
-    return view('pages.news');
-})->name('news');
-
-Route::get('/calendar/{type?}/{year?}', [App\Http\Controllers\CalendarController::class, 'filter'])
-    ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')
-    ->where('year', '[0-9]{4}-[0-9]{4}')
-    ->name('calendar.filter');
