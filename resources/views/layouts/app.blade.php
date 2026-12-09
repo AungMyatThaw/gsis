@@ -53,7 +53,7 @@
                 ['label' => 'Registration Form', 'url' => route('register')],
                 ['label' => 'News', 'url' => route('news')],
                 ['label' => 'Academic Calendar', 'url' => route('calendar.filter')],
-                ['label' => 'FAQ', 'url' => route('faq')],
+                ['label' => 'FAQ', 'url' => route('faqs')],
             ],
         ],
     ];

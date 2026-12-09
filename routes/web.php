@@ -5,6 +5,7 @@ use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FaqController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 
 Route::get('/', function () {
     return view('pages.index');
@@ -50,5 +51,9 @@ Route::get('/programs/{program}/principal-message', [ProgramController::class, '
     ->whereIn('program', ['receptions', 'primary', 'secondary'])
     ->name('programs.principal-message');
 
-Route::get('/faq', [FaqController::class, 'index'])
-    ->name('faq');
+Route::get('/faqs', [FaqController::class, 'index'])
+    ->name('faqs');
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('faqs', AdminFaqController::class)->except(['show', 'create', 'edit']);
+});
