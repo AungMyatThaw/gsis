@@ -106,9 +106,8 @@ footer p {
 }
 
 footer a[aria-label] {
-    background-color: rgba(255, 255, 255, 0.12);
+    
     border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #FFFFFF;
     text-decoration: none;
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }

@@ -8,9 +8,21 @@
    ================================ */
 .hero-welcome-section {
     background-color: var(--gsis-bg);
-    padding: 7.5rem 1.5rem 8rem;
+    padding: 3rem 1.25rem 3.5rem;
     color: var(--gsis-text);
     overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+    .hero-welcome-section {
+        padding: 5rem 1.5rem 5.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-welcome-section {
+        padding: 7.5rem 1.5rem 8rem;
+    }
 }
 
 .hero-welcome-container {
@@ -57,7 +69,7 @@
 
 .hero-welcome-title {
     font-family: var(--font-serif);
-    font-size: 2.75rem;
+    font-size: 2.25rem;
     font-weight: 700;
     line-height: 1.1;
     color: var(--gsis-primary);
@@ -67,13 +79,19 @@
 
 @media (min-width: 768px) {
     .hero-welcome-title {
+        font-size: 3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-welcome-title {
         font-size: 3.75rem;
     }
 }
 
 .hero-welcome-text {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1.65;
     color: var(--gsis-text-muted);
     margin: 0;
@@ -81,6 +99,12 @@
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .hero-welcome-text {
+        font-size: 1rem;
+    }
 }
 
 .hero-welcome-text.is-expanded {
@@ -190,14 +214,20 @@
 .hero-slider {
     position: relative;
     width: 100%;
-    height: 320px;
+    height: 240px;
     border-radius: 1.25rem;
     overflow: hidden;
     background-color: #E5E7EB;
     box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
+    .hero-slider {
+        height: 340px;
+    }
+}
+
+@media (min-width: 900px) {
     .hero-slider {
         height: 390px;
     }
@@ -329,7 +359,7 @@
 
 .welcome-title {
     font-family: var(--font-serif);
-    font-size: 2rem;
+    font-size: 1.65rem;
     font-weight: 700;
     color: var(--gsis-primary);
     margin-bottom: 1.25rem;
@@ -338,16 +368,28 @@
 
 @media (min-width: 768px) {
     .welcome-title {
+        font-size: 2.125rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .welcome-title {
         font-size: 2.5rem;
     }
 }
 
 .welcome-text {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1.75;
     color: var(--gsis-text-muted);
     margin-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .welcome-text {
+        font-size: 1rem;
+    }
 }
 
 .welcome-more-text {
@@ -397,7 +439,7 @@
 
 .partners-heading {
     font-family: var(--font-serif);
-    font-size: 1.875rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--gsis-primary);
     text-align: center;
@@ -405,6 +447,12 @@
 }
 
 @media (min-width: 768px) {
+    .partners-heading {
+        font-size: 1.875rem;
+    }
+}
+
+@media (min-width: 1024px) {
     .partners-heading {
         font-size: 2.25rem;
     }
@@ -453,8 +501,20 @@
    4. Featured Cards Section
    ================================ */
 .cards-section {
-    padding: 6.5rem 1.5rem 7rem;
+    padding: 3.5rem 1.25rem 4rem;
     background-color: var(--gsis-bg);
+}
+
+@media (min-width: 768px) {
+    .cards-section {
+        padding: 5rem 1.5rem 5.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cards-section {
+        padding: 6.5rem 1.5rem 7rem;
+    }
 }
 
 .cards-container {
@@ -470,7 +530,7 @@
 
 .cards-heading {
     font-family: var(--font-serif);
-    font-size: 1.875rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--gsis-primary);
     margin-bottom: 0.625rem;
@@ -478,15 +538,27 @@
 
 @media (min-width: 768px) {
     .cards-heading {
+        font-size: 1.875rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cards-heading {
         font-size: 2.25rem;
     }
 }
 
 .cards-subheading {
     font-family: var(--font-sans);
-    font-size: 0.975rem;
+    font-size: 0.9rem;
     color: var(--gsis-text-muted);
     line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+    .cards-subheading {
+        font-size: 0.975rem;
+    }
 }
 
 .cards-grid {
@@ -495,7 +567,13 @@
     gap: 2rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
     .cards-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -505,7 +583,6 @@
     background-color: var(--gsis-surface);
     border-radius: 1rem;
     border: 1px solid var(--gsis-border);
-    box-shadow: 0 6px 22px -6px rgba(36, 59, 130, 0.1);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -515,7 +592,6 @@
 
 .gsis-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px -8px rgba(36, 59, 130, 0.16);
     border-color: rgba(36, 59, 130, 0.22);
 }
 

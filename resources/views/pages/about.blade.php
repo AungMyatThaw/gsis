@@ -9,15 +9,20 @@
 @section('content')
 <main class="gsis-about">
 
-    {{-- 1. About Us + Welcome to GSIS Section --}}
+    {{-- 1. About Us + Welcome Section --}}
     <section class="about-hero-section">
         <div class="about-container">
+            <nav class="about-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ route('home') }}">Home</a>
+                <span aria-hidden="true">&gt;</span>
+                <span>About Us</span>
+            </nav>
+
             <h1 class="about-page-title">ABOUT US</h1>
-            <h2 class="about-section-subtitle">Welcome to GSIS</h2>
 
             <div class="about-welcome-columns about-reveal">
                 <p>
-                    We are delighted to welcome you to our school community. Whether you are a parent exploring
+                    Welcome to Global Stars International School's website! We are delighted to welcome you to our school community. Whether you are a parent exploring
                     educational opportunities for your child, a current member of our school community, or simply
                     interested in learning more about GSIS, we hope this website provides you with valuable insights
                     into who we are and what we believe in.
@@ -69,7 +74,7 @@
     <section class="about-welcome-section">
         <div class="about-container">
             <div class="mission-vision-grid">
-                <article class="mv-item about-reveal">
+                <article class="mv-item gsis-card-shadow about-reveal">
                     <div class="mv-icon-wrap">
                         <img src="{{ asset('images/home/mission.svg') }}" alt="GSIS Mission Icon">
                     </div>
@@ -80,7 +85,7 @@
                     </p>
                 </article>
 
-                <article class="mv-item about-reveal">
+                <article class="mv-item gsis-card-shadow about-reveal">
                     <div class="mv-icon-wrap">
                         <img src="{{ asset('images/home/vision.svg') }}" alt="GSIS Vision Icon">
                     </div>
@@ -95,11 +100,11 @@
     </section>
 
     {{-- 3. A Welcome Message from the Principal --}}
-    <section class="principal-section">
+    <section class="principal-section gsis-bg-gradient">
         <div class="principal-container">
             <h2 class="principal-heading">A Welcome Message from the Principal</h2>
 
-            <article class="principal-card about-reveal">
+            <article class="principal-card gsis-card-shadow about-reveal">
                 <div class="principal-photo-wrap">
                     <img src="{{ asset('images/home/gsisPrinciple.jpg') }}" alt="The Principal of Global Stars International School">
                 </div>

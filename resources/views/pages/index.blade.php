@@ -45,14 +45,15 @@
                     <div class="hero-slider" id="gsisHeroSlider">
                         <div class="hero-slider-stage">
                             <div class="hero-slide is-active">
-                                <img src="{{ asset('images/home/image1.jpeg') }}" alt="Global Stars International School campus highlight 1">
+                                <img src="{{ asset('images/register/gsisSchool.jpeg') }}" alt="Global Stars International School campus highlight 1">
                             </div>
                             <div class="hero-slide">
-                                <img src="{{ asset('images/home/image2.jpeg') }}" alt="Global Stars International School campus highlight 2">
+                                <img src="{{ asset('images/gallery/image3.jpeg') }}" alt="Global Stars International School campus highlight 2">
                             </div>
                             <div class="hero-slide">
-                                <img src="{{ asset('images/home/image3.jpeg') }}" alt="Global Stars International School campus highlight 3">
+                                <img src="{{ asset('images/gallery/image8.jpeg') }}" alt="Global Stars International School campus highlight 3">
                             </div>
+                            
                         </div>
                     </div>
 
@@ -63,7 +64,7 @@
                             id="heroPrevBtn"
                             aria-label="Previous slide"
                         >
-                            <i class="ti ti-chevron-left" aria-hidden="true"></i>
+                            <i class="ti ti-chevron-left text-xl" aria-hidden="true"></i>
                         </button>
 
                         <div class="hero-dots" role="tablist" aria-label="Slide indicators">
@@ -78,7 +79,7 @@
                             id="heroNextBtn"
                             aria-label="Next slide"
                         >
-                            <i class="ti ti-chevron-right" aria-hidden="true"></i>
+                            <i class="ti ti-chevron-right text-xl" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -106,20 +107,20 @@
             <div class="cards-header">
                 <h2 class="cards-heading">Our Academic Pathways</h2>
                 <p class="cards-subheading">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+                    Everything you need to begin and follow your child's learning journey at Global Stars International School, from registration to academic calendar and school news.
                 </p>
             </div>
 
             <div class="cards-grid">
-                <article class="gsis-card">
+                <article class="gsis-card gsis-card-shadow">
                     <div class="gsis-card-media">
                         <img src="{{ asset('images/home/register.svg') }}" alt="Early Years & Reception">
                     </div>
                     <div class="gsis-card-body">
                         <h3 class="gsis-card-title">Register</h3>
                         <p class="gsis-card-text">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.
-                            Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.
+                            Begin your child's journey with Global Stars International School. Complete our simple
+student registration form, and our admissions team will contact to guide you through the next steps.
                         </p>
                         <div class="gsis-card-footer">
                             <a href="{{ route('register') }}" class="btn-gsis-primary">Show More</a>
@@ -127,15 +128,14 @@
                     </div>
                 </article>
 
-                <article class="gsis-card">
+                <article class="gsis-card gsis-card-shadow">
                     <div class="gsis-card-media">
                         <img src="{{ asset('images/home/calendar.svg') }}" alt="Secondary Programme">
                     </div>
                     <div class="gsis-card-body">
                         <h3 class="gsis-card-title">Academic Calendar</h3>
                         <p class="gsis-card-text">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sodales ligula in libero.
-                            Sed dignissim lacinia nunc. Curabitur tortor pellentesque nibh aenean quam in scelerisque.
+                           Plan your school year with ease. View our academic calendars for school schedule, holidays, examinations, parent-teacher meetings, and special events for each year group.
                         </p>
                         <div class="gsis-card-footer">
                             <a href="{{ route('calendar.filter') }}" class="btn-gsis-primary">Show More</a>
@@ -143,15 +143,14 @@
                     </div>
                 </article>
 
-                <article class="gsis-card">
+                <article class="gsis-card gsis-card-shadow">
                     <div class="gsis-card-media">
                         <img src="{{ asset('images/home/latestNews.svg') }}" alt="Primary Programme">
                     </div>
                     <div class="gsis-card-body">
                         <h3 class="gsis-card-title">Latest News</h3>
                         <p class="gsis-card-text">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sagittis ipsum. Praesent mauris.
-                            Fusce nec tellus sed augue semper porta. Mauris massa vestibulum lacinia arcu eget nulla.
+                            Discover what's happening at Global Stars. Read about our latest activities, student achievements, celebrations, and important announcements from our school community.
                         </p>
                         <div class="gsis-card-footer">
                             <a href="{{ route('news') }}" class="btn-gsis-primary">Show More</a>

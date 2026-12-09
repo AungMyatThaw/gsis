@@ -4,9 +4,9 @@
     $tag = 'h' . min($level, 6);
 
     $sizes = [
-        2 => 'text-3xl font-semibold',
-        3 => 'text-xl font-semibold',
-        4 => 'text-lg font-medium',
+        2 => 'text-xl md:text-2xl lg:text-3xl font-semibold',
+        3 => 'text-lg md:text-xl font-semibold',
+        4 => 'text-base md:text-lg font-medium',
     ];
 
     // Marker characters, shared by lists and section titles
@@ -38,7 +38,7 @@
     // $sectionPadding = $level === 2 ? 'p-6' : 'p-2';
 
     $sectionPadding = match (true) {
-        $level === 2 => 'py-6 px-8',
+        $level === 2 => 'py-5 px-5 md:py-6 md:px-8',
         $level === 3 => 'p-2',
         default => '',
     };
@@ -51,17 +51,17 @@
         default => '',
     };
     $sectionContainer = $level === 2 ? 'max-w-[1000px] mx-auto' : '';
-    $sectionBox = $level === 2 ? 'bg-white rounded-xl shadow-xs border border-base-200' : '';
+    $sectionBox = $level === 2 ? 'bg-white rounded-xl gsis-card-shadow border border-base-200' : '';
 
 @endphp
 
 <section
-    class="text-justify {{ $sectionPadding }} {{ $sectionMargin }} {{ $sectionContainer }} {{ $sectionBox }}
-    @if ($level > 2) mx-4 px-4 @endif">
+    class="text-left md:text-justify {{ $sectionPadding }} {{ $sectionMargin }} {{ $sectionContainer }} {{ $sectionBox }}
+    @if ($level > 2) mx-2 md:mx-4 px-2 md:px-4 @endif">
 
     @if (!empty($section['title']))
         <{{ $tag }}
-            class="{{ $sizes[$level] ?? 'text-base font-medium' }} {{ $level === 2 ? 'my-4' : ($level === 3 ? 'my-3' : 'my-2') }} text-navy {{ $markerChar ? 'flex gap-3 items-center' : '' }} {{ !$showTitleBg ? 'text-navy/80' : '' }}">
+            class="font-gsis-serif {{ $sizes[$level] ?? 'text-base font-medium' }} {{ $level === 2 ? 'my-4' : ($level === 3 ? 'my-3' : 'my-2') }} text-navy {{ $markerChar ? 'flex gap-3 items-center' : '' }} {{ !$showTitleBg ? 'text-navy/80' : '' }}">
             @if ($markerChar)
                 <span class="shrink-0 text-orange" aria-hidden="true">{{ $markerChar }}</span>
             @endif

@@ -3,8 +3,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --watch",
-        "build": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --minify"
+        "dev": "tailwindcss -i ./public/css/main.css -o ./public/css/app.css --watch",
+        "build": "tailwindcss -i ./public/css/main.css -o ./public/css/app.css --minify && node -e \"require('fs').cpSync('node_modules/@fortawesome/fontawesome-free/webfonts','public/webfonts',{recursive:true})\""
     },
     "devDependencies": {
         "@tabler/icons-webfont": "^3.53.0",
@@ -13,6 +13,7 @@
         "tailwindcss": "^4.3.5"
     },
     "dependencies": {
+        "@fortawesome/fontawesome-free": "^7.3.1",
         "@tabler/icons": "^3.53.0",
         "@tabler/icons-webfont": "^3.54.0"
     }

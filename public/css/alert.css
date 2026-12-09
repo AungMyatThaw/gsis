@@ -2,7 +2,7 @@
     position: fixed;
     top: 1.25rem;
     right: 1.25rem;
-    z-index: 50;
+    z-index: 9999;
     width: calc(100% - 2.5rem);
     max-width: 360px;
     display: none;

@@ -1,9 +1,14 @@
 .gsis-calendar-page {
-    background-color: var(--gsis-bg);
+    flex: 1;
     font-family: var(--font-sans);
     color: var(--gsis-text);
-    padding: 4rem 1.5rem 5.5rem;
-    min-height: 75vh;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+@media (min-width: 768px) {
+    .gsis-calendar-page {
+        padding: 4rem 1.5rem 5.5rem;
+    }
 }
 
 .calendar-container {
@@ -21,10 +26,10 @@
 .calendar-breadcrumb {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.35rem;
     font-size: 0.875rem;
     color: var(--gsis-text-muted);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
 }
 
 .calendar-breadcrumb a {
@@ -40,7 +45,7 @@
 
 .calendar-title {
     font-family: var(--font-serif);
-    font-size: 2.25rem;
+    font-size: 1.875rem;
     font-weight: 700;
     color: var(--gsis-primary);
     margin: 0 0 0.75rem;
@@ -49,15 +54,27 @@
 
 @media (min-width: 768px) {
     .calendar-title {
+        font-size: 2.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .calendar-title {
         font-size: 2.75rem;
     }
 }
 
 .calendar-subtitle {
-    font-size: 0.975rem;
+    font-size: 0.9rem;
     line-height: 1.65;
     color: var(--gsis-text-muted);
     margin: 0;
+}
+
+@media (min-width: 768px) {
+    .calendar-subtitle {
+        font-size: 0.975rem;
+    }
 }
 
 /* Empty State */
@@ -69,7 +86,6 @@
     border-radius: 1.25rem;
     padding: 3rem 2rem;
     text-align: center;
-    box-shadow: 0 6px 22px -6px rgba(36, 59, 130, 0.1);
 }
 
 .calendar-empty img {
@@ -115,12 +131,11 @@
 
 .calendar-card {
     width: 100%;
-    max-width: 340px;
+    max-width: 370px;
     background-color: var(--gsis-surface);
     border: 1px solid var(--gsis-border);
     border-radius: 1rem;
     padding: 1.5rem 1.5rem 2rem;
-    box-shadow: 0 6px 22px -6px rgba(36, 59, 130, 0.1);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -130,7 +145,6 @@
 
 .calendar-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px -8px rgba(36, 59, 130, 0.16);
     border-color: rgba(36, 59, 130, 0.22);
 }
 
@@ -196,10 +210,9 @@
 
 .calendar-card-title {
     font-family: var(--font-serif);
-    font-size: 1.25rem;
+    font-size: 1.rem;
     font-weight: 700;
     color: var(--gsis-primary);
-    margin: 0 0 1.25rem;
 }
 
 .btn-calendar-view {

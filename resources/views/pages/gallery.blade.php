@@ -8,11 +8,17 @@
 
 @section('content')
 
-<main class="gsis-gallery-page">
+<main class="gsis-gallery-page gsis-bg-gradient">
     <div class="gallery-container">
 
         {{-- Gallery heading --}}
         <header class="gallery-header">
+            <nav class="gallery-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ route('home') }}">Home</a>
+                <span aria-hidden="true">&gt;</span>
+                <span>Gallery</span>
+            </nav>
+
             <h1 class="gallery-title">Our Photo Gallery</h1>
             <p class="gallery-subtitle">
                 Explore our collection of photographs.
@@ -40,38 +46,46 @@
 
         </div>
 
-        {{-- Pagination UI --}}
-        <div class="gallery-pagination">
+        {{-- Pagination UI (shown only when there is more than one page) --}}
+        @php
+            $hasMorePages = $images instanceof \Illuminate\Pagination\AbstractPaginator
+                ? $images->hasPages()
+                : count($images) > 9;
+        @endphp
 
-            <div class="join">
+        @if ($hasMorePages)
+            <div class="gallery-pagination">
 
-                <button class="join-item btn btn-outline" disabled>
-                    &laquo;
-                </button>
+                <div class="join">
 
-                <button class="join-item btn btn-primary">
-                    1
-                </button>
+                    <button class="join-item btn btn-outline" disabled>
+                        &laquo;
+                    </button>
 
-                <button class="join-item btn btn-outline">
-                    2
-                </button>
+                    <button class="join-item btn btn-primary">
+                        1
+                    </button>
 
-                <button class="join-item btn btn-outline">
-                    3
-                </button>
+                    <button class="join-item btn btn-outline">
+                        2
+                    </button>
 
-                <button class="join-item btn btn-outline">
-                    ...
-                </button>
+                    <button class="join-item btn btn-outline">
+                        3
+                    </button>
 
-                <button class="join-item btn btn-outline">
-                    &raquo;
-                </button>
+                    <button class="join-item btn btn-outline">
+                        ...
+                    </button>
+
+                    <button class="join-item btn btn-outline">
+                        &raquo;
+                    </button>
+
+                </div>
 
             </div>
-
-        </div>
+        @endif
 
     </div>
 </main>
