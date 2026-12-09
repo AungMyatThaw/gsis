@@ -1,22 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
-
-:root {
-    --gsis-nav-bg: #243B82;
-    --gsis-nav-bg-hover: #1E326D;
-    --gsis-nav-accent: #E85D45;
-    --gsis-nav-border: rgba(255, 255, 255, 0.14);
-    --gsis-nav-font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-    --gsis-nav-font-serif: 'Source Serif 4', Georgia, Cambria, serif;
-}
-
 /* ================================
    Navbar / Header
    ================================ */
 header.sticky {
-    background-color: var(--gsis-nav-bg);
-    border-bottom: 1px solid var(--gsis-nav-border);
+    background-color: var(--gsis-primary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 4px 16px -4px rgba(17, 24, 39, 0.2);
-    font-family: var(--gsis-nav-font-sans);
+    font-family: var(--font-sans);
 }
 
 header .navbar {
@@ -24,7 +13,7 @@ header .navbar {
 }
 
 header .navbar a span {
-    font-family: var(--gsis-nav-font-serif);
+    font-family: var(--font-serif);
     letter-spacing: -0.01em;
     color: #FFFFFF;
 }
@@ -32,7 +21,7 @@ header .navbar a span {
 /* Desktop Menu Links */
 #desktop-menu > li > a,
 #desktop-menu > li > details > summary {
-    font-family: var(--gsis-nav-font-sans);
+    font-family: var(--font-sans);
     font-size: 0.925rem;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.92);
@@ -50,8 +39,8 @@ header .navbar a span {
 
 /* Desktop Dropdown Submenu */
 #desktop-menu details ul {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
+    background-color: var(--gsis-surface);
+    border: 1px solid var(--gsis-border);
     border-radius: 0.75rem;
     padding: 0.45rem;
     box-shadow: 0 12px 28px -6px rgba(36, 59, 130, 0.18);
@@ -59,10 +48,10 @@ header .navbar a span {
 }
 
 #desktop-menu details ul li a {
-    font-family: var(--gsis-nav-font-sans);
+    font-family: var(--font-sans);
     font-size: 0.875rem;
     font-weight: 500;
-    color: #1F2937;
+    color: var(--gsis-text);
     border-radius: 0.5rem;
     padding: 0.5rem 0.75rem;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -70,21 +59,21 @@ header .navbar a span {
 
 #desktop-menu details ul li a:hover {
     background-color: #EEF2FA;
-    color: var(--gsis-nav-bg);
+    color: var(--gsis-primary);
 }
 
 /* Mobile Menu */
 #mobile-menu {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
+    background-color: var(--gsis-surface);
+    border: 1px solid var(--gsis-border);
     border-radius: 0.875rem;
     box-shadow: 0 16px 32px -8px rgba(36, 59, 130, 0.22);
-    font-family: var(--gsis-nav-font-sans);
+    font-family: var(--font-sans);
 }
 
 #mobile-menu li a,
 #mobile-menu li summary {
-    color: #1F2937;
+    color: var(--gsis-text);
     font-weight: 500;
     border-radius: 0.5rem;
 }
@@ -92,32 +81,45 @@ header .navbar a span {
 #mobile-menu li a:hover,
 #mobile-menu li summary:hover {
     background-color: #EEF2FA;
-    color: var(--gsis-nav-bg);
+    color: var(--gsis-primary);
 }
 
 /* ================================
    Footer
    ================================ */
 footer {
-    background-color: var(--gsis-nav-bg);
-    border-top: 1px solid var(--gsis-nav-border);
-    font-family: var(--gsis-nav-font-sans);
+    background-color: var(--gsis-primary);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: var(--font-sans);
+    padding: 0;
+}
+
+footer .footer-inner {
+    min-height: 4.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
 }
 
 footer p {
     color: rgba(255, 255, 255, 0.82);
+    margin: 0;
 }
 
 footer a[aria-label] {
-    background-color: rgba(255, 255, 255, 0.12);
+    
     border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #FFFFFF;
+    text-decoration: none;
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
+footer a[aria-label] i {
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
 footer a[aria-label]:hover {
-    background-color: var(--gsis-nav-accent);
-    border-color: var(--gsis-nav-accent);
+    background-color: var(--gsis-accent);
+    border-color: var(--gsis-accent);
     color: #FFFFFF;
     transform: translateY(-2px);
 }

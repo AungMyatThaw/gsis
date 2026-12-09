@@ -29,7 +29,7 @@
 
         @if (empty($news))
 
-            <div class="empty-news">
+            <div class="empty-news gsis-card-shadow">
                 <img
                     src="{{ asset('assets/gif/news/Isometric Laptop.svg') }}"
                     alt="Coming soon"
@@ -48,7 +48,7 @@
 
             <div class="news-grid">
                 @foreach ($news as $article)
-                    <article class="news-card">
+                    <article class="news-card gsis-card-shadow">
                         @if (!empty($article['image']))
                             <div class="news-card-media">
                                 <img src="{{ asset($article['image']) }}" alt="{{ $article['title'] ?? 'News image' }}">

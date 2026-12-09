@@ -2,28 +2,30 @@
 
 @section('title', $title)
 
+@section('styles')
+    <link href="{{ asset('css/programs.css') }}" rel="stylesheet">
+@endsection
+
 @section('content')
 
-    <div class="container mx-auto px-8 md:px-16 lg:px-32 py-10">
+<main class="gsis-program-page gsis-bg-gradient">
+    <div class="program-container">
 
-        {{-- Breadcrumb: Primary › Curriculum --}}
-        <div class="inline-block py-2 mb-6 text-sm">
-            <ul class="flex gap-2 items-center">
-                <li>
-                    <a href="{{ url('/programs/' . $slug . '/overview') }}" class="text-navy hover:text-navy/80 font-medium">
-                        {{ $name }}
-                    </a>
-                </li>
-                <span class="text-gray-400 mx-1">&gt;</span>
-                <li class="text-gray-600 font-medium">{{ ucfirst($page) }}</li>
-            </ul>
-        </div>
+        <header class="program-header">
+            <nav class="program-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ url('/programs/' . $slug . '/overview') }}">{{ $name }}</a>
+                <span aria-hidden="true">&gt;</span>
+                <span>{{ ucfirst($page) }}</span>
+            </nav>
 
-        <h1 class="text-5xl font-bold text-navy mb-6 border-b-2 border-navy/20 pb-3">{{ $title }}</h1>
+            <h1 class="program-title">{{ $title }}</h1>
+        </header>
+
         @foreach ($sections as $section)
             <x-program-section :section="$section" />
         @endforeach
 
     </div>
+</main>
 
 @endsection

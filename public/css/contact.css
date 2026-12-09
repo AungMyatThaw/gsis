@@ -1,27 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
-@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.53.0/dist/tabler-icons.min.css');
-
-:root {
-    --gsis-bg: #F8F9FC;
-    --gsis-surface: #FFFFFF;
-    --gsis-primary: #243B82;
-    --gsis-primary-hover: #1E326D;
-    --gsis-accent: #E85D45;
-    --gsis-accent-hover: #D94D37;
-    --gsis-text: #1F2937;
-    --gsis-text-muted: #4B5563;
-    --gsis-border: #E5E7EB;
-
-    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-    --font-serif: 'Source Serif 4', Georgia, Cambria, serif;
-}
-
 .gsis-contact-page {
-    background-color: var(--gsis-bg);
+    flex: 1;
     font-family: var(--font-sans);
     color: var(--gsis-text);
-    padding: 4rem 1.5rem 5.5rem;
-    min-height: 75vh;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+@media (min-width: 768px) {
+    .gsis-contact-page {
+        padding: 4rem 1.5rem 5.5rem;
+    }
 }
 
 .contact-container {
@@ -42,7 +29,7 @@
     gap: 0.35rem;
     font-size: 0.875rem;
     color: var(--gsis-text-muted);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
 }
 
 .contact-breadcrumb a {
@@ -58,7 +45,7 @@
 
 .contact-title {
     font-family: var(--font-serif);
-    font-size: 2.25rem;
+    font-size: 1.875rem;
     font-weight: 700;
     color: var(--gsis-primary);
     margin: 0 0 0.75rem;
@@ -67,15 +54,27 @@
 
 @media (min-width: 768px) {
     .contact-title {
+        font-size: 2.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .contact-title {
         font-size: 2.75rem;
     }
 }
 
 .contact-subtitle {
-    font-size: 0.975rem;
+    font-size: 0.9rem;
     line-height: 1.65;
     color: var(--gsis-text-muted);
     margin: 0;
+}
+
+@media (min-width: 768px) {
+    .contact-subtitle {
+        font-size: 0.975rem;
+    }
 }
 
 /* Main Unified Card Grid */
@@ -220,13 +219,20 @@
 /* Right Map Panel */
 .contact-map-card {
     overflow: hidden;
-    min-height: 360px;
+    min-height: 280px;
 }
 
 .contact-map-card iframe {
     width: 100%;
     height: 100%;
-    min-height: 360px;
+    min-height: 280px;
     border: 0;
     display: block;
+}
+
+@media (min-width: 768px) {
+    .contact-map-card,
+    .contact-map-card iframe {
+        min-height: 360px;
+    }
 }

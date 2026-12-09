@@ -7,7 +7,7 @@
 @endsection
 
 @section('content')
-<main class="gsis-calendar-page">
+<main class="gsis-calendar-page gsis-bg-gradient">
     <div class="calendar-container">
 
         <header class="calendar-header">
@@ -25,7 +25,7 @@
 
         @if (collect($calendars)->flatten(1)->isEmpty())
 
-            <div class="calendar-empty">
+            <div class="calendar-empty gsis-card-shadow">
                 <img
                     src="{{ asset('assets/gif/news/Isometric Laptop.svg') }}"
                     alt="Coming soon"
@@ -39,7 +39,7 @@
             <div class="calendar-grid">
                 @foreach ($calendars as $category => $items)
                     @foreach ($items as $calendar)
-                        <article class="calendar-card">
+                        <article class="calendar-card gsis-card-shadow">
                             <button
                                 type="button"
                                 onclick="openCalendar('{{ asset($calendar['fileURL']) }}', '{{ ucfirst($category) }} - {{ $calendar['year'] }}')"
@@ -59,18 +59,9 @@
                                 @endif
                             </button>
 
-                            <span class="calendar-category-badge">{{ ucfirst($category) }}</span>
+                            <span class="calendar-category-badge">{{  $calendar['year'] }}</span>
 
-                            <h2 class="calendar-card-title">{{ $calendar['year'] }}</h2>
-
-                            <button
-                                type="button"
-                                onclick="openCalendar('{{ asset($calendar['fileURL']) }}', '{{ ucfirst($category) }} - {{ $calendar['year'] }}')"
-                                class="btn-calendar-view"
-                            >
-                                <i class="ti ti-eye" aria-hidden="true"></i>
-                                <span>View Calendar</span>
-                            </button>
+                            <p class="calendar-card-title">{{ ucfirst($category) }}</p>
                         </article>
                     @endforeach
                 @endforeach

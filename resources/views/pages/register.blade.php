@@ -7,11 +7,17 @@
 @endsection
 
 @section('content')
-<main class="gsis-register">
+<main class="gsis-register gsis-bg-gradient">
     <section class="register-split">
 
         {{-- Left Column: Breadcrumb, Heading, Text, Link, Download Button --}}
-        <div class="register-left">
+         <div class="register-left">
+            <img src="{{ asset('images/register/gsisSchool.jpeg') }}" alt="Global Stars International School Registration">
+        </div>
+
+        {{-- Right Column: Full-Height Image --}}
+      
+        <div class="register-right">
             <div class="register-content">
                 <nav class="register-breadcrumb" aria-label="Breadcrumb">
                     <a href="{{ route('home') }}">Home</a>
@@ -22,30 +28,71 @@
                 <h1 class="register-title">Register</h1>
 
                 <p class="register-text">
-                    Lorem ipsum dolor sit amet consectetur. Praesent bibendum amet bibendum convallis.
-                    Consequat massa a commodo magna urna in elementum. Nec cras sit placerat convallis sed.
-                    Lectus convallis amet arcu cras eget ac.
+                    Join the Global Stars family. Make online registration by using the link below, or download the registration form, fill it in, and submit it to our school office.
                 </p>
 
                 <div class="register-link-wrap">
-                    <a href="#" class="register-link">Lorem ipsum elit massa amet</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSepD7SEB0PXijS7pOICg3nH97BMaS9-sKt2ijn3_86afyGG1A/viewform" class="register-link"  target="_blank" >Register Online<i class="ti ti-link"></i></a>
                 </div>
 
                 <div>
-                    <a href="#" class="btn-register-download" id="registerDownloadBtn" download>
+                    <button
+                        type="button"
+                        class="btn-register-download"
+                        id="registerPreviewBtn"
+                        data-pdf-url="{{ asset('assets/register/schoolAdmissionForm.pdf') }}#toolbar=0&navpanes=0"
+                    >
                         <i class="ti ti-download" aria-hidden="true"></i>
-                        <span>Download</span>
-                    </a>
+                        <span>Download Registration Form</span>
+                    </button>
                 </div>
             </div>
         </div>
 
-        {{-- Right Column: Full-Height Image --}}
-        <div class="register-right">
-            <img src="{{ asset('images/home/image1.jpeg') }}" alt="Global Stars International School Registration">
-        </div>
-
     </section>
+
+    {{-- Large PDF Preview Modal --}}
+    <div
+        id="registerPreviewModal"
+        class="register-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="registerModalTitle"
+    >
+        <div class="register-modal-dialog">
+            <div class="register-modal-header">
+                <h2 class="register-modal-title" id="registerModalTitle">School Admission Form</h2>
+
+                <div class="register-modal-actions">
+                    <a
+                        href="{{ asset('assets/register/schoolAdmissionForm.pdf') }}"
+                        class="btn-register-download btn-register-modal-dl"
+                        id="registerDownloadBtn"
+                        download="schoolAdmissionForm.pdf"
+                    >
+                        <i class="ti ti-download" aria-hidden="true"></i>
+                        <span>Download</span>
+                    </a>
+
+                    <button
+                        type="button"
+                        class="register-modal-close"
+                        id="registerModalCloseBtn"
+                        aria-label="Close preview modal"
+                    >
+                        <i class="ti ti-x" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <iframe
+                id="registerPreviewFrame"
+                class="register-modal-frame"
+                src=""
+                title="Student Admission Form PDF Preview"
+            ></iframe>
+        </div>
+    </div>
 </main>
 @endsection
 

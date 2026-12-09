@@ -1,7 +1,6 @@
 @props(['image'])
 
-<div class="card gallery-card bg-base-100 border border-base-200
-            shadow-sm hover:shadow-xl
+<div class="card gallery-card gsis-card-shadow bg-base-100 border border-base-200
             transition-all duration-300 rounded-lg">
 
     <figure class="image-container cursor-pointer">

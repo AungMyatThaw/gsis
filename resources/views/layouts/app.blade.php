@@ -11,17 +11,15 @@
     <link href="{{ asset('css/alert.css') }}" rel="stylesheet">
     <link href="{{ asset('css/nav&footer.css') }}" rel="stylesheet">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 
     @yield('styles')
 </head>
 @php
     // Menu data: edit here, and both desktop and mobile menus update.
     $menu = [
-        ['label' => 'Home', 'url' => '#'],
-        ['label' => 'About Us', 'url' => '#'],
+        ['label' => 'Home', 'url' => route('home')],
+        ['label' => 'About Us', 'url' => route('about')],
         [
             'label' => 'Receptions',
             'children' => [
@@ -46,23 +44,28 @@
                 ['label' => 'Principal Message', 'url' => route('programs.principal-message', 'secondary')],
             ],
         ],
-        ['label' => 'Gallery', 'url' => '#'],
+        ['label' => 'Gallery', 'url' => route('gallery')],
         [
             'label' => 'Information',
-            'children' => [['label' => 'Register', 'url' => '#'], ['label' => 'Academic Calendar', 'url' => '#']],
+            'children' => [
+                ['label' => 'Contact Us', 'url' => route('contact')],
+                ['label' => 'Registration Form', 'url' => route('register')],
+                ['label' => 'News', 'url' => route('news')],
+                ['label' => 'Academic Calendar', 'url' => route('calendar.filter')],
+            ],
         ],
     ];
 
-    // Social icons: "icon" must match a name in components/icon.blade.php
+    // Social icons: Tabler & Font Awesome classes
     $socials = [
-        ['icon' => 'facebook', 'label' => 'Facebook', 'url' => '#'],
-        ['icon' => 'viber', 'label' => 'Viber', 'url' => '#'],
-        ['icon' => 'tiktok', 'label' => 'TikTok', 'url' => '#'],
-        ['icon' => 'telegram', 'label' => 'Telegram', 'url' => '#'],
+        ['icon' => 'fa-brands fa-facebook', 'label' => 'Facebook', 'url' => 'https://www.facebook.com/globalstarsinternationalschool'],
+        // ['icon' => 'fa-brands fa-viber', 'label' => 'Viber', 'url' => '#'],
+        ['icon' => 'fa-brands fa-tiktok', 'label' => 'TikTok', 'url' => 'https://www.tiktok.com/@gsis_pearson?_r=1'],
+        // ['icon' => 'fa-brands fa-telegram', 'label' => 'Telegram', 'url' => '#'],
     ];
 @endphp
 
-<body class="min-h-screen flex flex-col font-sans bg-gradient-to-b from-white via-navy/40 to-orange/20">
+<body class="min-h-screen flex flex-col font-sans">
 
     <x-alert />
 
@@ -72,8 +75,9 @@
 
             <!-- Logo + School name -->
             <div class="flex-1 min-w-0">
-                <a href="/" class="flex items-center gap-3">
-                    <div class="w-9 h-9 bg-gray-300 rounded-md shrink-0"></div>
+                <a href="{{ route('home') }}" class="flex items-center gap-3">
+                    <img src="{{ asset('images/home/gsisLogo.jpeg') }}" alt="GSIS Logo"
+                        class="w-9 h-9 rounded-md object-cover shrink-0">
 
                     <!-- Short name on phones, full name on bigger screens -->
                     <span class="text-lg font-semibold sm:hidden">GSIS</span>
@@ -99,7 +103,7 @@
                                 </details>
                             </li>
                         @else
-                            <li><a href="{{ $item['url'] }}">{{ $item['label'] }}</a></li>
+                            <li><a href="{{ $item['url'] }}">{{ $item['label'] }} </a></li>
                         @endif
                     @endforeach
                 </ul>
@@ -111,8 +115,7 @@
                     <x-icon name="menu" class="w-7 h-7 text-white" />
                 </div>
 
-                <ul id="mobile-menu" tabindex="0"
-                    class="menu dropdown-content bg-white text-base-content rounded-box
+                <ul id="mobile-menu" tabindex="0" class="menu dropdown-content bg-white text-base-content rounded-box
                            z-50 mt-3 w-64 p-2 shadow-lg max-h-[80vh] overflow-y-auto flex-nowrap">
                     @foreach ($menu as $item)
                         @if (isset($item['children']))
@@ -127,7 +130,7 @@
                                 </details>
                             </li>
                         @else
-                            <li><a href="{{ $item['url'] }}">{{ $item['label'] }}</a></li>
+                            <li><a href="{{ $item['url'] }}">{{ $item['label'] }} </a></li>
                         @endif
                     @endforeach
                 </ul>
@@ -138,43 +141,37 @@
 
 
     <!-- ===== Main Content ===== -->
-    <main class="flex-1">
+    <main class="flex-1 flex flex-col">
         @yield('content')
     </main>
 
 
     <!-- ===== Footer ===== -->
-    <footer class="bg-navy text-white py-4">
-        <div
-            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8
-                    flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer class="bg-navy text-white">
+        <div class="footer-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+                    flex flex-col md:flex-row items-center justify-between gap-4">
 
-            <!-- Logo + Copyright -->
-            <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-                <div class="w-9 h-9 bg-gray-300 rounded-md shrink-0"></div>
-
-                <!-- Divider only on bigger screens -->
-                <div class="hidden sm:block h-8 w-px bg-white/30"></div>
-
-                <p class="text-xs sm:text-sm text-white/70">
-                    © {{ date('Y') }} Global Stars International School.
-                    All rights reserved.
-                </p>
-            </div>
+            <!-- Copyright -->
+            <p class="text-xs sm:text-sm text-white/70 text-center md:text-left">
+                © {{ date('Y') }} Global Stars International School.
+                All rights reserved.
+            </p>
 
             <!-- Social links -->
             <div class="flex items-center gap-3">
                 @foreach ($socials as $social)
-                    <a href="{{ $social['url'] }}" aria-label="{{ $social['label'] }}"
-                        class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center
-                               text-white hover:text-white transition-colors">
-                        <x-icon :name="$social['icon']" class="w-5 h-5 text-current" />
+                    <a href="{{ $social['url'] }}" aria-label="{{ $social['label'] }}" class="w-9 h-9 rounded-full bg-white flex items-center justify-center
+                                   text-[var(--gsis-primary)] hover:text-white transition-colors" target="_blank">
+                        <i class="{{ $social['icon'] }}" aria-hidden="true"></i>
+
                     </a>
                 @endforeach
             </div>
 
         </div>
     </footer>
+
+    <x-scroll-to-top />
 
     <script src="{{ asset('js/alert.js') }}" defer></script>
     <script src="{{ asset('js/nav.js') }}" defer></script>

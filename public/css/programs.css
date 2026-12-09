@@ -1,0 +1,64 @@
+.gsis-program-page {
+    flex: 1;
+    font-family: var(--font-sans);
+    color: var(--gsis-text);
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+@media (min-width: 768px) {
+    .gsis-program-page {
+        padding: 4rem 1.5rem 5.5rem;
+    }
+}
+
+.program-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.program-header {
+    text-align: left;
+    margin: 0 0 2rem;
+}
+
+.program-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    color: var(--gsis-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.program-breadcrumb a {
+    color: var(--gsis-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.program-breadcrumb a:hover {
+    color: var(--gsis-accent);
+}
+
+.program-title {
+    font-family: var(--font-serif);
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0;
+    line-height: 1.15;
+    padding-bottom: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .program-title {
+        font-size: 2.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .program-title {
+        font-size: 2.75rem;
+    }
+}

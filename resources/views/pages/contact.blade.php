@@ -3,21 +3,27 @@
 @section('title', 'Contact Us')
 
 @section('styles')
-    <link href="{{ asset('css/contact.css') }}" rel="stylesheet">
+<link href="{{ asset('css/contact.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
-<main class="gsis-contact-page">
+<main class="gsis-contact-page gsis-bg-gradient">
     <div class="contact-container">
 
         <header class="contact-header">
+            <nav class="contact-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ route('home') }}">Home</a>
+                <span aria-hidden="true">&gt;</span>
+                <span>Contact Us</span>
+            </nav>
+
             <h1 class="contact-title">Contact Us</h1>
             <p class="contact-subtitle">
                 Get in touch with us directly via phone, email, or visit our office.
             </p>
         </header>
 
-        <div class="contact-grid">
+        <div class="contact-grid gsis-card-shadow">
 
             {{-- Left: Contact Info Card --}}
             <div class="contact-info-card">
@@ -28,9 +34,9 @@
                             <i class="ti ti-map-pin" aria-hidden="true"></i>
                         </div>
                         <div>
-                            <h2 class="contact-item-title">Office Address</h2>
+                            <h2 class="contact-item-title">School Address</h2>
                             <p class="contact-item-text">
-                                No.43, Aung Chan Tha (2) Street, Aung Myay Tha Si Housing, Kamayut Township, Yangon.
+                                No.43, Corner of Aung Chan Tha (2) Street and Nilar Street, Aung Myay Tha Si Housing, Kamayut Township, Yango, 11041, Myanmar
                             </p>
                         </div>
                     </div>
@@ -43,7 +49,7 @@
                         <div>
                             <h2 class="contact-item-title">Phone Number</h2>
                             <p class="contact-item-text">
-                                09786738115, 09771098582
+                                09 786738115, 09 771098582
                             </p>
                         </div>
                     </div>
@@ -68,11 +74,10 @@
                 <div class="contact-apply-box">
                     <p class="contact-apply-text">If you want to apply for waiting application list:</p>
                     <a
-                        href="https://docs.google.com/forms/d/e/1FAIpQLSfcynJP7aF9HBBY5Ldtmkomd316Hupmjz43hHQjCpSrQHGcdw/viewform"
+                        href="https://docs.google.com/forms/d/e/1FAIpQLSdw3jJD1ULWKYKap3sTeFlVB1-IsKq_YJbWmx8YH9HeRUbGQQ/viewform"
                         class="btn-contact-book"
                         target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                        rel="noopener noreferrer">
                         <span>Book Here</span>
                         <i class="ti ti-chevron-right" aria-hidden="true"></i>
                     </a>
@@ -94,8 +99,7 @@
                     allowfullscreen=""
                     loading="lazy"
                     referrerpolicy="strict-origin-when-cross-origin"
-                    title="GSIS Location Map"
-                ></iframe>
+                    title="GSIS Location Map"></iframe>
             </div>
 
         </div>

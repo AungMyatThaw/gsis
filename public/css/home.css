@@ -1,111 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
-@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.53.0/dist/tabler-icons.min.css');
-
-:root {
-    /* 60-30-10 Color System */
-    --gsis-bg: #F8F9FC;
-    --gsis-surface: #FFFFFF;
-    --gsis-primary: #243B82;
-    --gsis-primary-hover: #1E326D;
-    --gsis-accent: #E85D45;
-    --gsis-accent-hover: #D94D37;
-    --gsis-text: #1F2937;
-    --gsis-text-muted: #4B5563;
-    --gsis-border: #E5E7EB;
-    --gsis-band-bg: #E5E7EB;
-
-    /* Typography */
-    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-    --font-serif: 'Source Serif 4', Georgia, Cambria, serif;
-}
-
-body {
-    background-color: var(--gsis-bg);
-    color: var(--gsis-text);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-}
-
 .gsis-home {
     background-color: var(--gsis-bg);
     font-family: var(--font-sans);
-}
-
-.gsis-heading {
-    font-family: var(--font-serif);
-    color: var(--gsis-primary);
-}
-
-/* ================================
-   GSIS Button System
-   ================================ */
-.btn-gsis-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    background-color: var(--gsis-primary);
-    color: #FFFFFF;
-    border: 1.5px solid var(--gsis-primary);
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-    text-decoration: none;
-}
-
-.btn-gsis-primary:hover {
-    background-color: var(--gsis-primary-hover);
-    border-color: var(--gsis-primary-hover);
-}
-
-.btn-gsis-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.65rem 1.5rem;
-    border-radius: 0.5rem;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    background-color: var(--gsis-accent);
-    color: #FFFFFF;
-    border: 1px solid var(--gsis-accent);
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-    text-decoration: none;
-}
-
-.btn-gsis-secondary:hover {
-    background-color: var(--gsis-accent-hover);
-    border-color: var(--gsis-accent-hover);
-}
-
-.btn-gsis-outline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.65rem 1.5rem;
-    border-radius: 0.5rem;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    background-color: var(--gsis-surface);
-    color: var(--gsis-primary);
-    border: 1.5px solid var(--gsis-primary);
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-    text-decoration: none;
-}
-
-.btn-gsis-outline:hover {
-    background-color: var(--gsis-primary);
-    color: #FFFFFF;
 }
 
 /* ================================
@@ -113,9 +8,21 @@ body {
    ================================ */
 .hero-welcome-section {
     background-color: var(--gsis-bg);
-    padding: 7.5rem 1.5rem 8rem;
+    padding: 3rem 1.25rem 3.5rem;
     color: var(--gsis-text);
     overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+    .hero-welcome-section {
+        padding: 5rem 1.5rem 5.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-welcome-section {
+        padding: 7.5rem 1.5rem 8rem;
+    }
 }
 
 .hero-welcome-container {
@@ -162,7 +69,7 @@ body {
 
 .hero-welcome-title {
     font-family: var(--font-serif);
-    font-size: 2.75rem;
+    font-size: 2.25rem;
     font-weight: 700;
     line-height: 1.1;
     color: var(--gsis-primary);
@@ -172,13 +79,19 @@ body {
 
 @media (min-width: 768px) {
     .hero-welcome-title {
+        font-size: 3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-welcome-title {
         font-size: 3.75rem;
     }
 }
 
 .hero-welcome-text {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1.65;
     color: var(--gsis-text-muted);
     margin: 0;
@@ -186,6 +99,12 @@ body {
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .hero-welcome-text {
+        font-size: 1rem;
+    }
 }
 
 .hero-welcome-text.is-expanded {
@@ -295,14 +214,20 @@ body {
 .hero-slider {
     position: relative;
     width: 100%;
-    height: 320px;
+    height: 240px;
     border-radius: 1.25rem;
     overflow: hidden;
     background-color: #E5E7EB;
     box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
+    .hero-slider {
+        height: 340px;
+    }
+}
+
+@media (min-width: 900px) {
     .hero-slider {
         height: 390px;
     }
@@ -434,7 +359,7 @@ body {
 
 .welcome-title {
     font-family: var(--font-serif);
-    font-size: 2rem;
+    font-size: 1.65rem;
     font-weight: 700;
     color: var(--gsis-primary);
     margin-bottom: 1.25rem;
@@ -443,16 +368,28 @@ body {
 
 @media (min-width: 768px) {
     .welcome-title {
+        font-size: 2.125rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .welcome-title {
         font-size: 2.5rem;
     }
 }
 
 .welcome-text {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1.75;
     color: var(--gsis-text-muted);
     margin-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .welcome-text {
+        font-size: 1rem;
+    }
 }
 
 .welcome-more-text {
@@ -502,7 +439,7 @@ body {
 
 .partners-heading {
     font-family: var(--font-serif);
-    font-size: 1.875rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--gsis-primary);
     text-align: center;
@@ -510,6 +447,12 @@ body {
 }
 
 @media (min-width: 768px) {
+    .partners-heading {
+        font-size: 1.875rem;
+    }
+}
+
+@media (min-width: 1024px) {
     .partners-heading {
         font-size: 2.25rem;
     }
@@ -558,8 +501,20 @@ body {
    4. Featured Cards Section
    ================================ */
 .cards-section {
-    padding: 6.5rem 1.5rem 7rem;
+    padding: 3.5rem 1.25rem 4rem;
     background-color: var(--gsis-bg);
+}
+
+@media (min-width: 768px) {
+    .cards-section {
+        padding: 5rem 1.5rem 5.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cards-section {
+        padding: 6.5rem 1.5rem 7rem;
+    }
 }
 
 .cards-container {
@@ -575,7 +530,7 @@ body {
 
 .cards-heading {
     font-family: var(--font-serif);
-    font-size: 1.875rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--gsis-primary);
     margin-bottom: 0.625rem;
@@ -583,15 +538,27 @@ body {
 
 @media (min-width: 768px) {
     .cards-heading {
+        font-size: 1.875rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cards-heading {
         font-size: 2.25rem;
     }
 }
 
 .cards-subheading {
     font-family: var(--font-sans);
-    font-size: 0.975rem;
+    font-size: 0.9rem;
     color: var(--gsis-text-muted);
     line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+    .cards-subheading {
+        font-size: 0.975rem;
+    }
 }
 
 .cards-grid {
@@ -600,7 +567,13 @@ body {
     gap: 2rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
     .cards-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -610,7 +583,6 @@ body {
     background-color: var(--gsis-surface);
     border-radius: 1rem;
     border: 1px solid var(--gsis-border);
-    box-shadow: 0 6px 22px -6px rgba(36, 59, 130, 0.1);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -620,7 +592,6 @@ body {
 
 .gsis-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px -8px rgba(36, 59, 130, 0.16);
     border-color: rgba(36, 59, 130, 0.22);
 }
 
