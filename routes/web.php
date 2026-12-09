@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\FaqController;
 
 Route::get('/', function () {
     return view('pages.index');
@@ -31,7 +33,7 @@ Route::get('/news', function () {
     return view('pages.news');
 })->name('news');
 
-Route::get('/calendar/{type?}/{year?}', [App\Http\Controllers\CalendarController::class, 'filter'])
+Route::get('/calendar/{type?}/{year?}', [CalendarController::class, 'filter'])
     ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')
     ->where('year', '[0-9]{4}-[0-9]{4}')
     ->name('calendar.filter');
@@ -47,3 +49,6 @@ Route::get('/programs/{program}/curriculum', [ProgramController::class, 'curricu
 Route::get('/programs/{program}/principal-message', [ProgramController::class, 'principalMessage'])
     ->whereIn('program', ['receptions', 'primary', 'secondary'])
     ->name('programs.principal-message');
+
+Route::get('/faq', [FaqController::class, 'index'])
+    ->name('faq');
