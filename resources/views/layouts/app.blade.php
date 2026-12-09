@@ -10,6 +10,7 @@
     <link href="{{ asset('css/home.css') }}" rel="stylesheet">
     <link href="{{ asset('css/alert.css') }}" rel="stylesheet">
     <link href="{{ asset('css/nav&footer.css') }}" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/home/gsisLogo.jpeg') }}">
 
 
 
