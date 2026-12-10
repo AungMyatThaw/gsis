@@ -1,0 +1,227 @@
+.faq-admin-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.btn-faq-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.4rem;
+    border-radius: 9999px;
+    background-color: var(--gsis-accent);
+    color: #ffffff;
+    border: 1.5px solid var(--gsis-accent);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn-faq-add:hover {
+    background-color: var(--gsis-accent-hover);
+    border-color: var(--gsis-accent-hover);
+}
+
+.faq-admin-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--gsis-border);
+}
+
+.faq-admin-row:last-child {
+    border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+    .faq-admin-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.faq-admin-text {
+    min-width: 0;
+}
+
+.faq-admin-question {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0 0 0.25rem;
+}
+
+.faq-admin-answer {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--gsis-text-muted);
+    margin: 0;
+}
+
+.faq-admin-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.faq-admin-actions form {
+    margin: 0;
+}
+
+.btn-faq-edit,
+.btn-faq-delete {
+    padding: 0.5rem 1.1rem;
+    border-radius: 9999px;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.btn-faq-edit {
+    border: 1.5px solid var(--gsis-primary);
+    color: var(--gsis-primary);
+}
+
+.btn-faq-edit:hover {
+    background-color: var(--gsis-primary);
+    color: #ffffff;
+}
+
+.btn-faq-delete {
+    border: 1.5px solid #b42318;
+    color: #b42318;
+}
+
+.btn-faq-delete:hover {
+    background-color: #b42318;
+    color: #ffffff;
+}
+
+/* Modal */
+.faq-modal {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1.25rem;
+    width: min(92vw, 560px);
+    background-color: var(--gsis-surface);
+    color: var(--gsis-text);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.faq-modal::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.faq-modal-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem;
+}
+
+.faq-modal-title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0;
+}
+
+.faq-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.faq-field label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gsis-primary);
+}
+
+.faq-field input,
+.faq-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.935rem;
+    color: var(--gsis-text);
+}
+
+.faq-field input:focus,
+.faq-field textarea:focus {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 1px;
+}
+
+.faq-field textarea {
+    resize: vertical;
+}
+
+.faq-error {
+    margin: 0;
+    font-size: 0.825rem;
+    color: #b42318;
+}
+
+.faq-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+
+.btn-faq-cancel,
+.btn-faq-save {
+    padding: 0.6rem 1.4rem;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.btn-faq-cancel {
+    background: transparent;
+    border: 1.5px solid var(--gsis-border);
+    color: var(--gsis-text);
+}
+
+.btn-faq-cancel:hover {
+    background-color: var(--gsis-bg);
+}
+
+.btn-faq-save {
+    background-color: var(--gsis-accent);
+    border: 1.5px solid var(--gsis-accent);
+    color: #ffffff;
+}
+
+.btn-faq-save:hover {
+    background-color: var(--gsis-accent-hover);
+    border-color: var(--gsis-accent-hover);
+}

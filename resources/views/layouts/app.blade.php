@@ -53,13 +53,18 @@
                 ['label' => 'Registration Form', 'url' => route('register')],
                 ['label' => 'News', 'url' => route('news')],
                 ['label' => 'Academic Calendar', 'url' => route('calendar.filter')],
+                ['label' => 'FAQ', 'url' => route('faqs')],
             ],
         ],
     ];
 
     // Social icons: Tabler & Font Awesome classes
     $socials = [
-        ['icon' => 'fa-brands fa-facebook', 'label' => 'Facebook', 'url' => 'https://www.facebook.com/globalstarsinternationalschool'],
+        [
+            'icon' => 'fa-brands fa-facebook',
+            'label' => 'Facebook',
+            'url' => 'https://www.facebook.com/globalstarsinternationalschool',
+        ],
         // ['icon' => 'fa-brands fa-viber', 'label' => 'Viber', 'url' => '#'],
         ['icon' => 'fa-brands fa-tiktok', 'label' => 'TikTok', 'url' => 'https://www.tiktok.com/@gsis_pearson?_r=1'],
         // ['icon' => 'fa-brands fa-telegram', 'label' => 'Telegram', 'url' => '#'],
@@ -116,7 +121,8 @@
                     <x-icon name="menu" class="w-7 h-7 text-white" />
                 </div>
 
-                <ul id="mobile-menu" tabindex="0" class="menu dropdown-content bg-white text-base-content rounded-box
+                <ul id="mobile-menu" tabindex="0"
+                    class="menu dropdown-content bg-white text-base-content rounded-box
                            z-50 mt-3 w-64 p-2 shadow-lg max-h-[80vh] overflow-y-auto flex-nowrap">
                     @foreach ($menu as $item)
                         @if (isset($item['children']))
@@ -149,7 +155,8 @@
 
     <!-- ===== Footer ===== -->
     <footer class="bg-navy text-white">
-        <div class="footer-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+        <div
+            class="footer-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
                     flex flex-col md:flex-row items-center justify-between gap-4">
 
             <!-- Copyright -->
@@ -161,8 +168,10 @@
             <!-- Social links -->
             <div class="flex items-center gap-3">
                 @foreach ($socials as $social)
-                    <a href="{{ $social['url'] }}" aria-label="{{ $social['label'] }}" class="w-9 h-9 rounded-full bg-white flex items-center justify-center
-                                   text-[var(--gsis-primary)] hover:text-white transition-colors" target="_blank">
+                    <a href="{{ $social['url'] }}" aria-label="{{ $social['label'] }}"
+                        class="w-9 h-9 rounded-full bg-white flex items-center justify-center
+                                   text-[var(--gsis-primary)] hover:text-white transition-colors"
+                        target="_blank">
                         <i class="{{ $social['icon'] }}" aria-hidden="true"></i>
 
                     </a>
