@@ -13,8 +13,8 @@ class FaqController extends Controller
      */
     public function index()
     {
-        $faqs = Faq::all();
-        return view('pages.admin.faqs.index', compact('faqs'));
+        $faqs = Faq::latest('id')->get();
+        return view('pages.admin.faq', compact('faqs'));
     }
 
     /**
@@ -32,7 +32,7 @@ class FaqController extends Controller
     {
         $request->validateWithBag('add', [
             'question' => 'required|string|max:255',
-            'answer' => 'required|string',
+            'answer'   => 'required|string',
         ]);
 
         Faq::create($request->only('question', 'answer'));
@@ -59,16 +59,26 @@ class FaqController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Faq $faq)
     {
-        //
+        $request->validateWithBag('edit', [
+            'question' => 'required|string|max:255',
+            'answer'   => 'required|string',
+        ]);
+
+        $faq->update($request->only('question', 'answer'));
+
+        return redirect()->route('admin.faqs.index')->with('success', 'Updated successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Faq $faq)
     {
-        //
+
+        $faq->delete();
+
+        return redirect()->route('admin.faqs.index')->with('success', 'Deleted successfully.');
     }
 }

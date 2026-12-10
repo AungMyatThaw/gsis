@@ -112,7 +112,7 @@
 }
 
 /* Modal */
-.faq-modal {
+/* .faq-modal {
     margin: auto;
     padding: 0;
     border: 0;
@@ -224,4 +224,4 @@ body:has(dialog[open]) {
 .btn-faq-save:hover {
     background-color: var(--gsis-accent-hover);
     border-color: var(--gsis-accent-hover);
-}
+} */

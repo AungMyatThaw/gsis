@@ -1,0 +1,132 @@
+.app-modal {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1.25rem;
+    width: min(92vw, 560px);
+    background-color: var(--gsis-surface);
+    color: var(--gsis-text);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.app-modal::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.app-modal-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem;
+}
+
+.app-modal-title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0;
+}
+
+.app-modal-text {
+    margin: 0;
+    font-size: 0.935rem;
+    line-height: 1.6;
+    color: var(--gsis-text-muted);
+}
+
+.app-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.app-field label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gsis-primary);
+}
+
+.app-field input,
+.app-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.935rem;
+    color: var(--gsis-text);
+}
+
+.app-field input:focus,
+.app-field textarea:focus {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 1px;
+}
+
+.app-field textarea {
+    resize: vertical;
+}
+
+.app-error {
+    margin: 0;
+    font-size: 0.825rem;
+    color: #b42318;
+}
+
+.app-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+
+.btn-modal-cancel,
+.btn-modal-save,
+.btn-modal-danger {
+    padding: 0.6rem 1.4rem;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.btn-modal-cancel {
+    background: transparent;
+    border: 1.5px solid var(--gsis-border);
+    color: var(--gsis-text);
+}
+
+.btn-modal-cancel:hover {
+    background-color: var(--gsis-bg);
+}
+
+.btn-modal-save {
+    background-color: var(--gsis-accent);
+    border: 1.5px solid var(--gsis-accent);
+    color: #ffffff;
+}
+
+.btn-modal-save:hover {
+    background-color: var(--gsis-accent-hover);
+    border-color: var(--gsis-accent-hover);
+}
+
+.btn-modal-danger {
+    background-color: #b42318;
+    border: 1.5px solid #b42318;
+    color: #ffffff;
+}
+
+.btn-modal-danger:hover {
+    background-color: #8e1b12;
+    border-color: #8e1b12;
+}
