@@ -23,20 +23,23 @@
                 </p>
             </header>
 
-            <div class="faq-card gsis-card-shadow">
+            <div class="faq-list">
                 @forelse ($faqs as $faq)
-                    <details class="faq-item">
-                        <summary class="faq-question">
-                            <span>{{ $faq->question }}</span>
-                            <i class="ti ti-chevron-down faq-chevron" aria-hidden="true"></i>
-                        </summary>
-                        <div class="faq-answer">
-                            {!! nl2br(e($faq->answer)) !!}
-                        </div>
-                    </details>
+                    <x-faq-item :faq="$faq" />
                 @empty
-                    <p class="faq-empty">No questions yet.</p>
+                    <p class="faq-empty">No questions yet. Please check back soon.</p>
                 @endforelse
+            </div>
+
+            <div class="faq-cta">
+                <div>
+                    <h2 class="faq-cta-title">Still have questions?</h2>
+                    <p class="faq-cta-text">Our office team is happy to help.</p>
+                </div>
+                <a href="{{ route('contact') }}" class="faq-cta-btn">
+                    <span>Contact Us</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
 
         </div>
