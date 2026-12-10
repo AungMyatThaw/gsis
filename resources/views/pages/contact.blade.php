@@ -94,12 +94,14 @@
 
             {{-- Right: Map --}}
             <div class="contact-map-card">
-                <iframe
+                <!-- <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d348142.114780858!2d96.01676559540176!3d16.83907673074682!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c1949e223e196b%3A0x56fbd271f8080bb4!2sYangon%2C%20Myanmar%20(Burma)!5e1!3m2!1sen!2snl!4v1795770680970!5m2!1sen!2snl"
                     allowfullscreen=""
                     loading="lazy"
                     referrerpolicy="strict-origin-when-cross-origin"
-                    title="GSIS Location Map"></iframe>
+                    title="GSIS Location Map"></iframe> -->
+
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d488.71763957986946!2d96.12467809280598!3d16.831245768256235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c1953c67078b8d%3A0xbd3df6341f064899!2sGlobal%20Stars%20International%20School!5e1!3m2!1sen!2smm!4v1796872633823!5m2!1sen!2smm" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
 
         </div>
