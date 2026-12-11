@@ -1,11 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\GalleryController;
-use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FaqController;
-use App\Http\Controllers\Admin\FaqController as AdminFaqController;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\ProgramController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('pages.index');
@@ -38,6 +38,14 @@ Route::get('/calendar/{type?}/{year?}', [CalendarController::class, 'filter'])
     ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')
     ->where('year', '[0-9]{4}-[0-9]{4}')
     ->name('calendar.filter');
+
+Route::get('/admin_calendar/{type?}/{year?}', [CalendarController::class, 'filterAdmin'])
+    ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')
+    ->where('year', '[0-9]{4}-[0-9]{4}')
+    ->name('admin.calendar');
+
+Route::post('/admin_calendar', [CalendarController::class, 'store'])
+    ->name('admin.calendar.store');
 
 Route::get('/programs/{program}/overview', [ProgramController::class, 'overview'])
     ->whereIn('program', ['receptions', 'primary', 'secondary'])
