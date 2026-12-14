@@ -10,6 +10,7 @@
     $icons = [
         'edit' => ['fa-pencil', 'Edit'],
         'delete' => ['fa-trash-can', 'Delete'],
+        'assign' => ['fa-pen', 'Assign'],
     ];
     [$icon, $label] = $icons[$variant];
 @endphp

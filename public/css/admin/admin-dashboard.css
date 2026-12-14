@@ -268,3 +268,124 @@
     border-color: #b42318;
     color: #ffffff;
 }
+
+/* ---------- Table password column ---------- */
+.dash-col-password {
+    width: 13rem;
+    white-space: nowrap;
+}
+
+.pw-text {
+    font-family: monospace;
+    font-size: 0.85rem;
+    user-select: all;
+}
+
+.btn-toggle-pw {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.2rem;
+    font-size: 0.85rem;
+    color: var(--gsis-text-muted);
+    margin-left: 0.4rem;
+    vertical-align: middle;
+}
+
+.btn-toggle-pw:hover {
+    color: var(--gsis-primary);
+}
+
+/* ================= Wide tables (many columns) ================= */
+.dash-table-wrap {
+    scrollbar-width: thin;
+}
+
+.dash-table--wide {
+    min-width: 980px;
+    font-size: 0.875rem;
+}
+
+.dash-table--wide th,
+.dash-table--wide td {
+    padding: 0.8rem 1rem;
+}
+
+.dash-table--wide th:first-child,
+.dash-table--wide td:first-child {
+    padding-left: 1.5rem;
+}
+
+.dash-table--wide th:last-child,
+.dash-table--wide td:last-child {
+    padding-right: 1.5rem;
+}
+
+/* Keep short values (phone, date) on one line */
+.dash-nowrap {
+    white-space: nowrap;
+}
+
+.dash-date {
+    font-variant-numeric: tabular-nums;
+}
+
+.dash-muted {
+    color: var(--gsis-text-muted);
+}
+
+.dash-badge {
+    white-space: nowrap;
+}
+
+/* One line, cut off with "..." */
+.dash-truncate {
+    display: block;
+    max-width: 11rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Up to two lines, then "..." */
+.dash-clamp {
+    display: -webkit-box;
+    max-width: 14rem;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    line-height: 1.45;
+}
+
+/* Password: same width whether hidden or shown */
+.dash-col-password {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.pw-text {
+    display: inline-block;
+    width: 8.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Actions stay visible while the table scrolls sideways */
+.dash-table--wide .dash-col-actions {
+    position: sticky;
+    right: 0;
+    background-color: var(--gsis-surface);
+    box-shadow: -10px 0 10px -10px rgba(15, 23, 42, 0.15);
+}
+
+.dash-table--wide th.dash-col-actions {
+    background-color: #f6f8fc;
+}
+
+.dash-table--wide tbody tr:hover .dash-col-actions {
+    background-color: #f8faff;
+}

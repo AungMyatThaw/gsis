@@ -137,3 +137,32 @@ body:has(dialog[open]) {
     background-color: #8e1b12;
     border-color: #8e1b12;
 }
+
+/* ---------- Form password toggle ---------- */
+.app-password-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.app-password-input input {
+    padding-right: 2.6rem;
+}
+
+.app-password-input .btn-toggle-pw {
+    position: absolute;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--gsis-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-password-input .btn-toggle-pw:hover {
+    color: var(--gsis-primary);
+}

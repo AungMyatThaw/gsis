@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\AcademicYearController;
 use App\Http\Controllers\Admin\ClassPageController;
 use App\Http\Controllers\Admin\SchoolClassController;
+use App\Http\Controllers\Admin\StudentController;
 
 Route::get('/', function () {
     return view('pages.index');
@@ -68,4 +69,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('classes', SchoolClassController::class)
         ->only(['store', 'update', 'destroy'])
         ->parameters(['classes' => 'school_class']);
+
+    Route::resource('students', StudentController::class)
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->parameters(['students' => 'student']);
+
+    Route::patch('students/{student}/enrollment', [StudentController::class, 'updateEnrollment'])
+        ->name('students.enrollment');
 });

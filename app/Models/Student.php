@@ -22,4 +22,9 @@ class Student extends Model
     {
         return $this->hasMany(Enrollment::class);
     }
+
+    public function currentEnrollment()
+    {
+        return $this->enrollments()->latest('id')->first();
+    }
 }
