@@ -1,0 +1,270 @@
+/* ---------- Page frame (same spacing as Contact and FAQ) ---------- */
+.dash-page {
+    flex: 1;
+    font-family: var(--font-sans);
+    color: var(--gsis-text);
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+@media (min-width: 768px) {
+    .dash-page {
+        padding: 4rem 1.5rem 5.5rem;
+    }
+}
+
+.dash-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ---------- Page header ---------- */
+.dash-header {
+    max-width: 680px;
+    margin: 0 0 2.5rem;
+}
+
+.dash-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    color: var(--gsis-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.dash-breadcrumb a {
+    color: var(--gsis-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.dash-breadcrumb a:hover {
+    color: var(--gsis-accent);
+}
+
+.dash-title {
+    font-family: var(--font-serif);
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0 0 0.75rem;
+    line-height: 1.15;
+}
+
+@media (min-width: 768px) {
+    .dash-title {
+        font-size: 2.25rem;
+    }
+}
+@media (min-width: 1024px) {
+    .dash-title {
+        font-size: 2.75rem;
+    }
+}
+
+.dash-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--gsis-text-muted);
+    margin: 0;
+}
+
+/* ---------- Layout of cards ---------- */
+.dash-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .dash-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------- Card ---------- */
+.dash-card {
+    background-color: var(--gsis-surface);
+    border: 1px solid var(--gsis-border);
+    border-radius: 1.25rem;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 8px 24px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+}
+
+.dash-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.dash-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0;
+}
+
+.dash-card-sub {
+    margin: 0.2rem 0 0;
+    font-size: 0.825rem;
+    color: var(--gsis-text-muted);
+}
+
+.btn-dash-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.2rem;
+    border-radius: 9999px;
+    background-color: var(--gsis-accent);
+    border: 1.5px solid var(--gsis-accent);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn-dash-add:hover {
+    background-color: var(--gsis-accent-hover);
+    border-color: var(--gsis-accent-hover);
+}
+
+/* ---------- Table ---------- */
+.dash-table-wrap {
+    overflow-x: auto;
+}
+
+.dash-table {
+    width: 100%;
+    min-width: 420px;
+    border-collapse: collapse;
+    font-size: 0.925rem;
+}
+
+.dash-table th {
+    padding: 0.8rem 1.5rem;
+    background-color: #f6f8fc;
+    border-top: 1px solid var(--gsis-border);
+    border-bottom: 1px solid var(--gsis-border);
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gsis-text-muted);
+    white-space: nowrap;
+}
+
+.dash-table td {
+    padding: 0.95rem 1.5rem;
+    border-bottom: 1px solid var(--gsis-border);
+    color: var(--gsis-text);
+    vertical-align: middle;
+}
+
+.dash-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.dash-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.dash-table tbody tr:hover {
+    background-color: #f8faff;
+}
+
+.dash-col-no {
+    width: 4rem;
+    color: var(--gsis-text-muted);
+}
+
+.dash-strong {
+    font-weight: 600;
+    color: var(--gsis-primary);
+}
+
+.dash-col-actions {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.dash-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.4rem;
+}
+
+.dash-badge {
+    display: inline-block;
+    min-width: 2rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 9999px;
+    background-color: #eef2fa;
+    color: var(--gsis-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.dash-empty {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: var(--gsis-text-muted);
+}
+
+/* ---------- Icon buttons ---------- */
+.icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    border: 1px solid var(--gsis-border);
+    background-color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.icon-btn:focus-visible {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 2px;
+}
+
+.icon-btn--edit {
+    color: var(--gsis-primary);
+}
+
+.icon-btn--edit:hover {
+    background-color: var(--gsis-primary);
+    border-color: var(--gsis-primary);
+    color: #ffffff;
+}
+
+.icon-btn--delete {
+    color: #b42318;
+}
+
+.icon-btn--delete:hover {
+    background-color: #b42318;
+    border-color: #b42318;
+    color: #ffffff;
+}

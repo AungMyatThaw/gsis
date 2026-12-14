@@ -6,6 +6,9 @@ use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
+use App\Http\Controllers\Admin\AcademicYearController;
+use App\Http\Controllers\Admin\ClassPageController;
+use App\Http\Controllers\Admin\SchoolClassController;
 
 Route::get('/', function () {
     return view('pages.index');
@@ -56,4 +59,13 @@ Route::get('/faqs', [FaqController::class, 'index'])
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('faqs', AdminFaqController::class)->except(['show', 'create', 'edit']);
+
+    Route::get('classes', [ClassPageController::class, 'index'])->name('classes.index');
+
+    Route::resource('academic-years', AcademicYearController::class)
+        ->only(['store', 'update', 'destroy']);
+
+    Route::resource('classes', SchoolClassController::class)
+        ->only(['store', 'update', 'destroy'])
+        ->parameters(['classes' => 'school_class']);
 });
