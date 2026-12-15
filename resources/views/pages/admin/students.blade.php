@@ -23,6 +23,17 @@
                     </button>
                 </x-slot:actions>
 
+                <colgroup>
+                    <col class="tc-no">
+                    <col>
+                    <col class="tc-phone">
+                    <col class="tc-dob">
+                    <col class="tc-address">
+                    <col class="tc-year">
+                    <col class="tc-class">
+                    <col class="tc-password">
+                    <col class="tc-actions">
+                </colgroup>
                 <thead>
                     <tr>
                         <th class="dash-col-no">No.</th>
@@ -50,15 +61,19 @@
                             <td class="dash-col-no">{{ $loop->iteration }}</td>
 
                             <td class="dash-strong">
-                                <span class="dash-truncate" title="{{ $student->name }}">{{ $student->name }}</span>
+                                <span class="dash-truncate" data-expand
+                                    title="{{ $student->name }}">{{ $student->name }}</span>
                             </td>
 
-                            <td class="dash-nowrap">{{ $student->phone }}</td>
+                            {{-- Phone: plain text, one line, no clamp --}}
+                            <td class="dash-nowrap" title="{{ $student->phone }}">{{ $student->phone }}</td>
 
-                            <td class="dash-nowrap dash-date">{{ $student->dob?->format('Y-m-d') ?? '-' }}</td>
+                            {{-- DOB --}}
+                            <td class="dash-nowrap">{{ $student->dob?->format('Y-m-d') ?? '-' }}</td>
 
+                            {{-- Township: short, one line, "..." only if it is very long --}}
                             <td>
-                                <span class="dash-clamp" title="{{ $student->address }}">{{ $student->address }}</span>
+                                <span class="dash-truncate" title="{{ $student->address }}">{{ $student->address }}</span>
                             </td>
 
                             <td>
@@ -129,4 +144,5 @@
 @section('scripts')
     <script src="{{ asset('js/admin/modal.js') }}" defer></script>
     <script src="{{ asset('js/admin/student-enrollment.js') }}" defer></script>
+    <script src="{{ asset('js/admin/expand.js') }}" defer></script>
 @endsection

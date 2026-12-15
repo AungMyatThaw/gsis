@@ -8,6 +8,7 @@ use App\Models\Enrollment;
 use App\Models\SchoolClass;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
@@ -23,14 +24,23 @@ class StudentController extends Controller
         return view('pages.admin.students', compact('students', 'academicYears', 'classes'));
     }
 
+    private function messages(): array
+    {
+        return [
+            'phone.digits_between' => 'Phone must contain numbers only (7 to 15 digits).',
+            'phone.unique'         => 'This phone number is already used by another student.',
+            'dob.before'           => 'Date of birth must be in the past.',
+        ];
+    }
+
     public function store(Request $request)
     {
         $request->validateWithBag('add_student', [
             'name' => ['required', 'string', 'max:250'],
-            'phone' => ['required', 'string', 'max:20'],
-            'password' => ['required', 'string', 'min:6', 'max:255'],
-            'dob' => ['required', 'date'],
-            'address' => ['required', 'string', 'max:500'],
+            'phone' => ['required', 'digits_between:7,15', 'unique:students,phone'],
+            'password' => ['required', 'string', 'min:6', 'max:100'],
+            'dob' => ['required', 'date', 'before:today'],
+            'address' => ['required', 'string', 'max:50'],
             'academic_year_id' => ['required', 'exists:academic_years,id'],
             'class_id' => ['required', 'exists:classes,id'],
         ]);
@@ -56,10 +66,10 @@ class StudentController extends Controller
     {
         $request->validateWithBag('edit_student', [
             'name' => ['required', 'string', 'max:250'],
-            'phone' => ['required', 'string', 'max:20'],
-            'password' => ['required', 'string', 'min:6', 'max:255'],
-            'dob' => ['required', 'date'],
-            'address' => ['required', 'string', 'max:500'],
+            'phone'    => ['required', 'digits_between:7,15', Rule::unique('students', 'phone')->ignore($student->id)],
+            'password' => ['required', 'string', 'min:6', 'max:100'],
+            'dob' => ['required', 'date', 'before:today'],
+            'address' => ['required', 'string', 'max:50'],
         ]);
 
         $student->update($request->only(['name', 'phone', 'password', 'dob', 'address']));

@@ -297,7 +297,7 @@
 }
 
 /* ================= Wide tables (many columns) ================= */
-.dash-table-wrap {
+/* .dash-table-wrap {
     scrollbar-width: thin;
 }
 
@@ -319,7 +319,7 @@
 .dash-table--wide th:last-child,
 .dash-table--wide td:last-child {
     padding-right: 1.5rem;
-}
+} */
 
 /* Keep short values (phone, date) on one line */
 .dash-nowrap {
@@ -372,6 +372,243 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     vertical-align: middle;
+}
+
+/* Actions stay visible while the table scrolls sideways */
+.dash-table--wide .dash-col-actions {
+    position: sticky;
+    right: 0;
+    background-color: var(--gsis-surface);
+    box-shadow: -10px 0 10px -10px rgba(15, 23, 42, 0.15);
+}
+
+.dash-table--wide th.dash-col-actions {
+    background-color: #f6f8fc;
+}
+
+.dash-table--wide tbody tr:hover .dash-col-actions {
+    background-color: #f8faff;
+}
+
+/* ---------- Wide table: fixed column widths ---------- */
+/* .dash-container--wide {
+    max-width: 1400px;
+}
+
+.dash-table--wide {
+    table-layout: fixed;w
+    min-width: 1240px;
+}
+
+.dash-table--wide th,
+.dash-table--wide td {
+    padding: 0.8rem 0.75rem;
+}
+
+.tc-no {
+    width: 3rem;
+}
+.tc-name {
+    width: 10rem;
+}
+.tc-phone {
+    width: 8rem;
+}
+.tc-dob {
+    width: 7.5rem;
+}
+.tc-year {
+    width: 8rem;
+}
+.tc-class {
+    width: 7.5rem;
+}
+.tc-password {
+    width: 9.5rem;
+}
+.tc-actions {
+    width: 10rem;
+} */
+
+/* In a fixed table the text just fills its column */
+.dash-table--wide .dash-truncate {
+    max-width: 100%;
+}
+.dash-table--wide .dash-clamp {
+    max-width: none;
+}
+.dash-table--wide .pw-text {
+    width: 6.5rem;
+}
+
+/* Click a cut-off cell to see everything */
+[data-expand] {
+    cursor: pointer;
+}
+
+.dash-clamp.is-expanded {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+}
+
+.dash-truncate.is-expanded {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+}
+
+/* Nothing can spill into the next column */
+/* .dash-table--wide td {
+    overflow: hidden;
+}
+
+/* Phone and date: one line, "..." if it ever doesn't fit */
+.dash-table--wide td.dash-nowrap {
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+}
+*/
+
+/* A little more room for the phone number */
+.tc-phone {
+    width: 9.5rem;
+}
+
+/* Any element with data-expand opens fully when clicked */
+/* [data-expand] {
+    cursor: pointer;
+}
+
+[data-expand].is-expanded {
+    width: auto;
+    max-width: 100%;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+} */
+
+/* Keep the eye button beside the password when it opens */
+.pw-text.is-expanded {
+    max-width: calc(100% - 2rem);
+}
+
+/* ================= Students table ================= */
+.dash-table-wrap {
+    scrollbar-width: thin;
+}
+
+.dash-table--wide {
+    table-layout: fixed;
+    min-width: 1180px;
+    font-size: 0.875rem;
+}
+
+.dash-table--wide th,
+.dash-table--wide td {
+    padding: 0.8rem 0.75rem;
+}
+
+.dash-table--wide th {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dash-table--wide td {
+    overflow: hidden; /* nothing can spill into the next column */
+}
+
+.dash-table--wide th:first-child,
+.dash-table--wide td:first-child {
+    padding-left: 1.5rem;
+}
+
+.dash-table--wide th:last-child,
+.dash-table--wide td:last-child {
+    padding-right: 1.5rem;
+}
+
+/* ---- COLUMN WIDTHS: change these numbers to resize a column ---- */
+.tc-no {
+    width: 3.8rem;
+}
+.tc-phone {
+    width: 10.3rem;
+} /* fits 15 digits on one line */
+.tc-dob {
+    width: 7.5rem;
+}
+.tc-address {
+    width: 9rem;
+}
+.tc-year {
+    width: 8.5rem;
+}
+.tc-class {
+    width: 7.5rem;
+}
+.tc-password {
+    width: 10.5rem;
+}
+.tc-actions {
+    width: 9.5rem;
+}
+
+/* ---- Text helpers ---- */
+.dash-nowrap {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.dash-table--wide td.dash-nowrap {
+    text-overflow: ellipsis;
+}
+
+.dash-muted {
+    color: var(--gsis-text-muted);
+}
+
+.dash-badge {
+    white-space: nowrap;
+}
+
+.dash-truncate {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Password: same width whether hidden or shown */
+.dash-col-password {
+    width: auto;
+    white-space: nowrap;
+}
+
+.pw-text {
+    display: inline-block;
+    width: 7.4rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Click to expand (used on the student name only) */
+[data-expand] {
+    cursor: pointer;
+}
+
+[data-expand].is-expanded {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
 }
 
 /* Actions stay visible while the table scrolls sideways */

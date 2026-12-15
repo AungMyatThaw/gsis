@@ -1,10 +1,12 @@
-@props(['name', 'label', 'id', 'bag', 'type' => 'text', 'placeholder' => '', 'maxlength' => 255])
+@props(['name', 'label', 'id', 'bag', 'type' => 'text', 'placeholder' => '', 'maxlength' => 255, 'digits' => false])
 
 <div class="app-field">
     <label for="{{ $id }}">{{ $label }}</label>
-    <input type="{{ $type }}" id="{{ $id }}" name="{{ $name }}"
+    <input type="{{ $digits ? 'tel' : $type }}" id="{{ $id }}" name="{{ $name }}"
         value="{{ $type !== 'password' && $errors->hasBag($bag) ? old($name) : '' }}" placeholder="{{ $placeholder }}"
-        maxlength="{{ $maxlength }}" required>
+        maxlength="{{ $maxlength }}"
+        @if ($digits) inputmode="numeric" pattern="[0-9]{7,15}" title="Numbers only, 7 to 15 digits" data-digits-only @endif
+        required>
     @error($name, $bag)
         <p class="app-error">{{ $message }}</p>
     @enderror
