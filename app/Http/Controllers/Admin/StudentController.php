@@ -10,6 +10,7 @@ use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 
 class StudentController extends Controller
 {
@@ -213,5 +214,75 @@ class StudentController extends Controller
         // return redirect()->route('admin.students.index')
         //     ->with('success', 'Student and enrollment records deleted.');
         return redirect()->back()->with('success', 'Student and enrollment records deleted.');
+    }
+
+    public function bulkAssign(Request $request)
+    {
+        $students = Student::query()
+            ->with(['enrollments.academicYear', 'enrollments.schoolClass'])
+            ->when(
+                $request->filled('current_year_id') || $request->filled('current_class_id'),
+                function ($query) use ($request) {
+                    $query->whereHas('enrollments', function ($enrollment) use ($request) {
+                        $enrollment
+                            ->when(
+                                $request->filled('current_year_id'),
+                                fn($e) => $e->where('academic_year_id', $request->current_year_id)
+                            )
+                            ->when(
+                                $request->filled('current_class_id'),
+                                fn($e) => $e->where('class_id', $request->current_class_id)
+                            );
+                    });
+                }
+            )
+            ->orderBy('name')
+            ->get();
+
+        return view('pages.admin.students-bulk-assign', [
+            'students'      => $students,
+            'academicYears' => AcademicYear::orderByDesc('year_name')->get(),
+            'classes'       => SchoolClass::orderBy('id')->get(),
+        ]);
+    }
+
+    public function bulkAssignUpdate(Request $request)
+    {
+        $data = $request->validateWithBag('bulk_assign', [
+            'student_ids'      => ['required', 'array', 'min:1'],
+            'student_ids.*'    => ['integer', 'exists:students,id'],
+            'academic_year_id' => ['required', 'exists:academic_years,id'],
+            'class_id'         => ['required', 'exists:classes,id'],
+        ], [
+            'student_ids.required'      => 'Select at least one student.',
+            'student_ids.min'           => 'Select at least one student.',
+            'academic_year_id.required' => 'Choose the new academic year.',
+            'class_id.required'         => 'Choose the new class.',
+        ]);
+
+        $ids    = $data['student_ids'];
+        $values = [
+            'academic_year_id' => $data['academic_year_id'],
+            'class_id'         => $data['class_id'],
+        ];
+
+        DB::transaction(function () use ($ids, $values) {
+            // Students who already have an enrollment
+            $already = Enrollment::whereIn('student_id', $ids)->pluck('student_id')->all();
+
+            // 1. One UPDATE query for all of them
+            Enrollment::whereIn('student_id', $ids)->update($values);
+
+            // 2. Students with no enrollment yet get a new row
+            foreach (array_diff($ids, $already) as $studentId) {
+                Enrollment::create($values + ['student_id' => $studentId]);
+            }
+        });
+
+        $year  = AcademicYear::find($values['academic_year_id']);
+        $class = SchoolClass::find($values['class_id']);
+
+        return redirect()->route('admin.students.index')
+            ->with('success', count($ids) . " student(s) assigned to {$year->year_name} / {$class->grade}.");
     }
 }

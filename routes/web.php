@@ -86,6 +86,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->only(['store', 'update', 'destroy'])
         ->parameters(['classes' => 'school_class']);
 
+    Route::get('students/bulk-assign', [StudentController::class, 'bulkAssign'])->name('students.bulk-assign');
+    Route::patch('students/bulk-assign', [StudentController::class, 'bulkAssignUpdate'])->name('students.bulk-assign.update');
+
     Route::resource('students', StudentController::class)
         ->only(['index', 'store', 'update', 'destroy'])
         ->parameters(['students' => 'student']);

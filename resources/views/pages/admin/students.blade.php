@@ -78,7 +78,18 @@
 
             <x-admin.table-card title="Students" subtitle="All students with current academic year and class"
                 :wide="true">
+                {{-- <x-slot:actions>
+                    <button type="button" class="btn-dash-add" data-modal-open="student-add-modal">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        <span>Add Student</span>
+                    </button>
+                </x-slot:actions> --}}
                 <x-slot:actions>
+                    <a href="{{ route('admin.students.bulk-assign') }}" class="btn-dash-outline">
+                        <i class="fa-solid fa-users" aria-hidden="true"></i>
+                        <span>Assign Classes</span>
+                    </a>
+
                     <button type="button" class="btn-dash-add" data-modal-open="student-add-modal">
                         <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         <span>Add Student</span>

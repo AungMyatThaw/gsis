@@ -722,3 +722,212 @@
 .dash-clear:hover {
     color: var(--gsis-accent-hover);
 }
+
+/* ================= Card header with two buttons ================= */
+.dash-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.btn-dash-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.2rem;
+    border-radius: 9999px;
+    border: 1.5px solid var(--gsis-primary);
+    background: transparent;
+    color: var(--gsis-primary);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.btn-dash-outline:hover {
+    background-color: var(--gsis-primary);
+    color: #ffffff;
+}
+
+.btn-dash-add:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-dash-add:disabled:hover {
+    background-color: var(--gsis-accent);
+    border-color: var(--gsis-accent);
+}
+
+/* ================= Bulk assign page ================= */
+.assign-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gsis-primary);
+    text-decoration: none;
+}
+
+.assign-back:hover {
+    color: var(--gsis-accent);
+}
+
+/* Current -> New */
+.assign-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 900px) {
+    .assign-panel {
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
+}
+
+.assign-group {
+    padding: 1.25rem 1.5rem 1.5rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 1.25rem;
+    background-color: var(--gsis-surface);
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.assign-group--new {
+    border-color: var(--gsis-accent);
+    background-color: #fff7f4;
+}
+
+.assign-group-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+}
+
+.assign-group-title span {
+    margin-left: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gsis-text-muted);
+}
+
+.assign-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+}
+
+@media (min-width: 560px) {
+    .assign-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.assign-field label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gsis-text-muted);
+}
+
+.assign-select {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.925rem;
+    color: var(--gsis-text);
+    cursor: pointer;
+}
+
+.assign-select:focus {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 1px;
+}
+
+.assign-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto;
+    border-radius: 9999px;
+    background-color: var(--gsis-accent);
+    color: #ffffff;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    transform: rotate(90deg); /* points down on small screens */
+}
+
+@media (min-width: 900px) {
+    .assign-arrow {
+        transform: none;
+    }
+}
+
+/* Table: checkbox column */
+.dash-col-check {
+    width: 6.5rem;
+    white-space: nowrap;
+}
+
+.assign-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+}
+
+.assign-check input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--gsis-accent);
+    cursor: pointer;
+}
+
+.assign-name {
+    max-width: 18rem;
+}
+
+.assign-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gsis-text-muted);
+}
+
+.assign-errors {
+    margin-bottom: 1rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid #f4c7c2;
+    border-radius: 0.9rem;
+    background-color: #fef3f2;
+    color: #b42318;
+    font-size: 0.875rem;
+}
+
+.assign-errors p {
+    margin: 0;
+}
