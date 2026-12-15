@@ -30,20 +30,20 @@ class AcademicYearController extends Controller
         return redirect()->route('admin.classes.index')->with('success', 'Academic year added.');
     }
 
-    public function update(Request $request, AcademicYear $academicYear)
-    {
-        $request->validateWithBag('edit_year', [
-            'year_name' => [
-                'required',
-                'regex:/^\d{4}-\d{4}$/',
-                Rule::unique('academic_years', 'year_name')->ignore($academicYear->id),
-            ],
-        ], $this->messages());
+    // public function update(Request $request, AcademicYear $academicYear)
+    // {
+    //     $request->validateWithBag('edit_year', [
+    //         'year_name' => [
+    //             'required',
+    //             'regex:/^\d{4}-\d{4}$/',
+    //             Rule::unique('academic_years', 'year_name')->ignore($academicYear->id),
+    //         ],
+    //     ], $this->messages());
 
-        $academicYear->update($request->only('year_name'));
+    //     $academicYear->update($request->only('year_name'));
 
-        return redirect()->route('admin.classes.index')->with('success', 'Academic year updated.');
-    }
+    //     return redirect()->route('admin.classes.index')->with('success', 'Academic year updated.');
+    // }
 
     public function destroy(AcademicYear $academicYear)
     {

@@ -1,15 +1,31 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\GalleryController;
-use App\Http\Controllers\ProgramController;
-use App\Http\Controllers\CalendarController;
-use App\Http\Controllers\FaqController;
-use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\AcademicYearController;
+// use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Admin\ClassPageController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\SchoolClassController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\FaqController;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\ProgramController;
+use Illuminate\Support\Facades\Route;
+
+// get township api
+// Route::get('/api/townships', function () {
+//     $json = Storage::get('data/all-townships.json');
+//     $data = json_decode($json, true);
+
+//     $townships = collect($data)
+//         ->pluck('name.en')
+//         ->filter()
+//         ->unique()
+//         ->sort()
+//         ->values();
+
+//     return response()->json($townships);
+// })->name('api.townships');
 
 Route::get('/', function () {
     return view('pages.index');
@@ -64,7 +80,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('classes', [ClassPageController::class, 'index'])->name('classes.index');
 
     Route::resource('academic-years', AcademicYearController::class)
-        ->only(['store', 'update', 'destroy']);
+        ->only(['store', 'destroy']);
 
     Route::resource('classes', SchoolClassController::class)
         ->only(['store', 'update', 'destroy'])

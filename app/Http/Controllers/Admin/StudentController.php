@@ -8,28 +8,72 @@ use App\Models\Enrollment;
 use App\Models\SchoolClass;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $students = Student::with(['enrollments.academicYear', 'enrollments.schoolClass'])
+        // $students = Student::with(['enrollments.academicYear', 'enrollments.schoolClass'])
+        //     ->latest()
+        //     ->get();
+
+        $students = Student::query()
+            ->with(['enrollments.academicYear', 'enrollments.schoolClass'])
+            ->when(
+                $request->filled('academic_year_id') || $request->filled('class_id'),
+                function ($query) use ($request) {
+                    $query->whereHas('enrollments', function ($enrollment) use ($request) {
+                        $enrollment
+                            ->when(
+                                $request->filled('academic_year_id'),
+                                fn($e) => $e->where('academic_year_id', $request->academic_year_id)
+                            )
+                            ->when(
+                                $request->filled('class_id'),
+                                fn($e) => $e->where('class_id', $request->class_id)
+                            );
+                    });
+                }
+            )
+            ->when($request->filled('q'), function ($query) use ($request) {
+                $term = '%' . $request->q . '%';
+
+                $query->where(function ($search) use ($term) {
+                    $search->where('name', 'like', $term)
+                        ->orWhere('phone', 'like', $term)
+                        ->orWhere('address', 'like', $term);
+                });
+            })
             ->latest()
             ->get();
 
         $academicYears = AcademicYear::orderByDesc('year_name')->get();
         $classes = SchoolClass::orderBy('id')->get();
 
-        return view('pages.admin.students', compact('students', 'academicYears', 'classes'));
+        $path = storage_path('app/data/townships.json');
+        $townships = File::exists($path)
+            ? collect(json_decode(File::get($path), true))
+            ->filter(function ($item) {
+                return collect($item['ancestors'] ?? [])->contains('id', 'MMR013');
+            })
+            ->pluck('name.en')
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values()
+            : collect();
+
+        return view('pages.admin.students', compact('students', 'academicYears', 'classes', 'townships'));
     }
 
     private function messages(): array
     {
         return [
             'phone.digits_between' => 'Phone must contain numbers only (7 to 15 digits).',
-            'phone.unique'         => 'This phone number is already used by another student.',
-            'dob.before'           => 'Date of birth must be in the past.',
+            'phone.unique' => 'This phone number is already used by another student.',
+            'dob.before' => 'Date of birth must be in the past.',
         ];
     }
 
@@ -59,14 +103,15 @@ class StudentController extends Controller
             'class_id' => $request->class_id,
         ]);
 
-        return redirect()->route('admin.students.index')->with('success', 'Student added.');
+        // return redirect()->route('admin.students.index')->with('success', 'Student added.');
+        return redirect()->back()->with('success', 'Student added.');
     }
 
     public function update(Request $request, Student $student)
     {
         $request->validateWithBag('edit_student', [
             'name' => ['required', 'string', 'max:250'],
-            'phone'    => ['required', 'digits_between:7,15', Rule::unique('students', 'phone')->ignore($student->id)],
+            'phone' => ['required', 'digits_between:7,15', Rule::unique('students', 'phone')->ignore($student->id)],
             'password' => ['required', 'string', 'min:6', 'max:100'],
             'dob' => ['required', 'date', 'before:today'],
             'address' => ['required', 'string', 'max:50'],
@@ -74,39 +119,99 @@ class StudentController extends Controller
 
         $student->update($request->only(['name', 'phone', 'password', 'dob', 'address']));
 
-        return redirect()->route('admin.students.index')->with('success', 'Student updated.');
+        // return redirect()->route('admin.students.index')->with('success', 'Student updated.');
+        return redirect()->back()->with('success', 'Student updated.');
     }
+
+    // public function updateEnrollment(Request $request, Student $student)
+    // {
+    //     $request->validateWithBag('student_enrollment', [
+    //         'academic_year_id' => ['required', 'exists:academic_years,id'],
+    //         'class_id' => ['required', 'exists:classes,id'],
+    //     ]);
+
+    //     $data = $request->only(['academic_year_id', 'class_id']);
+
+    //     $enrollment = $student->enrollments()->latest('id')->first();
+
+    //     if ($enrollment) {
+    //         $enrollment->update($data);
+    //     } else {
+    //         Enrollment::create(array_merge($data, ['student_id' => $student->id]));
+    //     }
+
+    //     if ($request->expectsJson()) {
+    //         return response()->json(['success' => true]);
+    //     }
+
+    //     return redirect()->route('admin.students.index')
+    //         ->with('success', "Enrollment updated for {$student->name}.");
+    // }
 
     public function updateEnrollment(Request $request, Student $student)
     {
+        $current = $student->enrollments()->latest('id')->first();
+
+        if (! $current) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No current enrollment found for this student.',
+                ], 422);
+            }
+
+            return back()
+                ->withErrors(['student_enrollment' => 'No current enrollment found for this student.'])
+                ->withInput();
+        }
+
         $request->validateWithBag('student_enrollment', [
-            'academic_year_id' => ['required', 'exists:academic_years,id'],
-            'class_id' => ['required', 'exists:classes,id'],
+            'academic_year_id' => [
+                'required',
+                'exists:academic_years,id',
+                function ($attribute, $value, $fail) use ($current): void {
+                    $newYearId = (int) $value;
+                    $currentYearId = (int) $current->academic_year_id;
+
+                    if ($newYearId === $currentYearId) {
+                        $fail('The new academic year must be different from the current academic year.');
+                    }
+
+                    if ($newYearId < $currentYearId) {
+                        $fail('The new academic year must be later than the current academic year.');
+                    }
+                },
+            ],
+            'class_id' => [
+                'required',
+                'exists:classes,id',
+                function ($attribute, $value, $fail) use ($current): void {
+                    if ((int) $value < (int) $current->class_id) {
+                        $fail('The new class/grade cannot be lower than the current class/grade.');
+                    }
+                },
+            ],
         ]);
 
         $data = $request->only(['academic_year_id', 'class_id']);
 
-        $enrollment = $student->enrollments()->latest('id')->first();
-
-        if ($enrollment) {
-            $enrollment->update($data);
-        } else {
-            Enrollment::create(array_merge($data, ['student_id' => $student->id]));
-        }
+        $current->update($data);
 
         if ($request->expectsJson()) {
             return response()->json(['success' => true]);
         }
 
-        return redirect()->route('admin.students.index')
-            ->with('success', "Enrollment updated for {$student->name}.");
+        // return redirect()->route('admin.students.index')
+        //     ->with('success', "Enrollment updated for {$student->name}.");
+        return redirect()->back()->with('success', "Enrollment updated for {$student->name}.");
     }
 
     public function destroy(Student $student)
     {
         $student->delete();
 
-        return redirect()->route('admin.students.index')
-            ->with('success', 'Student and enrollment records deleted.');
+        // return redirect()->route('admin.students.index')
+        //     ->with('success', 'Student and enrollment records deleted.');
+        return redirect()->back()->with('success', 'Student and enrollment records deleted.');
     }
 }

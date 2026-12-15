@@ -1,4 +1,4 @@
-@props(['academicYears', 'classes'])
+@props(['academicYears', 'classes', 'townships'])
 
 {{-- Add Student --}}
 <x-admin.form-modal id="student-add-modal" title="Add New Student" :action="route('admin.students.store')" :open="$errors->hasBag('add_student')">
@@ -23,8 +23,22 @@
     </div>
 
     <x-admin.field name="dob" label="Date of Birth" type="date" id="student-add-dob" bag="add_student" />
-    <x-admin.field name="address" label="Address" id="student-add-address" bag="add_student"
-        placeholder="e.g. 123 Street, City" :maxlength="500" />
+    {{-- <x-admin.field name="address" label="Address" id="student-add-address" bag="add_student"
+        placeholder="e.g. 123 Street, City" :maxlength="500" /> --}}
+    <div class="app-field">
+        <label for="student-add-address">Township / Address</label>
+        <select name="address" id="student-add-address" class="township-searchable" required>
+            <option value="">Select township</option>
+            @foreach ($townships as $township)
+                <option value="{{ $township }}" @selected($errors->hasBag('add_student') && old('address') === $township)>
+                    {{ $township }}
+                </option>
+            @endforeach
+        </select>
+        @error('address', 'add_student')
+            <p class="app-error">{{ $message }}</p>
+        @enderror
+    </div>
 
     <div class="app-field">
         <label>Academic Year</label>
@@ -76,8 +90,23 @@
         @enderror
     </div>
     <x-admin.field name="dob" label="Date of Birth" type="date" id="student-edit-dob" bag="edit_student" />
-    <x-admin.field name="address" label="Address" id="student-edit-address" bag="edit_student" placeholder="e.g. Insein"
-        :maxlength="500" />
+    {{-- <x-admin.field name="address" label="Address" id="student-edit-address" bag="edit_student" placeholder="e.g. Insein"
+        :maxlength="500" /> --}}
+    <div class="app-field">
+        <label for="student-edit-address">Township / Address</label>
+        <select name="address" id="student-edit-address" class="township-searchable" required>
+            <option value="">Select township</option>
+            @foreach ($townships as $township)
+                <option value="{{ $township }}" @selected($errors->hasBag('edit_student') && old('address') === $township)>
+                    {{ $township }}
+                </option>
+            @endforeach
+        </select>
+        @error('address', 'edit_student')
+            <p class="app-error">{{ $message }}</p>
+        @enderror
+    </div>
+
 </x-admin.form-modal>
 
 {{-- Update Academic Year & Grade (current -> new) --}}
@@ -85,57 +114,65 @@
     submit="Update Enrollment" :action="old('student_id') ? route('admin.students.enrollment', old('student_id')) : ''" :open="$errors->hasBag('student_enrollment')">
     <input type="hidden" name="student_id" value="{{ old('student_id') }}">
 
-    {{-- Student name on top --}}
-    <div class="app-field">
+    {{-- Student name on top (full width, display-only — not edited here) --}}
+    <div class="app-field yg-name">
         <label>Student</label>
-        <input type="text" name="student_name" id="student-yg-name" readonly value="{{ old('student_name') }}">
+        <span class="yg-display" id="student-yg-name-display">{{ old('student_name') }}</span>
     </div>
 
-    {{-- Current Year (from old data) --}}
-    <div class="app-field">
-        <label>Current Academic Year</label>
-        <input type="text" name="current_year_name" id="student-yg-current-year" readonly
-            value="{{ old('current_year_name') }}">
-        <input type="hidden" name="current_year_id" value="{{ old('current_year_id') }}">
-    </div>
+    {{-- Side-by-side comparison: Current vs New --}}
+    <div class="yg-compare">
+        <div class="yg-col yg-col--current">
+            <span class="yg-col-label">Current</span>
 
-    {{-- New Year (dropdown) --}}
-    <div class="app-field">
-        <label>New Academic Year</label>
-        <select name="academic_year_id" id="student-yg-new-year" required>
-            <option value="">Select year</option>
-            @foreach ($academicYears as $year)
-                <option value="{{ $year->id }}" {{ old('academic_year_id') == $year->id ? 'selected' : '' }}>
-                    {{ $year->year_name }}
-                </option>
-            @endforeach
-        </select>
-        @error('academic_year_id', 'student_enrollment')
-            <p class="app-error">{{ $message }}</p>
-        @enderror
-    </div>
+            <div class="app-field yg-field--current">
+                <label>Academic Year</label>
+                <span class="yg-display"
+                    id="student-yg-current-year-display">{{ old('current_year_name') ?? '-' }}</span>
+                <input type="hidden" name="current_year_id" value="{{ old('current_year_id') }}">
+            </div>
 
-    {{-- Current Grade (from old data) --}}
-    <div class="app-field">
-        <label>Current Class / Grade</label>
-        <input type="text" name="current_class_name" id="student-yg-current-class" readonly
-            value="{{ old('current_class_name') }}">
-        <input type="hidden" name="current_class_id" value="{{ old('current_class_id') }}">
-    </div>
+            <div class="app-field yg-field--current">
+                <label>Class / Grade</label>
+                <span class="yg-display"
+                    id="student-yg-current-class-display">{{ old('current_class_name') ?? '-' }}</span>
+                <input type="hidden" name="current_class_id" value="{{ old('current_class_id') }}">
+            </div>
+        </div>
 
-    {{-- New Grade (dropdown) --}}
-    <div class="app-field">
-        <label>New Class / Grade</label>
-        <select name="class_id" id="student-yg-new-class" required>
-            <option value="">Select class</option>
-            @foreach ($classes as $class)
-                <option value="{{ $class->id }}" {{ old('class_id') == $class->id ? 'selected' : '' }}>
-                    {{ $class->grade }}
-                </option>
-            @endforeach
-        </select>
-        @error('class_id', 'student_enrollment')
-            <p class="app-error">{{ $message }}</p>
-        @enderror
+        <div class="yg-col yg-col--new">
+            <span class="yg-col-label">New</span>
+
+            <div class="app-field yg-field--new">
+                <label>Academic Year</label>
+                <select name="academic_year_id" id="student-yg-new-year" required>
+                    <option value="">Select year</option>
+                    @foreach ($academicYears as $year)
+                        <option value="{{ $year->id }}"
+                            {{ old('academic_year_id') == $year->id ? 'selected' : '' }}>
+                            {{ $year->year_name }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('academic_year_id', 'student_enrollment')
+                    <p class="app-error">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="app-field yg-field--new">
+                <label>Class / Grade</label>
+                <select name="class_id" id="student-yg-new-class" required>
+                    <option value="">Select class</option>
+                    @foreach ($classes as $class)
+                        <option value="{{ $class->id }}" {{ old('class_id') == $class->id ? 'selected' : '' }}>
+                            {{ $class->grade }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('class_id', 'student_enrollment')
+                    <p class="app-error">{{ $message }}</p>
+                @enderror
+            </div>
+        </div>
     </div>
 </x-admin.form-modal>

@@ -15,6 +15,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
 
+    {{-- {-- Tom Select CSS --} --}}
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.0/dist/css/tom-select.min.css" rel="stylesheet">
 
     @yield('styles')
 </head>
@@ -185,6 +187,8 @@
 
     <x-scroll-to-top />
 
+
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.0/dist/js/tom-select.complete.min.js"></script>
     <script src="{{ asset('js/alert.js') }}" defer></script>
     <script src="{{ asset('js/nav.js') }}" defer></script>
     @yield('scripts')

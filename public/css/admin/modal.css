@@ -7,6 +7,8 @@
     background-color: var(--gsis-surface);
     color: var(--gsis-text);
     box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    /* Position relative so Tom Select dropdown (appended inside dialog) positions correctly */
+    position: relative;
 }
 
 .app-modal::backdrop {
@@ -165,4 +167,77 @@ body:has(dialog[open]) {
 
 .app-password-input .btn-toggle-pw:hover {
     color: var(--gsis-primary);
+}
+
+/* ---------- Year/Grade comparison modal ---------- */
+.yg-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--gsis-border);
+    padding-top: 1rem;
+}
+
+.yg-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.yg-col-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gsis-text-muted);
+    padding-bottom: 0.4rem;
+    /* border-bottom: 1px solid var(--gsis-border); */
+    margin-bottom: 0.5rem;
+}
+
+.yg-col--current {
+    opacity: 0.85;
+}
+
+.yg-field--current .app-field label {
+    color: var(--gsis-text-muted);
+}
+
+.yg-display {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    /* No border on current data — read-only display only */
+    /* background-color: var(--gsis-bg); */
+    font-family: var(--font-sans);
+    font-size: 0.935rem;
+    color: var(--gsis-text);
+    border-radius: 0.5rem;
+}
+
+.yg-name .yg-display {
+    background-color: #ffffff;
+}
+
+/* Only the NEW year/grade dropdowns get a border */
+.yg-field--new select {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.935rem;
+    color: var(--gsis-text);
+}
+
+.yg-field--new select:focus {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 1px;
+}
+
+@media (max-width: 480px) {
+    .yg-compare {
+        grid-template-columns: 1fr;
+    }
 }

@@ -40,8 +40,8 @@
                                 <td><span class="dash-badge">{{ $year->enrollments_count }}</span></td>
                                 <td class="dash-col-actions">
                                     <div class="dash-actions">
-                                        <x-admin.icon-btn variant="edit" modal="year-edit-modal" :action="route('admin.academic-years.update', $year)"
-                                            :fill="['year_id' => $year->id, 'year_name' => $year->year_name]" />
+                                        {{-- <x-admin.icon-btn variant="edit" modal="year-edit-modal" :action="route('admin.academic-years.update', $year)"
+                                            :fill="['year_id' => $year->id, 'year_name' => $year->year_name]" /> --}}
 
                                         <x-admin.icon-btn variant="delete" modal="year-delete-modal" :action="route('admin.academic-years.destroy', $year)"
                                             :text="$year->year_name" />

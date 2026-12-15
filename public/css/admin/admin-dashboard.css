@@ -204,7 +204,7 @@
 
 .dash-actions {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 0.4rem;
 }
 
@@ -625,4 +625,100 @@
 
 .dash-table--wide tbody tr:hover .dash-col-actions {
     background-color: #f8faff;
+}
+
+/* ================= Toolbar: filters + search ================= */
+.dash-toolbar {
+    padding: 0 1.5rem 1.25rem;
+}
+
+.dash-filter-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+    .dash-filter-form {
+        grid-template-columns: 1fr minmax(16rem, 24rem) 1fr; /* search sits in the true middle */
+    }
+}
+
+.dash-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.dash-select {
+    height: 2.5rem;
+    max-width: 100%;
+    padding: 0 0.9rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 9999px;
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--gsis-text);
+    cursor: pointer;
+}
+
+.dash-select:focus,
+.dash-search input:focus {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 1px;
+}
+
+.dash-search {
+    position: relative;
+}
+
+.dash-search input {
+    width: 100%;
+    height: 2.5rem;
+    padding: 0 1rem 0 2.75rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 9999px;
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--gsis-text);
+}
+
+.dash-search-btn {
+    position: absolute;
+    left: 0.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--gsis-text-muted);
+    cursor: pointer;
+}
+
+.dash-search-btn:hover {
+    color: var(--gsis-primary);
+}
+
+.dash-toolbar-end {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.dash-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gsis-accent);
+    text-decoration: none;
+}
+
+.dash-clear:hover {
+    color: var(--gsis-accent-hover);
 }
