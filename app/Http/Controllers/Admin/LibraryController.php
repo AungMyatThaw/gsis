@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -82,41 +83,117 @@ class LibraryController extends Controller
         return redirect()->route('admin.library.folders.show', $folder)->with('success', 'Folder class assignments updated successfully.');
     }
 
+    // public function storeBook(Request $request, LibraryFolder $folder): RedirectResponse
+    // {
+    //     $contentLength = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
+    //     $postMax = $this->iniBytes((string) ini_get('post_max_size'));
+    //     $uploadMax = $this->iniBytes((string) ini_get('upload_max_filesize'));
+    //     $serverLimit = min($postMax > 0 ? $postMax : PHP_INT_MAX, $uploadMax > 0 ? $uploadMax : PHP_INT_MAX);
+
+    //     if ($contentLength > 0 && $serverLimit !== PHP_INT_MAX && $contentLength > $serverLimit && empty($_POST) && empty($_FILES)) {
+    //         throw ValidationException::withMessages([
+    //             'book' => 'The file is too large for the server. Current server limit is '.ini_get('upload_max_filesize').' (upload_max_filesize) / '.ini_get('post_max_size').' (post_max_size).',
+    //         ])->errorBag('libraryBook');
+    //     }
+
+    //     $validated = $request->validateWithBag('libraryBook', [
+    //         'book_name' => ['required', 'string', 'max:250'],
+    //         'book' => ['required', 'file', 'mimetypes:application/pdf', 'max:524288'],
+    //     ]);
+
+    //     $file = $request->file('book');
+    //     $fileSize = $file->getSize(); // read before storeAs, while the temp file is guaranteed to exist
+
+    //     $extension = $file->getClientOriginalExtension() ?: 'pdf';
+    //     $safeName = preg_replace('/[^A-Za-z0-9_\-]+/', '_', pathinfo((string) $file->getClientOriginalName(), PATHINFO_FILENAME));
+    //     $safeName = trim($safeName, '_') ?: 'book';
+    //     $storedName = $safeName.'_'.now()->format('YmdHis').'.'.$extension;
+
+    //     $path = $file->storeAs('library/'.$folder->id, $storedName, 'local');
+    //     $fullPath = Storage::disk('local')->path($path);
+    //     $header = is_file($fullPath) ? (string) @file_get_contents($fullPath, false, null, 0, 5) : '';
+
+    //     if ($header !== '%PDF-') {
+    //         Storage::disk('local')->delete($path);
+    //         throw ValidationException::withMessages([
+    //             'book' => 'Upload failed or file is corrupted (not a valid PDF). Please try again.',
+    //         ])->errorBag('libraryBook');
+    //     }
+
+    //     LibraryBook::create([
+    //         'library_folder_id' => $folder->id,
+    //         'book_name' => trim($validated['book_name']),
+    //         'book_path' => $path,
+    //         'file_size' => $fileSize,
+    //     ]);
+
+    //     return redirect()->route('admin.library.folders.show', $folder)->with('success', 'Book uploaded successfully.');
+    // }
+
     public function storeBook(Request $request, LibraryFolder $folder): RedirectResponse
     {
         $contentLength = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
         $postMax = $this->iniBytes((string) ini_get('post_max_size'));
         $uploadMax = $this->iniBytes((string) ini_get('upload_max_filesize'));
-        $serverLimit = min($postMax > 0 ? $postMax : PHP_INT_MAX, $uploadMax > 0 ? $uploadMax : PHP_INT_MAX);
 
-        if ($contentLength > 0 && $serverLimit !== PHP_INT_MAX && $contentLength > $serverLimit && empty($_POST) && empty($_FILES)) {
+        $serverLimit = min(
+            $postMax > 0 ? $postMax : PHP_INT_MAX,
+            $uploadMax > 0 ? $uploadMax : PHP_INT_MAX
+        );
+
+        if (
+            $contentLength > 0 &&
+            $serverLimit !== PHP_INT_MAX &&
+            $contentLength > $serverLimit &&
+            empty($_POST) &&
+            empty($_FILES)
+        ) {
             throw ValidationException::withMessages([
-                'book' => 'The file is too large for the server. Current server limit is '.ini_get('upload_max_filesize').' (upload_max_filesize) / '.ini_get('post_max_size').' (post_max_size).',
+                'book' => 'The file is too large for the server.',
             ])->errorBag('libraryBook');
         }
 
         $validated = $request->validateWithBag('libraryBook', [
             'book_name' => ['required', 'string', 'max:250'],
-            'book' => ['required', 'file', 'mimetypes:application/pdf', 'max:524288'],
+
+            'book' => [
+                'required',
+                'file',
+                'max:524288',
+            ],
         ]);
 
         $file = $request->file('book');
-        $fileSize = $file->getSize(); // read before storeAs, while the temp file is guaranteed to exist
+        $extension = strtolower((string) ($file->getClientOriginalExtension() ?: $file->guessExtension() ?: 'bin'));
+        $blockedExtensions = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'phps', 'cgi', 'pl', 'asp', 'aspx', 'jsp'];
 
-        $extension = $file->getClientOriginalExtension() ?: 'pdf';
-        $safeName = preg_replace('/[^A-Za-z0-9_\-]+/', '_', pathinfo((string) $file->getClientOriginalName(), PATHINFO_FILENAME));
-        $safeName = trim($safeName, '_') ?: 'book';
-        $storedName = $safeName.'_'.now()->format('YmdHis').'.'.$extension;
-
-        $path = $file->storeAs('library/'.$folder->id, $storedName, 'local');
-        $fullPath = Storage::disk('local')->path($path);
-        $header = is_file($fullPath) ? (string) @file_get_contents($fullPath, false, null, 0, 5) : '';
-
-        if ($header !== '%PDF-') {
-            Storage::disk('local')->delete($path);
+        if (in_array($extension, $blockedExtensions, true)) {
             throw ValidationException::withMessages([
-                'book' => 'Upload failed or file is corrupted (not a valid PDF). Please try again.',
+                'book' => 'This file type is not allowed.',
             ])->errorBag('libraryBook');
+        }
+
+        $fileSize = $file->getSize();
+
+        $safeName = preg_replace(
+            '/[^A-Za-z0-9_\-]+/',
+            '_',
+            pathinfo((string) $file->getClientOriginalName(), PATHINFO_FILENAME)
+        );
+
+        $safeName = trim($safeName, '_') ?: 'document';
+
+        $storedName = $safeName.'_'.now()->format('YmdHis').'_'.Str::random(6).'.'.$extension;
+
+        // Store privately
+        $path = $file->storeAs(
+            'library/'.$folder->id,
+            $storedName,
+            'local'
+        );
+
+        if (! $path) {
+            throw new \RuntimeException('Unable to store uploaded file.');
         }
 
         LibraryBook::create([
@@ -126,7 +203,9 @@ class LibraryController extends Controller
             'file_size' => $fileSize,
         ]);
 
-        return redirect()->route('admin.library.folders.show', $folder)->with('success', 'Book uploaded successfully.');
+        return redirect()
+            ->route('admin.library.folders.show', $folder)
+            ->with('success', 'File uploaded successfully.');
     }
 
     public function storeBookChunk(Request $request, LibraryFolder $folder): JsonResponse
@@ -172,15 +251,20 @@ class LibraryController extends Controller
 
         $originalName = (string) $validated['original_name'];
         $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-        if ($extension !== 'pdf') {
+        $blockedExtensions = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'phps', 'cgi', 'pl', 'asp', 'aspx', 'jsp', 'exe', 'sh', 'bat', 'cmd', 'com'];
+
+        if ($extension === '' || in_array($extension, $blockedExtensions, true)) {
             $this->cleanupChunkDir($tempDir);
 
-            return response()->json(['ok' => false, 'message' => 'Only PDF files are allowed.'], 422);
+            return response()->json([
+                'ok' => false,
+                'message' => 'This file type is not allowed.',
+            ], 422);
         }
 
         $safeName = preg_replace('/[^A-Za-z0-9_\-]+/', '_', pathinfo($originalName, PATHINFO_FILENAME));
-        $safeName = trim((string) $safeName, '_') ?: 'book';
-        $storedName = $safeName.'_'.now()->format('YmdHis').'.pdf';
+        $safeName = trim((string) $safeName, '_') ?: 'file';
+        $storedName = $safeName.'_'.now()->format('YmdHis').'_'.Str::random(6).'.'.$extension;
         $finalRelative = 'library/'.$folder->id.'/'.$storedName;
         $finalFull = Storage::disk('local')->path($finalRelative);
 
@@ -217,13 +301,6 @@ class LibraryController extends Controller
         fclose($out);
         $this->cleanupChunkDir($tempDir);
 
-        $header = (string) @file_get_contents($finalFull, false, null, 0, 5);
-        if ($header !== '%PDF-') {
-            @unlink($finalFull);
-
-            return response()->json(['ok' => false, 'message' => 'Uploaded file is not a valid PDF.'], 422);
-        }
-
         // Size of the fully assembled file (this variable was missing before)
         clearstatcache(true, $finalFull);
         $fileSize = filesize($finalFull);
@@ -238,7 +315,7 @@ class LibraryController extends Controller
         return response()->json([
             'ok' => true,
             'completed' => true,
-            'message' => 'Book uploaded successfully.',
+            'message' => 'File uploaded successfully.',
         ]);
     }
 

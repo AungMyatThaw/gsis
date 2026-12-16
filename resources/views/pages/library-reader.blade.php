@@ -29,20 +29,34 @@
                 <span>{{ $book->book_name }}</span>
             </nav>
             <h1 class="library-title">{{ $book->book_name }}</h1>
-            <p class="library-subtitle">Protected reader for {{ $studentName }}. Pages are rendered as protected images on canvas.</p>
+            <p class="library-subtitle">
+                @if (($fileType ?? 'pdf') === 'image')
+                    Protected image viewer for {{ $studentName }}.
+                @else
+                    Protected reader for {{ $studentName }}. Pages are rendered as protected images on canvas.
+                @endif
+            </p>
         </header>
 
-        <div class="library-reader-toolbar">
-            <p class="library-reader-note" id="readerStatus">Loading pages...</p>
-            <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                <label for="readerPageInput" class="library-reader-note" style="font-weight:600; color:var(--gsis-text);">Go to page</label>
-                <input id="readerPageInput" type="number" min="1" max="{{ $pageCount }}" placeholder="Page #" style="width:110px; border:1px solid var(--gsis-border); border-radius:0.5rem; padding:0.55rem 0.75rem; font-family:var(--font-sans); font-size:0.9rem;">
-                <button type="button" id="readerGoBtn" class="library-create-submit" style="padding:0.55rem 1rem;">Go</button>
-                <p class="library-reader-note">Total: {{ $pageCount }}</p>
+        @if (($fileType ?? 'pdf') === 'image')
+            <div class="library-reader-pages">
+                <div class="library-reader-page">
+                    <img src="{{ $fileUrl }}" alt="{{ $book->book_name }}" style="width:100%; height:auto; display:block; border-radius:0.5rem;" draggable="false">
+                </div>
             </div>
-        </div>
+        @else
+            <div class="library-reader-toolbar">
+                <p class="library-reader-note" id="readerStatus">Loading pages...</p>
+                <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                    <label for="readerPageInput" class="library-reader-note" style="font-weight:600; color:var(--gsis-text);">Go to page</label>
+                    <input id="readerPageInput" type="number" min="1" max="{{ $pageCount }}" placeholder="Page #" style="width:110px; border:1px solid var(--gsis-border); border-radius:0.5rem; padding:0.55rem 0.75rem; font-family:var(--font-sans); font-size:0.9rem;">
+                    <button type="button" id="readerGoBtn" class="library-create-submit" style="padding:0.55rem 1rem;">Go</button>
+                    <p class="library-reader-note">Total: {{ $pageCount }}</p>
+                </div>
+            </div>
 
-        <div id="readerPages" class="library-reader-pages"></div>
+            <div id="readerPages" class="library-reader-pages"></div>
+        @endif
     </div>
 </main>
 @endsection
@@ -50,10 +64,19 @@
 @section('scripts')
 <script>
 (function () {
+    document.addEventListener('contextmenu', function (e) {
+        if (e.target.closest('.library-reader-page')) e.preventDefault();
+    });
+
     const pagesContainer = document.getElementById('readerPages');
     const statusEl = document.getElementById('readerStatus');
     const pageInput = document.getElementById('readerPageInput');
     const goBtn = document.getElementById('readerGoBtn');
+
+    // Image view (no canvas reader)
+    if (!pagesContainer || !statusEl || !pageInput || !goBtn) {
+        return;
+    }
     const totalPages = @json($pageCount);
     const token = @json($token);
     @php
@@ -64,10 +87,6 @@
     const loading = new Set();
     const pageWrappers = new Map();
     let nextSequential = 1;
-
-    document.addEventListener('contextmenu', function (e) {
-        if (e.target.closest('.library-reader-page')) e.preventDefault();
-    });
 
     function ensurePagePlaceholder(page) {
         if (pageWrappers.has(page)) return pageWrappers.get(page);

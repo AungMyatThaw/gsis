@@ -40,12 +40,70 @@
         .library-class-option { display:inline-flex; align-items:center; gap:0.55rem; padding:0.55rem 0.85rem; border:1px solid var(--gsis-border); border-radius:0.75rem; background:#fff; color:var(--gsis-text); font-size:0.88rem; font-weight:500; cursor:pointer; }
         .library-class-option input { width:1rem; height:1rem; accent-color: var(--gsis-primary); }
         .library-books { list-style:none; margin:0; padding:0; display:grid; gap:0.6rem; }
-        .library-book-item { display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0.9rem; border:1px solid var(--gsis-border); border-radius:0.75rem; background:#F8FAFC; color:var(--gsis-text); }
-        .library-book-item i { color:var(--gsis-accent); font-size:1.1rem; }
+        .library-book-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid var(--gsis-border);
+            border-radius: 0.75rem;
+            background: #F8FAFC;
+            color: var(--gsis-text);
+            min-width: 0;
+        }
+
+        .library-book-item > i {
+            color: var(--gsis-accent);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .library-book-name {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .library-book-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+            color: var(--gsis-text-muted);
+        }
+
+        @media (max-width: 640px) {
+            .library-book-item {
+                flex-wrap: wrap;
+            }
+
+            .library-book-name {
+                flex: 1;
+                min-width: calc(100% - 2rem);
+            }
+
+            .library-book-meta {
+                flex-wrap: wrap;
+                padding-left: 1.9rem;
+                gap: 0.5rem 1rem;
+            }
+        }
         .library-empty-inline { margin:0; color:var(--gsis-text-muted); font-size:0.9rem; }
         .library-alert { margin-bottom:1.5rem; padding:1rem 1.25rem; border-radius:0.85rem; border:1px solid #BBF7D0; background:#F0FDF4; color:#166534; font-weight:600; }
     </style>
 @endsection
+
+@php
+    // Convert bytes to MB (e.g. 2.45 MB)
+    $formatSize = function ($bytes) {
+        if (!is_numeric($bytes) || $bytes <= 0) {
+            return '—';
+        }
+        $mb = $bytes / 1048576;
+        return $mb < 0.01 ? '< 0.01 MB' : number_format($mb, 2) . ' MB';
+    };
+@endphp
 
 @section('content')
 <main class="gsis-library-page gsis-bg-gradient">
@@ -133,12 +191,12 @@
                 <div class="library-panel-header">
                     <div>
                         <h2 class="library-panel-title">Books</h2>
-                        <p class="library-panel-sub">Upload PDFs and manage the books in this folder.</p>
+                        <p class="library-panel-sub">Upload files and manage the books in this folder.</p>
                     </div>
                 </div>
 
                 <h3 class="library-section-title">Upload Book</h3>
-                <p class="library-panel-sub" style="margin-bottom:0.85rem;">Upload any PDF (small or large). Files are uploaded in chunks for reliable progress.</p>
+                <p class="library-panel-sub" style="margin-bottom:0.85rem;">Upload any supported file (small or large). Files are uploaded in chunks for reliable progress.</p>
                 <form class="library-chunk-upload-form" data-chunk-url="{{ route('admin.library.folders.books.chunk', $folder) }}">
                     @csrf
                     <div class="library-upload-grid">
@@ -147,8 +205,8 @@
                             <input type="text" id="book_name_{{ $folder->id }}" name="book_name" maxlength="250" placeholder="Enter book name" required>
                         </div>
                         <div class="library-form-field" style="margin:0;">
-                            <label for="book_file_{{ $folder->id }}">PDF File</label>
-                            <input type="file" id="book_file_{{ $folder->id }}" name="book" accept="application/pdf,.pdf" required>
+                            <label for="book_file_{{ $folder->id }}">File</label>
+                            <input type="file" id="book_file_{{ $folder->id }}" name="book" required>
                         </div>
                         <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
                             <button type="submit" class="library-create-submit">Upload Book</button>
@@ -163,10 +221,34 @@
                 @if ($folder->books->isNotEmpty())
                     <ul class="library-books">
                         @foreach ($folder->books as $book)
+                            @php
+                                $ext = strtolower(pathinfo((string) $book->book_path, PATHINFO_EXTENSION));
+                                $icon = match ($ext) {
+                                    'pdf' => 'ti-file-type-pdf',
+                                    'doc', 'docx' => 'ti-file-type-docx',
+                                    'ppt', 'pptx' => 'ti-file-type-ppt',
+                                    'xls', 'xlsx', 'csv' => 'ti-file-type-xls',
+                                    'jpg', 'jpeg', 'png', 'gif', 'webp' => 'ti-photo',
+                                    'txt' => 'ti-file-text',
+                                    default => 'ti-file',
+                                };
+                            @endphp
                             <li class="library-book-item">
-                                <i class="ti ti-file-type-pdf" aria-hidden="true"></i>
-                                <span>{{ $book->book_name }}</span>
+                                <i class="ti {{ $icon }}" aria-hidden="true"></i>
+
+                                <span class="library-book-name">{{ $book->book_name }}</span>
+
+                                <div class="library-book-meta">
+                                    <span>
+                                        File Size: {{ $formatSize($book->file_size ?? null) }}
+                                    </span>
+
+                                    <span>
+                                        Created at: {{ optional($book->created_at)->format('M d, Y') ?? '-' }}
+                                    </span>
+                                </div>
                             </li>
+
                         @endforeach
                     </ul>
                 @else
@@ -179,8 +261,8 @@
     <div id="libraryUploadLoadingModal" class="library-create-modal" aria-hidden="true">
         <div class="library-create-dialog" style="max-width:420px; text-align:center; padding:2rem 1.5rem;">
             <img src="{{ asset('assets/gif/library/loading.svg') }}" alt="Uploading" style="width:140px; max-width:100%; margin:0 auto 1rem; display:block;">
-            <h3 class="library-modal-title" style="margin-bottom:0.5rem;">Uploading Book</h3>
-            <p id="libraryUploadLoadingText" style="margin:0; color:var(--gsis-text-muted); font-size:0.92rem;">Please wait while your PDF is being uploaded. Large files may take a few minutes.</p>
+            <h3 class="library-modal-title" style="margin-bottom:0.5rem;">Uploading File</h3>
+            <p id="libraryUploadLoadingText" style="margin:0; color:var(--gsis-text-muted); font-size:0.92rem;">Please wait while your file is being uploaded. Large files may take a few minutes.</p>
         </div>
     </div>
 </main>
@@ -193,7 +275,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalText = document.getElementById('libraryUploadLoadingText');
 
     function showUploadModal(text) {
-        modalText.textContent = text || 'Please wait while your PDF is being uploaded. Large files may take a few minutes.';
+        modalText.textContent = text || 'Please wait while your file is being uploaded. Large files may take a few minutes.';
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
@@ -221,10 +303,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (!file || !bookName) return;
 
-            if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            const extension = (file.name.split('.').pop() || '').toLowerCase();
+            const blockedExtensions = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'phps', 'cgi', 'pl', 'asp', 'aspx', 'jsp', 'exe', 'sh', 'bat', 'cmd', 'com'];
+
+            if (!extension || blockedExtensions.includes(extension)) {
                 statusEl.style.display = 'block';
                 statusEl.style.color = '#DC2626';
-                statusEl.textContent = 'Please select a PDF file.';
+                statusEl.textContent = 'This file type is not allowed.';
                 return;
             }
 

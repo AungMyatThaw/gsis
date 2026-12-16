@@ -61,6 +61,7 @@ Route::get('/library', [LibraryController::class, 'index'])->name('library.index
 Route::post('/library/folders/{folder}/access', [LibraryController::class, 'access'])->name('library.access');
 Route::get('/library/folders/{folder}/books', [LibraryController::class, 'books'])->name('library.books');
 Route::get('/library/folders/{folder}/books/{book}', [LibraryController::class, 'reader'])->name('library.reader');
+Route::get('/library/folders/{folder}/books/{book}/file', [LibraryController::class, 'file'])->name('library.file');
 Route::get('/library/folders/{folder}/books/{book}/pages/{page}', [LibraryController::class, 'pageImage'])
     ->whereNumber('page')
     ->name('library.page');

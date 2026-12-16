@@ -43,18 +43,30 @@
             @endif
 
             @forelse ($books as $book)
+                @php
+                    $ext = strtolower(pathinfo((string) $book->book_path, PATHINFO_EXTENSION));
+                    $icon = match ($ext) {
+                        'pdf' => 'ti-file-type-pdf',
+                        'doc', 'docx' => 'ti-file-type-docx',
+                        'ppt', 'pptx' => 'ti-file-type-ppt',
+                        'xls', 'xlsx', 'csv' => 'ti-file-type-xls',
+                        'jpg', 'jpeg', 'png', 'gif', 'webp' => 'ti-photo',
+                        'txt' => 'ti-file-text',
+                        default => 'ti-file',
+                    };
+                    $actionLabel = $ext === 'pdf' ? 'Read Book' : (in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true) ? 'View Image' : 'Open File');
+                @endphp
                 <div class="library-row">
                     <span class="library-col-name">
-                        <i class="ti ti-file-type-pdf" aria-hidden="true"></i>
+                        <i class="ti {{ $icon }}" aria-hidden="true"></i>
                         <span class="library-file-name">{{ $book->book_name }}</span>
                     </span>
                     <span class="library-col-size">{{ $formatSize($book->file_size ?? null) }}</span>
-                    <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '—' }}</span>
+                    <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
                     <span class="library-col-action">
-                        <a class="btn-library-view" href="{{ route('library.reader', [$folder, $book]) }}">Read Book</a>
+                        <a class="btn-library-view" href="{{ route('library.reader', [$folder, $book]) }}">{{ $actionLabel }}</a>
                     </span>
-                </div>
-            @empty
+                </div>            @empty
                 <div class="library-empty">
                     <h2>No books in this folder</h2>
                     <p>Please check back later.</p>

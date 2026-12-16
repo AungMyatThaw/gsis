@@ -98,6 +98,25 @@ class LibraryController extends Controller
 
         $this->ensureBookBelongsToFolder($folder, $book);
 
+        $extension = strtolower(pathinfo((string) $book->book_path, PATHINFO_EXTENSION));
+        $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+
+        if ($extension !== 'pdf') {
+            if (in_array($extension, $imageExtensions, true)) {
+                return view('pages.library-reader', [
+                    'folder' => $folder,
+                    'book' => $book,
+                    'pageCount' => 1,
+                    'token' => $access['token'],
+                    'studentName' => $access['student_name'],
+                    'fileType' => 'image',
+                    'fileUrl' => route('library.file', [$folder, $book]),
+                ]);
+            }
+
+            return redirect()->route('library.file', [$folder, $book]);
+        }
+
         $pdfPath = $this->bookAbsolutePath($book);
         $pageCount = $this->pdfPageCount($pdfPath);
 
@@ -107,6 +126,8 @@ class LibraryController extends Controller
             'pageCount' => $pageCount,
             'token' => $access['token'],
             'studentName' => $access['student_name'],
+            'fileType' => 'pdf',
+            'fileUrl' => null,
         ]);
     }
 
@@ -130,6 +151,31 @@ class LibraryController extends Controller
         return response()->file($imagePath, [
             'Content-Type' => 'image/png',
             'Content-Disposition' => 'inline; filename="page-'.$page.'.png"',
+            'Cache-Control' => 'private, no-store, no-cache, must-revalidate, max-age=0',
+            'Pragma' => 'no-cache',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    public function file(Request $request, LibraryFolder $folder, LibraryBook $book): BinaryFileResponse|Response
+    {
+        $access = $this->folderAccess($request, $folder);
+        if (! $access) {
+            abort(403);
+        }
+
+        $this->ensureBookBelongsToFolder($folder, $book);
+
+        $path = $this->bookAbsolutePath($book);
+        $extension = strtolower(pathinfo((string) $book->book_path, PATHINFO_EXTENSION));
+        $downloadName = Str::slug(pathinfo((string) $book->book_name, PATHINFO_FILENAME) ?: 'file', '_');
+        $downloadName = ($downloadName !== '' ? $downloadName : 'file').'.'.$extension;
+
+        $inlineTypes = ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'webp', 'txt'];
+        $disposition = in_array($extension, $inlineTypes, true) ? 'inline' : 'attachment';
+
+        return response()->file($path, [
+            'Content-Disposition' => $disposition.'; filename="'.$downloadName.'"',
             'Cache-Control' => 'private, no-store, no-cache, must-revalidate, max-age=0',
             'Pragma' => 'no-cache',
             'X-Content-Type-Options' => 'nosniff',
