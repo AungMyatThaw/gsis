@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
+use App\Http\Controllers\Admin\CalendarController as AdminCalendarController;
+use App\Http\Controllers\Admin\LibraryController as AdminLibraryController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\ProgramController;
 use Illuminate\Support\Facades\Route;
 
@@ -39,12 +42,12 @@ Route::get('/calendar/{type?}/{year?}', [CalendarController::class, 'filter'])
     ->where('year', '[0-9]{4}-[0-9]{4}')
     ->name('calendar.filter');
 
-Route::get('/admin_calendar/{type?}/{year?}', [CalendarController::class, 'filterAdmin'])
+Route::get('/admin_calendar/{type?}/{year?}', [AdminCalendarController::class, 'filterAdmin'])
     ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')
     ->where('year', '[0-9]{4}-[0-9]{4}')
     ->name('admin.calendar');
 
-Route::post('/admin_calendar', [CalendarController::class, 'store'])
+Route::post('/admin_calendar', [AdminCalendarController::class, 'store'])
     ->name('admin.calendar.store');
 
 Route::get('/programs/{program}/overview', [ProgramController::class, 'overview'])
@@ -62,6 +65,23 @@ Route::get('/programs/{program}/principal-message', [ProgramController::class, '
 Route::get('/faqs', [FaqController::class, 'index'])
     ->name('faqs');
 
+Route::get('/library', [LibraryController::class, 'index'])->name('library.index');
+Route::post('/library/folders/{folder}/access', [LibraryController::class, 'access'])->name('library.access');
+Route::get('/library/folders/{folder}/books', [LibraryController::class, 'books'])->name('library.books');
+Route::get('/library/folders/{folder}/books/{book}', [LibraryController::class, 'reader'])->name('library.reader');
+Route::get('/library/folders/{folder}/books/{book}/pages/{page}', [LibraryController::class, 'pageImage'])
+    ->whereNumber('page')
+    ->name('library.page');
+
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('faqs', AdminFaqController::class)->except(['show', 'create', 'edit']);
+
+    Route::get('/library', [AdminLibraryController::class, 'index'])->name('library.index');
+    Route::get('/library/folders/create', [AdminLibraryController::class, 'createFolder'])->name('library.folders.create');
+    Route::post('/library/folders', [AdminLibraryController::class, 'storeFolder'])->name('library.folders.store');
+    Route::get('/library/folders/{folder}', [AdminLibraryController::class, 'show'])->name('library.folders.show');
+    Route::put('/library/folders/{folder}', [AdminLibraryController::class, 'updateFolder'])->name('library.folders.update');
+    Route::post('/library/folders/{folder}/assign', [AdminLibraryController::class, 'assignClasses'])->name('library.folders.assign');
+    Route::post('/library/folders/{folder}/books', [AdminLibraryController::class, 'storeBook'])->name('library.folders.books.store');
+    Route::post('/library/folders/{folder}/books/chunk', [AdminLibraryController::class, 'storeBookChunk'])->name('library.folders.books.chunk');
 });

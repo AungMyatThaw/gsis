@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('pdf_path', 500)->nullable()->after('folder');
             $table->string('image_path', 500)->nullable()->after('pdf_path');
             $table->timestamp('updated_at')->nullable()->after('created_at');
-            $table->string('file_path', 500)->nullable()->change();
+
         });
     }
 

@@ -1,0 +1,296 @@
+@extends('layouts.app')
+
+@section('title', $folder->folder_name . ' - Library Management')
+
+@section('styles')
+    <link href="{{ asset('css/library.css') }}" rel="stylesheet">
+    <style>
+
+        /* Center the header (higher specificity so load order can't override it) */
+        .library-container .library-header {
+            max-width: 680px;
+            margin: 0 auto 3.25rem;
+            text-align: center;
+        }
+
+        .library-container .library-breadcrumb {
+            display: flex;
+            justify-content: center;
+        }
+
+        .library-container .library-folder-meta {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .library-admin-grid { display: grid; gap: 1.5rem; }
+        .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); }
+        .library-panel-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
+        .library-panel-title { font-family: var(--font-serif); font-size:1.35rem; font-weight:700; color:var(--gsis-primary); margin:0; }
+        .library-panel-sub { margin:0.3rem 0 0; color:var(--gsis-text-muted); font-size:0.9rem; }
+        .library-folder-meta { display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem; align-items: center; justify-content: center; }
+        .library-pill { display:inline-flex; align-items:center; gap:0.35rem; padding:0.3rem 0.8rem; border-radius:9999px; background:#EEF2FA; color:var(--gsis-primary); font-size:0.78rem; font-weight:600; }
+        .library-pill.accent { background: rgba(232,93,69,0.12); color: var(--gsis-accent); }
+        .library-divider { border:0; border-top:1px solid var(--gsis-border); margin:1.25rem 0; }
+        .library-section-title { font-size:0.95rem; font-weight:700; color:var(--gsis-primary); margin:0 0 0.85rem; }
+        .library-form-grid { display:grid; grid-template-columns: 1fr auto; gap:0.85rem; align-items:end; }
+        .library-upload-grid { display:grid; grid-template-columns: 1fr 1fr auto; gap:0.85rem; align-items:end; }
+        @media (max-width: 768px) { .library-form-grid, .library-upload-grid { grid-template-columns: 1fr; } }
+        .library-classes { display:flex; flex-wrap:wrap; gap:0.65rem 1rem; }
+        .library-class-option { display:inline-flex; align-items:center; gap:0.55rem; padding:0.55rem 0.85rem; border:1px solid var(--gsis-border); border-radius:0.75rem; background:#fff; color:var(--gsis-text); font-size:0.88rem; font-weight:500; cursor:pointer; }
+        .library-class-option input { width:1rem; height:1rem; accent-color: var(--gsis-primary); }
+        .library-books { list-style:none; margin:0; padding:0; display:grid; gap:0.6rem; }
+        .library-book-item { display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0.9rem; border:1px solid var(--gsis-border); border-radius:0.75rem; background:#F8FAFC; color:var(--gsis-text); }
+        .library-book-item i { color:var(--gsis-accent); font-size:1.1rem; }
+        .library-empty-inline { margin:0; color:var(--gsis-text-muted); font-size:0.9rem; }
+        .library-alert { margin-bottom:1.5rem; padding:1rem 1.25rem; border-radius:0.85rem; border:1px solid #BBF7D0; background:#F0FDF4; color:#166534; font-weight:600; }
+    </style>
+@endsection
+
+@section('content')
+<main class="gsis-library-page gsis-bg-gradient">
+    <div class="library-container">
+        <header class="library-header">
+            <nav class="library-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ route('home') }}">Home</a>
+                <span aria-hidden="true">&gt;</span>
+                <a href="{{ route('admin.library.index') }}">Admin Library</a>
+                <span aria-hidden="true">&gt;</span>
+                <span>{{ $folder->folder_name }}</span>
+            </nav>
+            <h1 class="library-title">{{ $folder->folder_name }}</h1>
+            <p class="library-subtitle">Manage this folder’s name, class assignments, and uploaded books.</p>
+            <div class="library-folder-meta">
+                <span class="library-pill"><i class="ti ti-book-2" aria-hidden="true"></i>{{ $folder->books->count() }} book(s)</span>
+                <span class="library-pill accent"><i class="ti ti-users" aria-hidden="true"></i>{{ $folder->classes->count() }} class(es) assigned</span>
+            </div>
+        </header>
+
+        @if (session('success'))
+            <div class="library-alert">{{ session('success') }}</div>
+        @endif
+
+        <div class="library-admin-grid">
+            <section class="library-panel">
+                <div class="library-panel-header">
+                    <div>
+                        <h2 class="library-panel-title">Folder Settings</h2>
+                        <p class="library-panel-sub">Rename this folder and control which classes can access it.</p>
+                    </div>
+                </div>
+
+                <h3 class="library-section-title">Folder Name</h3>
+                <form action="{{ route('admin.library.folders.update', $folder) }}" method="POST" style="margin-bottom:1.25rem;">
+                    @csrf
+                    @method('PUT')
+                    <div class="library-form-grid">
+                        <div class="library-form-field" style="margin:0;">
+                            <label for="folder_name_{{ $folder->id }}">Rename Folder</label>
+                            <input type="text" id="folder_name_{{ $folder->id }}" name="folder_name" value="{{ old('folder_name', $folder->folder_name) }}" maxlength="250" required>
+                            @error('folder_name', 'libraryFolderUpdate')
+                                <p class="library-form-error">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
+                            <button type="submit" class="library-create-cancel">Save Name</button>
+                        </div>
+                    </div>
+                </form>
+
+                <hr class="library-divider">
+
+                <h3 class="library-section-title">Class Assignment</h3>
+                <form action="{{ route('admin.library.folders.assign', $folder) }}" method="POST">
+                    @csrf
+                    <div class="library-form-field">
+                        <label>Assign to Classes</label>
+                        <div class="library-classes">
+                            @forelse ($classes as $class)
+                                <label class="library-class-option">
+                                    <input
+                                        type="checkbox"
+                                        name="class_ids[]"
+                                        value="{{ $class->id }}"
+                                        {{ $folder->classes->contains('id', $class->id) ? 'checked' : '' }}
+                                    >
+                                    <span>Grade {{ $class->grade }}</span>
+                                </label>
+                            @empty
+                                <p class="library-empty-inline">No classes found. Add classes first.</p>
+                            @endforelse
+                        </div>
+                        @error('class_ids', 'libraryAssign')
+                            <p class="library-form-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <div class="library-form-actions" style="justify-content:flex-start;">
+                        <button type="submit" class="library-create-cancel">Update Assignment</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="library-panel">
+                <div class="library-panel-header">
+                    <div>
+                        <h2 class="library-panel-title">Books</h2>
+                        <p class="library-panel-sub">Upload PDFs and manage the books in this folder.</p>
+                    </div>
+                </div>
+
+                <h3 class="library-section-title">Upload Book</h3>
+                <p class="library-panel-sub" style="margin-bottom:0.85rem;">Upload any PDF (small or large). Files are uploaded in chunks for reliable progress.</p>
+                <form class="library-chunk-upload-form" data-chunk-url="{{ route('admin.library.folders.books.chunk', $folder) }}">
+                    @csrf
+                    <div class="library-upload-grid">
+                        <div class="library-form-field" style="margin:0;">
+                            <label for="book_name_{{ $folder->id }}">Book Name</label>
+                            <input type="text" id="book_name_{{ $folder->id }}" name="book_name" maxlength="250" placeholder="Enter book name" required>
+                        </div>
+                        <div class="library-form-field" style="margin:0;">
+                            <label for="book_file_{{ $folder->id }}">PDF File</label>
+                            <input type="file" id="book_file_{{ $folder->id }}" name="book" accept="application/pdf,.pdf" required>
+                        </div>
+                        <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
+                            <button type="submit" class="library-create-submit">Upload Book</button>
+                        </div>
+                    </div>
+                    <p class="library-chunk-status library-empty-inline" style="margin-top:0.75rem; display:none;"></p>
+                </form>
+
+                <hr class="library-divider">
+
+                <h3 class="library-section-title">Books in this Folder</h3>
+                @if ($folder->books->isNotEmpty())
+                    <ul class="library-books">
+                        @foreach ($folder->books as $book)
+                            <li class="library-book-item">
+                                <i class="ti ti-file-type-pdf" aria-hidden="true"></i>
+                                <span>{{ $book->book_name }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @else
+                    <p class="library-empty-inline">No books uploaded yet.</p>
+                @endif
+            </section>
+        </div>
+    </div>
+
+    <div id="libraryUploadLoadingModal" class="library-create-modal" aria-hidden="true">
+        <div class="library-create-dialog" style="max-width:420px; text-align:center; padding:2rem 1.5rem;">
+            <img src="{{ asset('assets/gif/library/loading.svg') }}" alt="Uploading" style="width:140px; max-width:100%; margin:0 auto 1rem; display:block;">
+            <h3 class="library-modal-title" style="margin-bottom:0.5rem;">Uploading Book</h3>
+            <p id="libraryUploadLoadingText" style="margin:0; color:var(--gsis-text-muted); font-size:0.92rem;">Please wait while your PDF is being uploaded. Large files may take a few minutes.</p>
+        </div>
+    </div>
+</main>
+@endsection
+
+@section('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('libraryUploadLoadingModal');
+    const modalText = document.getElementById('libraryUploadLoadingText');
+
+    function showUploadModal(text) {
+        modalText.textContent = text || 'Please wait while your PDF is being uploaded. Large files may take a few minutes.';
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function hideUploadModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.library-chunk-upload-form').forEach(function (form) {
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            if (!form.checkValidity()) return;
+
+            const fileInput = form.querySelector('input[type="file"]');
+            const nameInput = form.querySelector('input[name="book_name"]');
+            const statusEl = form.querySelector('.library-chunk-status');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const file = fileInput.files[0];
+            const bookName = nameInput.value.trim();
+            const chunkUrl = form.dataset.chunkUrl;
+            const csrf = form.querySelector('input[name="_token"]').value;
+
+            if (!file || !bookName) return;
+
+            if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                statusEl.style.display = 'block';
+                statusEl.style.color = '#DC2626';
+                statusEl.textContent = 'Please select a PDF file.';
+                return;
+            }
+
+            const chunkSize = 5 * 1024 * 1024;
+            const totalChunks = Math.ceil(file.size / chunkSize);
+            const uploadId = 'up_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+
+            submitBtn.disabled = true;
+            statusEl.style.display = 'block';
+            statusEl.style.color = 'var(--gsis-text-muted)';
+            statusEl.textContent = 'Starting upload...';
+            showUploadModal('Uploading large file: 0% (0/' + totalChunks + ' chunks)');
+
+            try {
+                for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
+                    const start = chunkIndex * chunkSize;
+                    const end = Math.min(start + chunkSize, file.size);
+                    const chunk = file.slice(start, end);
+
+                    const fd = new FormData();
+                    fd.append('_token', csrf);
+                    fd.append('book_name', bookName);
+                    fd.append('upload_id', uploadId);
+                    fd.append('chunk_index', String(chunkIndex));
+                    fd.append('total_chunks', String(totalChunks));
+                    fd.append('original_name', file.name);
+                    fd.append('chunk', chunk, file.name + '.part');
+
+                    const res = await fetch(chunkUrl, {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+                        body: fd,
+                        credentials: 'same-origin'
+                    });
+
+                    let data = {};
+                    try { data = await res.json(); } catch (_) {}
+
+                    if (!res.ok || !data.ok) {
+                        throw new Error(data.message || 'Upload failed at chunk ' + (chunkIndex + 1) + '.');
+                    }
+
+                    const percent = Math.round(((chunkIndex + 1) / totalChunks) * 100);
+                    const msg = 'Uploading large file: ' + percent + '% (' + (chunkIndex + 1) + '/' + totalChunks + ' chunks)';
+                    modalText.textContent = msg;
+                    statusEl.textContent = msg;
+
+                    if (data.completed) {
+                        modalText.textContent = 'Upload complete. Refreshing...';
+                        statusEl.style.color = '#166534';
+                        statusEl.textContent = 'Upload complete. Refreshing...';
+                        window.location.reload();
+                        return;
+                    }
+                }
+
+                throw new Error('Upload did not complete. Please try again.');
+            } catch (err) {
+                hideUploadModal();
+                submitBtn.disabled = false;
+                statusEl.style.display = 'block';
+                statusEl.style.color = '#DC2626';
+                statusEl.textContent = err.message || 'Large upload failed. Please try again.';
+            }
+        });
+    });
+});
+</script>
+@endsection

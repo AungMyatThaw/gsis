@@ -12,7 +12,6 @@ class AcademicCalendar extends Model
         'academic_year_id',
         'title',
         'folder',
-        'file_path',
         'pdf_path',
         'image_path',
     ];

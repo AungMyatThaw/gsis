@@ -20,7 +20,6 @@ return new class extends Migration
                   ->constrained('academic_years')
                   ->cascadeOnDelete();
             $table->string('title', 250);
-            $table->string('file_path', 500);
             $table->timestamp('created_at');
         });
     }

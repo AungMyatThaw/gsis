@@ -23,101 +23,100 @@ class CalendarController extends Controller
         ));
     }
 
-    public function filterAdmin(string $type = 'all', ?string $year = null)
-    {
-        return view('pages.admin.calendars.admin_calendar', array_merge(
-            $this->buildData($type, $year),
-            [
-                'categories' => CalendarCategory::orderBy('id')->get(),
-                'academicYears' => AcademicYear::orderBy('year_name')->get(),
-            ]
-        ));
-    }
+    // public function filterAdmin(string $type = 'all', ?string $year = null)
+    // {
+    //     return view('pages.admin.calendars.admin_calendar', array_merge(
+    //         $this->buildData($type, $year),
+    //         [
+    //             'categories' => CalendarCategory::orderBy('id')->get(),
+    //             'academicYears' => AcademicYear::orderBy('year_name')->get(),
+    //         ]
+    //     ));
+    // }
 
-    public function store(Request $request)
-    {
-        $contentLength = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
-        $postMax = $this->iniBytes((string) ini_get('post_max_size'));
+    // public function store(Request $request)
+    // {
+    //     $contentLength = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
+    //     $postMax = $this->iniBytes((string) ini_get('post_max_size'));
 
-        if ($contentLength > 0 && $postMax > 0 && $contentLength > $postMax && empty($_POST) && empty($_FILES)) {
-            throw ValidationException::withMessages([
-                'file' => 'The file is too large for the server (limit: '.ini_get('post_max_size').').',
-            ])->errorBag('calendar');
-        }
+    //     if ($contentLength > 0 && $postMax > 0 && $contentLength > $postMax && empty($_POST) && empty($_FILES)) {
+    //         throw ValidationException::withMessages([
+    //             'file' => 'The file is too large for the server (limit: '.ini_get('post_max_size').').',
+    //         ])->errorBag('calendar');
+    //     }
 
-        $folders = ['all', 'primary', 'secondary', 'preIGCSE'];
+    //     $folders = ['all', 'primary', 'secondary', 'preIGCSE'];
 
-        $validated = $request->validateWithBag('calendar', [
-            'category_id' => ['required', 'integer', Rule::exists('calendar_categories', 'id')->whereIn('slug', $folders)],
-            'academic_year_id' => ['required', 'integer', 'exists:academic_years,id'],
-            'title' => ['required', 'string', 'max:250'],
-            'file' => [
-                'required',
-                'file',
-                'mimetypes:application/pdf,image/jpeg,image/png,image/gif,image/webp,image/bmp,image/x-ms-bmp,image/tiff,image/avif,image/heic,image/heif',
-                'max:20480',
-            ],
-        ]);
+    //     $validated = $request->validateWithBag('calendar', [
+    //         'category_id' => ['required', 'integer', Rule::exists('calendar_categories', 'id')->whereIn('slug', $folders)],
+    //         'academic_year_id' => ['required', 'integer', 'exists:academic_years,id'],
+    //         'title' => ['required', 'string', 'max:250'],
+    //         'file' => [
+    //             'required',
+    //             'file',
+    //             'mimetypes:application/pdf,image/jpeg,image/png,image/gif,image/webp,image/bmp,image/x-ms-bmp,image/tiff,image/avif,image/heic,image/heif',
+    //             'max:20480',
+    //         ],
+    //     ]);
 
-        $uploaded = $request->file('file');
-        $mimeType = (string) $uploaded->getMimeType();
-        $isPdf = $mimeType === 'application/pdf';
+    //     $uploaded = $request->file('file');
+    //     $mimeType = (string) $uploaded->getMimeType();
+    //     $isPdf = $mimeType === 'application/pdf';
 
-        $title = trim($validated['title']);
+    //     $title = trim($validated['title']);
 
-        // Folder comes from the category, not the title
-        $folder = CalendarCategory::findOrFail($validated['category_id'])->slug;
-        $directory = public_path('assets/calendars/'.$folder);
-        File::ensureDirectoryExists($directory);
+    //     // Folder comes from the category, not the title
+    //     $folder = CalendarCategory::findOrFail($validated['category_id'])->slug;
+    //     $directory = public_path('assets/calendars/'.$folder);
+    //     File::ensureDirectoryExists($directory);
 
-        // File name comes from the title, minus characters that break paths or URLs
-        $safe = preg_replace('/[\\\\\/:*?"<>|#%!\[\]\x00-\x1F]+/u', ' ', $title);
-        $safe = trim(mb_strcut($safe, 0, 150), ' .') ?: 'calendar';
+    //     // File name comes from the title, minus characters that break paths or URLs
+    //     $safe = preg_replace('/[\\\\\/:*?"<>|#%!\[\]\x00-\x1F]+/u', ' ', $title);
+    //     $safe = trim(mb_strcut($safe, 0, 150), ' .') ?: 'calendar';
 
-        // Don't overwrite an existing file with the same title
-        $fileName = $safe;
-        $suffix = 2;
-        while (file_exists("{$directory}/{$fileName}.pdf") || file_exists("{$directory}/{$fileName}.jpg")) {
-            $fileName = $safe.'-'.$suffix++;
-        }
+    //     // Don't overwrite an existing file with the same title
+    //     $fileName = $safe;
+    //     $suffix = 2;
+    //     while (file_exists("{$directory}/{$fileName}.pdf") || file_exists("{$directory}/{$fileName}.jpg")) {
+    //         $fileName = $safe.'-'.$suffix++;
+    //     }
 
-        $pdfFile = "{$directory}/{$fileName}.pdf";
-        $jpgFile = "{$directory}/{$fileName}.jpg";
-        $relative = "assets/calendars/{$folder}/{$fileName}";
+    //     $pdfFile = "{$directory}/{$fileName}.pdf";
+    //     $jpgFile = "{$directory}/{$fileName}.jpg";
+    //     $relative = "assets/calendars/{$folder}/{$fileName}";
 
-        if ($isPdf) {
-            $uploaded->move($directory, "{$fileName}.pdf");
-            $pdfPath = "{$relative}.pdf";
-            $imagePath = $this->convertPdfToJpeg($pdfFile, $jpgFile) ? "{$relative}.jpg" : null;
-        } else {
-            $sourcePath = $uploaded->getRealPath();
-            if ($sourcePath === false || $sourcePath === '') {
-                throw new \RuntimeException('Unable to read uploaded image file.');
-            }
+    //     if ($isPdf) {
+    //         $uploaded->move($directory, "{$fileName}.pdf");
+    //         $pdfPath = "{$relative}.pdf";
+    //         $imagePath = $this->convertPdfToJpeg($pdfFile, $jpgFile) ? "{$relative}.jpg" : null;
+    //     } else {
+    //         $sourcePath = $uploaded->getRealPath();
+    //         if ($sourcePath === false || $sourcePath === '') {
+    //             throw new \RuntimeException('Unable to read uploaded image file.');
+    //         }
 
-            $this->saveUploadedImageAsJpeg($sourcePath, $jpgFile, $mimeType);
-            $this->convertJpegToPdf($jpgFile, $pdfFile);
-            $pdfPath = "{$relative}.pdf";
-            $imagePath = "{$relative}.jpg";
-        }
+    //         $this->saveUploadedImageAsJpeg($sourcePath, $jpgFile, $mimeType);
+    //         $this->convertJpegToPdf($jpgFile, $pdfFile);
+    //         $pdfPath = "{$relative}.pdf";
+    //         $imagePath = "{$relative}.jpg";
+    //     }
 
-        AcademicCalendar::create([
-            'category_id' => $validated['category_id'],
-            'academic_year_id' => $validated['academic_year_id'],
-            'title' => $title,
-            'folder' => $folder,
-            'file_path' => $pdfPath,
-            'pdf_path' => $pdfPath,
-            'image_path' => $imagePath,
-        ]);
+    //     AcademicCalendar::create([
+    //         'category_id' => $validated['category_id'],
+    //         'academic_year_id' => $validated['academic_year_id'],
+    //         'title' => $title,
+    //         'folder' => $folder,
+    //         'pdf_path' => $pdfPath,
+    //         'image_path' => $imagePath,
+    //     ]);
 
-        $message = 'Calendar uploaded successfully.';
-        if (! $imagePath) {
-            $message .= ' PDF saved, but JPEG preview could not be generated on this server.';
-        }
+    //     $message = 'Calendar uploaded successfully.';
+    //     if (! $imagePath) {
+    //         $message .= ' PDF saved, but JPEG preview could not be generated on this server.';
+    //     }
 
-        return redirect()->route('admin.calendar')->with('success', $message);
-    }
+    //     return redirect()->route('admin.calendar')->with('success', $message);
+    // }
 
     private function saveUploadedImageAsJpeg(string $sourcePath, string $jpegPath, string $mimeType): void
     {
