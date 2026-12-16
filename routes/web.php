@@ -42,14 +42,6 @@ Route::get('/calendar/{type?}/{year?}', [CalendarController::class, 'filter'])
     ->where('year', '[0-9]{4}-[0-9]{4}')
     ->name('calendar.filter');
 
-Route::get('/admin_calendar/{type?}/{year?}', [AdminCalendarController::class, 'filterAdmin'])
-    ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')
-    ->where('year', '[0-9]{4}-[0-9]{4}')
-    ->name('admin.calendar');
-
-Route::post('/admin_calendar', [AdminCalendarController::class, 'store'])
-    ->name('admin.calendar.store');
-
 Route::get('/programs/{program}/overview', [ProgramController::class, 'overview'])
     ->whereIn('program', ['receptions', 'primary', 'secondary'])
     ->name('programs.overview');
@@ -74,8 +66,20 @@ Route::get('/library/folders/{folder}/books/{book}/pages/{page}', [LibraryContro
     ->name('library.page');
 
 Route::prefix('admin')->name('admin.')->group(function () {
+
+    //Admin Faq
     Route::resource('faqs', AdminFaqController::class)->except(['show', 'create', 'edit']);
 
+    //Admin Calendar
+    Route::get('/calendar/{type?}/{year?}', [AdminCalendarController::class, 'filterAdmin'])
+        ->where('type', 'reception|primary|secondary|all')
+        ->where('year', '[0-9]{4}-[0-9]{4}')
+        ->name('calendar');
+
+    Route::post('/calendar', [AdminCalendarController::class, 'store'])
+        ->name('calendar.store');
+
+    //Admin Library
     Route::get('/library', [AdminLibraryController::class, 'index'])->name('library.index');
     Route::get('/library/folders/create', [AdminLibraryController::class, 'createFolder'])->name('library.folders.create');
     Route::post('/library/folders', [AdminLibraryController::class, 'storeFolder'])->name('library.folders.store');
@@ -84,4 +88,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/library/folders/{folder}/assign', [AdminLibraryController::class, 'assignClasses'])->name('library.folders.assign');
     Route::post('/library/folders/{folder}/books', [AdminLibraryController::class, 'storeBook'])->name('library.folders.books.store');
     Route::post('/library/folders/{folder}/books/chunk', [AdminLibraryController::class, 'storeBookChunk'])->name('library.folders.books.chunk');
+
 });

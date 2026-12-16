@@ -16,7 +16,7 @@ class CalendarController extends Controller
 {
     public function filterAdmin(string $type = 'all', ?string $year = null)
     {
-        return view('pages.admin.calendars.admin_calendar', array_merge(
+        return view('pages.admin.calendars.calendar', array_merge(
             $this->buildData($type, $year),
             [
                 'categories' => CalendarCategory::orderBy('id')->get(),
