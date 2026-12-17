@@ -1,10 +1,16 @@
-@props(['title', 'subtitle' => null])
+@props(['title', 'second_title' => null, 'subtitle' => null])
 
 <header class="dash-header">
     <nav class="dash-breadcrumb" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a>
         <span aria-hidden="true">&gt;</span>
-        <span>{{ $title }}</span>
+        @if ($second_title !== null)
+            <a href="{{ route('admin.students.index') }}">{{ $title }}</a>
+            <span aria-hidden="true">&gt;</span>
+        @else
+            <span>{{ $title }}</span>
+        @endif
+        <span>{{ $second_title }}</span>
     </nav>
 
     <h1 class="dash-title">{{ $title }}</h1>

@@ -16,7 +16,7 @@
                 <span>Back to Students</span>
             </a>
 
-            <x-admin.page-header title="Assign Classes"
+            <x-admin.page-header title="Students" second_title="Assign Classes"
                 subtitle="Filter the students you want to move, choose their new academic year and class, then confirm." />
 
             {{-- Current -> New --}}
