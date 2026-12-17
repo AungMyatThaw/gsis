@@ -25,7 +25,7 @@ class LibraryController extends Controller
             ->orderBy('id')
             ->get();
 
-        return view('pages.admin.library', [
+        return view('pages.admin.library.library', [
             'folders' => $folders,
         ]);
     }

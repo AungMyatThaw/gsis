@@ -24,12 +24,13 @@
 
 @once
     <style>
-        .gsis-file-picker { display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap; }
-        .gsis-file-input { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-        .gsis-file-btn { display:inline-flex; align-items:center; gap:0.5rem; padding:0.7rem 1rem; border:1px solid var(--gsis-primary, #243B82); border-radius:0.75rem; background:#fff; color:var(--gsis-primary, #243B82); font-size:0.9rem; font-weight:600; cursor:pointer; transition:background-color .2s ease, color .2s ease; }
-        .gsis-file-btn:hover { background:#EEF2FA; }
+        .gsis-file-picker { display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap; min-width:0; max-width:100%; }
+        .gsis-file-upload { position: relative; overflow: hidden; }
+        .gsis-file-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .gsis-file-btn { display:inline-flex; align-items:center; gap:0.5rem; padding:0.7rem 1rem; border:1px solid var(--gsis-primary, #243B82); border-radius:0.75rem; background:var(--gsis-primary, #243B82); color:#fff !important; font-size:0.9rem; font-weight:600; cursor:pointer; transition:background-color .2s ease, border-color .2s ease, color .2s ease; white-space:nowrap; }
+        .gsis-file-btn:hover { background:var(--gsis-primary-hover, #1e3270); border-color:var(--gsis-primary-hover, #1e3270); }
         .gsis-file-input:focus-visible + .gsis-file-btn { outline:2px solid var(--gsis-primary, #243B82); outline-offset:2px; }
-        .gsis-file-name { font-size:0.88rem; color:var(--gsis-text-muted, #6b7280); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+        .gsis-file-name { font-size:0.88rem; color:var(--gsis-text-muted, #6b7280); min-width:0; flex:1 1 8rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
     </style>
     <script>
         document.addEventListener('change', function (e) {

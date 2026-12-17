@@ -8,8 +8,8 @@
 
         /* Center the header (higher specificity so load order can't override it) */
 
-        .library-admin-grid { display: grid; gap: 1.5rem; }
-        .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); }
+        .library-admin-grid { display: grid; gap: 1.5rem; min-width: 0; }
+        .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); min-width: 0; overflow: hidden; }
         .library-panel-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
         .library-panel-title { font-family: var(--font-serif); font-size:1.35rem; font-weight:700; color:var(--gsis-primary); margin:0; }
         .library-panel-sub { margin:0.3rem 0 0; color:var(--gsis-text-muted); font-size:0.9rem; }
@@ -20,6 +20,7 @@
         .library-section-title { font-size:0.95rem; font-weight:700; color:var(--gsis-primary); margin:0 0 0.85rem; }
         .library-form-grid { display:grid; grid-template-columns: 1fr auto; gap:0.85rem; align-items:end; }
         .library-upload-grid { display:grid; grid-template-columns: 1fr 1fr auto; gap:0.85rem; align-items:end; }
+        .library-form-grid > *, .library-upload-grid > * { min-width: 0; }
         @media (max-width: 768px) { .library-form-grid, .library-upload-grid { grid-template-columns: 1fr; } }
         .library-classes { display:flex; flex-wrap:wrap; gap:0.65rem 1rem; }
         .library-class-option { display:inline-flex; align-items:center; gap:0.55rem; padding:0.55rem 0.85rem; border:1px solid var(--gsis-border); border-radius:0.75rem; background:#fff; color:var(--gsis-text); font-size:0.88rem; font-weight:500; cursor:pointer; }
@@ -119,7 +120,7 @@
                 <span>{{ $folder->folder_name }}</span>
             </nav>
             <h1 class="library-title">{{ $folder->folder_name }}</h1>
-            <p class="library-subtitle">Manage this folderâ€™s name, class assignments, and uploaded books.</p>
+            <p class="library-subtitle">Manage this folder's name, class assignments, and uploaded books.</p>
             <div class="library-folder-meta">
                 <span class="library-pill"><i class="ti ti-book-2" aria-hidden="true"></i>{{ $folder->books->count() }} {{ \Illuminate\Support\Str::plural('book', $folder->books->count()) }}</span>
                 <span class="library-pill accent"><i class="ti ti-users" aria-hidden="true"></i>{{ $folder->classes->count() }} {{ \Illuminate\Support\Str::plural('class', $folder->classes->count()) }} assigned</span>

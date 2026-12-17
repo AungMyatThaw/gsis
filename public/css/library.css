@@ -713,7 +713,8 @@
     background-color: var(--gsis-surface);
     border: 1px solid var(--gsis-border);
     border-radius: 12px;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
 .library-row {
@@ -770,3 +771,17 @@
     .library-row.library-row--5cols { grid-template-columns: minmax(0, 1fr) auto; }
     .library-col-size, .library-col-date { display: none; }
 }
+/* Prevent grid/flex children from causing horizontal overflow */
+.library-form-grid > *,
+.library-upload-grid > * { min-width: 0; }
+.library-book-meta { min-width: 0; flex-wrap: wrap; }
+.library-container,
+.library-admin-grid,
+.library-panel,
+.library-list,
+.library-form-grid,
+.library-upload-grid,
+.library-form-field { min-width: 0; }
+.library-form-field input,
+.library-form-field select,
+.library-form-field textarea { max-width: 100%; }
