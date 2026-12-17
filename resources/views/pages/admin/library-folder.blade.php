@@ -218,6 +218,11 @@
                 <hr class="library-divider">
 
                 <h3 class="library-section-title">Books in this Folder</h3>
+                @if ($errors->libraryBookUpdate->any())
+                    <div style="margin-bottom:0.85rem; padding:0.85rem 1rem; border-radius:0.75rem; border:1px solid #FECACA; background:#FEF2F2; color:#B91C1C; font-size:0.9rem;">
+                        {{ $errors->libraryBookUpdate->first() }}
+                    </div>
+                @endif
                 @if ($folder->books->isNotEmpty())
                     <ul class="library-books">
                         @foreach ($folder->books as $book)
@@ -233,26 +238,44 @@
                                     default => 'ti-file',
                                 };
                             @endphp
-                            <li class="library-book-item">
+                            <li class="library-book-item" style="flex-wrap:wrap;">
                                 <i class="ti {{ $icon }}" aria-hidden="true"></i>
 
                                 <span class="library-book-name">{{ $book->book_name }}</span>
 
                                 <div class="library-book-meta">
-                                    <span>
-                                        File Size: {{ $formatSize($book->file_size ?? null) }}
-                                    </span>
+                                    <span>File Size: {{ $formatSize($book->file_size ?? null) }}</span>
+                                    <span>Created at: {{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
+                                </div>
 
-                                    <span>
-                                        Created at: {{ optional($book->created_at)->format('M d, Y') ?? '-' }}
-                                    </span>
+                                <div style="display:flex; gap:0.5rem; align-items:center; margin-left:auto; flex-shrink:0;">
+                                    <button type="button" class="library-create-cancel js-book-edit-toggle" data-target="book-edit-{{ $book->id }}" style="padding:0.45rem 0.85rem; font-size:0.82rem;">Rename</button>
+                                    <form action="{{ route('admin.library.folders.books.destroy', [$folder, $book]) }}" method="POST" onsubmit="return confirm('Delete this file? This cannot be undone.');" style="margin:0;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="library-create-cancel" style="padding:0.45rem 0.85rem; font-size:0.82rem; border-color:#FCA5A5; color:#DC2626;">Delete</button>
+                                    </form>
+                                </div>
+
+                                <div id="book-edit-{{ $book->id }}" class="js-book-edit-panel" style="display:none; width:100%; margin-top:0.75rem; padding-top:0.75rem; border-top:1px dashed var(--gsis-border);">
+                                    <form action="{{ route('admin.library.folders.books.update', [$folder, $book]) }}" method="POST">
+                                        @csrf
+                                        @method('PUT')
+                                        <div class="library-form-grid">
+                                            <div class="library-form-field" style="margin:0;">
+                                                <label for="book_name_edit_{{ $book->id }}">File Name</label>
+                                                <input type="text" id="book_name_edit_{{ $book->id }}" name="book_name" value="{{ $book->book_name }}" maxlength="250" required>
+                                            </div>
+                                            <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
+                                                <button type="submit" class="library-create-submit">Save</button>
+                                            </div>
+                                        </div>
+                                    </form>
                                 </div>
                             </li>
-
                         @endforeach
                     </ul>
-                @else
-                    <p class="library-empty-inline">No books uploaded yet.</p>
+                @else                    <p class="library-empty-inline">No books uploaded yet.</p>
                 @endif
             </section>
         </div>
@@ -271,6 +294,16 @@
 @section('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.js-book-edit-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const panel = document.getElementById(btn.dataset.target);
+            if (!panel) return;
+            const isOpen = panel.style.display !== 'none';
+            panel.style.display = isOpen ? 'none' : 'block';
+            btn.textContent = isOpen ? 'Rename' : 'Close';
+        });
+    });
+
     const modal = document.getElementById('libraryUploadLoadingModal');
     const modalText = document.getElementById('libraryUploadLoadingText');
 

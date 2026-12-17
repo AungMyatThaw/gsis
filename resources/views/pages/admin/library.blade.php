@@ -45,24 +45,40 @@
             <div class="library-alert">{{ session('success') }}</div>
         @endif
 
-        <div class="library-grid pt-5">
-            @forelse ($folders as $folder)
-                <article class="library-card gsis-card-shadow">
-                    <a href="{{ route('admin.library.folders.show', $folder) }}" class="library-panel library-folder-card">
+        <div class="library-list gsis-card-shadow" style="margin-top:1.25rem;">
+            @if ($folders->isNotEmpty())
+                <div class="library-row library-row-head library-row--5cols" aria-hidden="true">
+                    <span class="library-col-name">Folder</span>
+                    <span class="library-col-size">Books</span>
+                    <span class="library-col-size">Classes</span>
+                    <span class="library-col-date">Latest Update</span>
+                    <span class="library-col-action"></span>
+                </div>
+            @endif
 
-                        <div class="library-folder-icon">
-                            <i class="ti ti-folder" aria-hidden="true"></i>
-                        </div>
-
-                        <h2 class="library-panel-title" style="margin-top:1rem;">{{ $folder->folder_name }}</h2>
-                        <div class="library-folder-meta">
-                            <span class="library-pill"><i class="ti ti-book-2" aria-hidden="true"></i>{{ $folder->books_count }} book(s)</span>
-                            <span class="library-pill accent"><i class="ti ti-users" aria-hidden="true"></i>{{ $folder->classes_count }} class(es)</span>
-                        </div>
-                    </a>
-                </article>
+            @forelse ($folders as $folder)  
+                @php
+                    $latestUpdate = $folder->latest_book_created_at
+                        ? \Illuminate\Support\Carbon::parse($folder->latest_book_created_at)
+                        : $folder->created_at;
+                    if ($folder->created_at && $latestUpdate && $folder->created_at->gt($latestUpdate)) {
+                        $latestUpdate = $folder->created_at;
+                    }
+                @endphp
+                <div class="library-row library-row--5cols">
+                    <span class="library-col-name">
+                        <i class="ti ti-folder" aria-hidden="true"></i>
+                        <span class="library-file-name">{{ $folder->folder_name }}</span>
+                    </span>
+                    <span class="library-col-size">{{ $folder->books_count }} book(s)</span>
+                    <span class="library-col-size">{{ $folder->classes_count }} class(es)</span>
+                    <span class="library-col-date">{{ optional($latestUpdate)->format('M d, Y') ?? '-' }}</span>
+                    <span class="library-col-action">
+                        <a class="btn-library-view" href="{{ route('admin.library.folders.show', $folder) }}" style="text-decoration:none;">Manage</a>
+                    </span>
+                </div>
             @empty
-                <div class="library-empty gsis-card-shadow">
+                <div class="library-empty">
                     <h2>No folders yet</h2>
                     <p>Create your first library folder to get started.</p>
                 </div>

@@ -725,8 +725,12 @@
     border-bottom: 1px solid #e5e7eb;
     font-size: 0.9rem;
     color: var(--gsis-text);
-    transition: background--color 0.15s ease;
+    transition: background-color 0.15s ease;
     cursor: pointer;
+}
+
+.library-row.library-row--5cols {
+    grid-template-columns: minmax(0, 1fr) 100px 100px 140px 110px;
 }
 
 .library-row:last-child { border-bottom: 0; }
@@ -762,6 +766,7 @@
 
 /* Mobile: hide size/date columns, keep name + button */
 @media (max-width: 640px) {
-    .library-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .library-row,
+    .library-row.library-row--5cols { grid-template-columns: minmax(0, 1fr) auto; }
     .library-col-size, .library-col-date { display: none; }
 }

@@ -21,6 +21,7 @@ class LibraryController extends Controller
     {
         $folders = LibraryFolder::query()
             ->withCount(['books', 'classes'])
+            ->withMax('books as latest_book_created_at', 'created_at')
             ->orderBy('id')
             ->get();
 
@@ -317,6 +318,46 @@ class LibraryController extends Controller
             'completed' => true,
             'message' => 'File uploaded successfully.',
         ]);
+    }
+
+    public function updateBook(Request $request, LibraryFolder $folder, LibraryBook $book): RedirectResponse
+    {
+        $this->ensureBookBelongsToFolder($folder, $book);
+
+        $validated = $request->validateWithBag('libraryBookUpdate', [
+            'book_name' => ['required', 'string', 'max:250'],
+        ]);
+
+        $book->update([
+            'book_name' => trim((string) $validated['book_name']),
+        ]);
+
+        return redirect()
+            ->route('admin.library.folders.show', $folder)
+            ->with('success', 'File renamed successfully.');
+    }
+
+    public function destroyBook(LibraryFolder $folder, LibraryBook $book): RedirectResponse
+    {
+        $this->ensureBookBelongsToFolder($folder, $book);
+
+        $path = $book->book_path;
+        $book->delete();
+
+        if ($path && Storage::disk('local')->exists($path)) {
+            Storage::disk('local')->delete($path);
+        }
+
+        return redirect()
+            ->route('admin.library.folders.show', $folder)
+            ->with('success', 'File deleted successfully.');
+    }
+
+    private function ensureBookBelongsToFolder(LibraryFolder $folder, LibraryBook $book): void
+    {
+        if ((int) $book->library_folder_id !== (int) $folder->id) {
+            abort(404);
+        }
     }
 
     private function cleanupChunkDir(string $dir): void

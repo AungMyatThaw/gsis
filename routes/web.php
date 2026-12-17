@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\CalendarController as AdminCalendarController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\LibraryController as AdminLibraryController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FaqController;
@@ -68,10 +68,10 @@ Route::get('/library/folders/{folder}/books/{book}/pages/{page}', [LibraryContro
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
-    //Admin Faq
+    // Admin Faq
     Route::resource('faqs', AdminFaqController::class)->except(['show', 'create', 'edit']);
 
-    //Admin Calendar
+    // Admin Calendar
     Route::get('/calendar/{type?}/{year?}', [AdminCalendarController::class, 'filterAdmin'])
         ->where('type', 'reception|primary|secondary|all')
         ->where('year', '[0-9]{4}-[0-9]{4}')
@@ -80,7 +80,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/calendar', [AdminCalendarController::class, 'store'])
         ->name('calendar.store');
 
-    //Admin Library
+    // Admin Library
     Route::get('/library', [AdminLibraryController::class, 'index'])->name('library.index');
     Route::get('/library/folders/create', [AdminLibraryController::class, 'createFolder'])->name('library.folders.create');
     Route::post('/library/folders', [AdminLibraryController::class, 'storeFolder'])->name('library.folders.store');
@@ -89,5 +89,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/library/folders/{folder}/assign', [AdminLibraryController::class, 'assignClasses'])->name('library.folders.assign');
     Route::post('/library/folders/{folder}/books', [AdminLibraryController::class, 'storeBook'])->name('library.folders.books.store');
     Route::post('/library/folders/{folder}/books/chunk', [AdminLibraryController::class, 'storeBookChunk'])->name('library.folders.books.chunk');
+    Route::put('/library/folders/{folder}/books/{book}', [AdminLibraryController::class, 'updateBook'])->name('library.folders.books.update');
+    Route::delete('/library/folders/{folder}/books/{book}', [AdminLibraryController::class, 'destroyBook'])->name('library.folders.books.destroy');
 
 });

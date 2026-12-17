@@ -25,29 +25,39 @@
             </div>
         @endif
 
-        <div class="library-grid">
+        <div class="library-list gsis-card-shadow">
+            @if ($folders->isNotEmpty())
+                <div class="library-row library-row-head" aria-hidden="true">
+                    <span class="library-col-name">Folder</span>
+                    <span class="library-col-size">Books</span>
+                    <span class="library-col-date">Created</span>
+                    <span class="library-col-action"></span>
+                </div>
+            @endif
+
             @forelse ($folders as $folder)
-                <article class="library-card gsis-card-shadow">
-                    <div class="library-preview-btn" style="cursor:default;">
-                        <div class="library-pdf-placeholder">
-                            <i class="ti ti-folder" aria-hidden="true" style="font-size:3rem;"></i>
-                            <span>{{ $folder->books_count }} book(s)</span>
-                        </div>
-                    </div>
-                    <p class="library-card-title" style="margin-bottom:1rem;">{{ $folder->folder_name }}</p>
-                    <button
-                        type="button"
-                        class="btn-library-view"
-                        data-library-folder-id="{{ $folder->id }}"
-                        data-library-folder-name="{{ $folder->folder_name }}"
-                        data-library-access-url="{{ route('library.access', $folder) }}"
-                        onclick="openLibraryAccessModal(this)"
-                    >
-                        Open Folder
-                    </button>
-                </article>
+                <div class="library-row">
+                    <span class="library-col-name">
+                        <i class="ti ti-folder" aria-hidden="true"></i>
+                        <span class="library-file-name">{{ $folder->folder_name }}</span>
+                    </span>
+                    <span class="library-col-size">{{ $folder->books_count }} book(s)</span>
+                    <span class="library-col-date">{{ optional($folder->created_at)->format('M d, Y') ?? '-' }}</span>
+                    <span class="library-col-action">
+                        <button
+                            type="button"
+                            class="btn-library-view"
+                            data-library-folder-id="{{ $folder->id }}"
+                            data-library-folder-name="{{ $folder->folder_name }}"
+                            data-library-access-url="{{ route('library.access', $folder) }}"
+                            onclick="openLibraryAccessModal(this)"
+                        >
+                            Open Folder
+                        </button>
+                    </span>
+                </div>
             @empty
-                <div class="library-empty gsis-card-shadow">
+                <div class="library-empty">
                     <h2>No library folders</h2>
                     <p>Library folders will appear here.</p>
                 </div>
