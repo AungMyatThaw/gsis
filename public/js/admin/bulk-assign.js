@@ -142,8 +142,8 @@ function commonValue(rows, cellIndex) {
 submitBtn.addEventListener("click", () => {
     const rows = selectedRows();
     countDisplay.textContent = rows.length;
-    curYearDisplay.textContent = commonValue(rows, 4);
-    curClassDisplay.textContent = commonValue(rows, 5);
+    curYearDisplay.textContent = commonValue(rows, 5);
+    curClassDisplay.textContent = commonValue(rows, 6);
 });
 
 refresh();

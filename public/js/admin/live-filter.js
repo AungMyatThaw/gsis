@@ -1,9 +1,12 @@
 const controls = Array.from(document.querySelectorAll("[data-live-filter]"));
-const rows = Array.from(document.querySelectorAll("tbody [data-row]"));
 const emptyRow = document.querySelector("[data-filter-empty]");
 const clearBtn = document.querySelector("[data-filter-clear]");
 
 function applyFilter() {
+    // Re-read rows each time so the order follows the current DOM order
+    // (sorting moves rows around).
+    const rows = Array.from(document.querySelectorAll("tbody [data-row]"));
+
     // Read what each filter box says right now
     const values = {};
     controls.forEach(function (control) {
@@ -71,5 +74,7 @@ if (clearBtn) {
         applyFilter();
     });
 }
+
+document.addEventListener("tablesorted", applyFilter);
 
 applyFilter();

@@ -76,10 +76,20 @@
                                     <span>No.</span>
                                 </label>
                             </th>
-                            <th>Name</th>
+                            <th>
+                                <button type="button" class="dash-sort" data-sort="text">
+                                    Name
+                                    <span class="dash-sort-icon" aria-hidden="true">↑↓</span>
+                                </button>
+                            </th>
                             <th>Phone</th>
                             <th>Academic Year</th>
-                            <th>Class</th>
+                            <th>
+                                <button type="button" class="dash-sort" data-sort="class">
+                                    Class
+                                    <span class="dash-sort-icon" aria-hidden="true">↑↓</span>
+                                </button>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -104,6 +114,7 @@
                                         title="{{ $student->name }}">{{ $student->name }}</span>
                                 </td>
                                 <td class="dash-nowrap">{{ $student->phone }}</td>
+
                                 <td>
                                     @if ($yearName)
                                         <span class="dash-badge">{{ $yearName }}</span>
@@ -121,7 +132,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="dash-empty">No students match the current filters.</td>
+                                <td colspan="6" class="dash-empty">No students match the current filters.</td>
                             </tr>
                         @endforelse
                         <tr data-filter-empty hidden>
@@ -211,4 +222,5 @@
     <script src="{{ asset('js/admin/live-filter.js') }}" defer></script>
     <script src="{{ asset('js/admin/auto-submit.js') }}" defer></script>
     <script src="{{ asset('js/admin/bulk-assign.js') }}" defer></script>
+    <script src="{{ asset('js/admin/table-sort.js') }}" defer></script>
 @endsection

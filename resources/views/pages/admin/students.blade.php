@@ -155,12 +155,27 @@
                 <thead>
                     <tr>
                         <th class="dash-col-no">No.</th>
-                        <th>Student Name</th>
+                        <th>
+                            <button type="button" class="dash-sort" data-sort="text">
+                                Student Name
+                                <span class="dash-sort-icon" aria-hidden="true">↑↓</span>
+                            </button>
+                        </th>
                         <th>Phone</th>
                         <th>DOB</th>
-                        <th>Address</th>
+                        <th>
+                            <button type="button" class="dash-sort" data-sort="text">
+                                Address
+                                <span class="dash-sort-icon" aria-hidden="true">↑↓</span>
+                            </button>
+                        </th>
                         <th>Academic Year</th>
-                        <th>Class</th>
+                        <th>
+                            <button type="button" class="dash-sort" data-sort="class">
+                                Class
+                                <span class="dash-sort-icon" aria-hidden="true">↑↓</span>
+                            </button>
+                        </th>
                         <th>Password</th>
                         <th class="dash-col-actions">Actions</th>
                     </tr>
@@ -275,6 +290,7 @@
     <script src="{{ asset('js/admin/expand.js') }}" defer></script>
     <script src="{{ asset('js/admin/live-filter.js') }}" defer></script>
     <script src="{{ asset('js/admin/auto-submit.js') }}" defer></script>
+    <script src="{{ asset('js/admin/table-sort.js') }}" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Init TomSelect inside a specific dialog so the dropdown stays in the
