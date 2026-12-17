@@ -8,8 +8,6 @@
 
         /* Center the header (higher specificity so load order can't override it) */
 
-
-
         .library-admin-grid { display: grid; gap: 1.5rem; }
         .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); }
         .library-panel-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
@@ -77,6 +75,24 @@
         }
         .library-empty-inline { margin:0; color:var(--gsis-text-muted); font-size:0.9rem; }
         .library-alert { margin-bottom:1.5rem; padding:1rem 1.25rem; border-radius:0.85rem; border:1px solid #BBF7D0; background:#F0FDF4; color:#166534; font-weight:600; }
+        .library-file-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1rem;
+            background: #EEF2FA;
+            color: var(--gsis-primary);
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .library-file-button:hover {
+            background: #E0E7F5;
+        }
     </style>
 @endsection
 
@@ -192,7 +208,29 @@
                         </div>
                         <div class="library-form-field" style="margin:0;">
                             <label for="book_file_{{ $folder->id }}">File</label>
-                            <input type="file" id="book_file_{{ $folder->id }}" name="book" required>
+
+                            <div class="library-file-upload">
+                                <button
+                                    type="button"
+                                    class="library-file-button"
+                                    onclick="document.getElementById('book_file_{{ $folder->id }}').click()"
+                                >
+                                    <i class="ti ti-upload"></i>
+                                    Browse
+                                </button>
+
+                                <span id="selected_file_{{ $folder->id }}" class="library-selected-file">
+                                    No file selected
+                                </span>
+
+                                <input
+                                    type="file"
+                                    id="book_file_{{ $folder->id }}"
+                                    name="book"
+                                    required
+                                    hidden
+                                >
+                            </div>
                         </div>
                         <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
                             <button type="submit" class="library-create-submit">Upload Book</button>
@@ -295,6 +333,20 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    document.querySelectorAll('input[type="file"]').forEach(input => {
+        input.addEventListener('change', function () {
+            const display = document.getElementById(
+                'selected_file_' + this.id.replace('book_file_', '')
+            );
+
+            if (display) {
+                display.textContent = this.files.length
+                    ? this.files[0].name
+                    : 'No file selected';
+            }
+        });
+    });
+
     const modal = document.getElementById('libraryUploadLoadingModal');
     const modalText = document.getElementById('libraryUploadLoadingModalText');
 
@@ -320,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const nameInput = form.querySelector('input[name="book_name"]');
             const statusEl = form.querySelector('.library-chunk-status');
             const submitBtn = form.querySelector('button[type="submit"]');
-            const file = fileInput.files[0];
+            const file = fileInput.file[0];
             const bookName = nameInput.value.trim();
             const chunkUrl = form.dataset.chunkUrl;
             const csrf = form.querySelector('input[name="_token"]').value;
