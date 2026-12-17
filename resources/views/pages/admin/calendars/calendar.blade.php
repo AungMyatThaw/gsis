@@ -175,6 +175,7 @@
                 </div>
 
                 <form
+                    id="calendarUploadForm"
                     action="{{ route('admin.calendar.store') }}"
                     method="POST"
                     enctype="multipart/form-data"
@@ -307,16 +308,38 @@
 
                     <div class="calendar-form-actions">
                         <button type="button" class="calendar-create-cancel" onclick="closeCreateModal()">Cancel</button>
-                        <button type="submit" class="calendar-create-submit">Upload</button>
+                        <button type="submit" class="calendar-create-submit" id="calendarUploadSubmitBtn">Upload</button>
                     </div>
                 </form>
             </div>
         </div>
 
+        <x-library-loading-modal
+            id="calendarUploadLoadingModal"
+            title="Uploading Calendar"
+            text="Please wait while the calendar is being uploaded and processed."
+        />
     </div>
 </main>
 @endsection
 
 @section('scripts')
     <script src="{{ asset('js/calendar.js') }}" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('calendarUploadForm');
+            const modal = document.getElementById('calendarUploadLoadingModal');
+            const submitBtn = document.getElementById('calendarUploadSubmitBtn');
+            if (!form || !modal || !submitBtn) return;
+
+            form.addEventListener('submit', function () {
+                if (!form.checkValidity()) return;
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Uploading...';
+            });
+        });
+    </script>
 @endsection
