@@ -19,77 +19,6 @@
             <x-admin.page-header title="Students" second_title="Assign Classes"
                 subtitle="Filter the students you want to move, choose their new academic year and class, then confirm." />
 
-            {{-- Current -> New --}}
-            <div class="assign-panel">
-
-                {{-- CURRENT: a GET form, so changing it reloads the table --}}
-                <form method="GET" action="{{ route('admin.students.bulk-assign') }}" class="assign-group">
-                    <h3 class="assign-group-title">Current <span>filter the students</span></h3>
-
-                    <div class="assign-fields">
-                        <div class="assign-field">
-                            <label for="current-year">Academic Year</label>
-                            <select id="current-year" name="current_year_id" class="assign-select" data-live-filter="year">
-                                <option value="">All years</option>
-                                @foreach ($academicYears as $year)
-                                    <option value="{{ $year->id }}" @selected(request('current_year_id') == $year->id)>
-                                        {{ $year->year_name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="assign-field">
-                            <label for="current-class">Class</label>
-                            <select id="current-class" name="current_class_id" class="assign-select"
-                                data-live-filter="class">
-                                <option value="">All classes</option>
-                                @foreach ($classes as $class)
-                                    <option value="{{ $class->id }}" @selected(request('current_class_id') == $class->id)>
-                                        {{ $class->grade }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                </form>
-
-                <div class="assign-arrow" aria-hidden="true">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-
-                {{-- NEW: these two selects belong to the form with id="assign-form" below --}}
-                <div class="assign-group assign-group--new">
-                    <h3 class="assign-group-title">New <span>assign to</span></h3>
-
-                    <div class="assign-fields">
-                        <div class="assign-field">
-                            <label for="new-year">Academic Year</label>
-                            <select id="new-year" name="academic_year_id" form="assign-form" class="assign-select">
-                                <option value="">Select year</option>
-                                @foreach ($academicYears as $year)
-                                    <option value="{{ $year->id }}" @selected(old('academic_year_id') == $year->id)>
-                                        {{ $year->year_name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="assign-field">
-                            <label for="new-class">Class</label>
-                            <select id="new-class" name="class_id" form="assign-form" class="assign-select">
-                                <option value="">Select class</option>
-                                @foreach ($classes as $class)
-                                    <option value="{{ $class->id }}" @selected(old('class_id') == $class->id)>
-                                        {{ $class->grade }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             {{-- The table and the confirm button --}}
             <form id="assign-form" method="POST" action="{{ route('admin.students.bulk-assign.update') }}">
                 @csrf
@@ -106,11 +35,38 @@
                 <x-admin.table-card title="Students" :subtitle="$students->count() . ' student(s) shown'">
                     <x-slot:actions>
                         <span class="assign-count" id="selected-count">0 selected</span>
-                        <button type="button" id="assign-submit" class="btn-dash-add" disabled>
+                        <button type="button" id="assign-submit" class="btn-dash-add" disabled
+                            data-modal-open="bulk-assign-modal">
                             <i class="fa-solid fa-check" aria-hidden="true"></i>
-                            <span>Confirm Assign</span>
+                            <span>Assign Classes</span>
                         </button>
                     </x-slot:actions>
+
+                    <x-slot:toolbar>
+                        <div class="dash-filter-form">
+                            <div class="dash-filters">
+                                <select name="current_year_id" class="dash-select" data-live-filter="year"
+                                    aria-label="Filter by academic year">
+                                    <option value="">All Academic Years</option>
+                                    @foreach ($academicYears as $year)
+                                        <option value="{{ $year->id }}" @selected(request('current_year_id') == $year->id)>
+                                            {{ $year->year_name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+
+                                <select name="current_class_id" class="dash-select" data-live-filter="class"
+                                    aria-label="Filter by class">
+                                    <option value="">All Classes</option>
+                                    @foreach ($classes as $class)
+                                        <option value="{{ $class->id }}" @selected(request('current_class_id') == $class->id)>
+                                            {{ $class->grade }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </x-slot:toolbar>
 
                     <thead>
                         <tr>
@@ -175,16 +131,79 @@
                 </x-admin.table-card>
             </form>
 
+            <dialog id="bulk-assign-modal" class="app-modal">
+                <div class="app-modal-box">
+                    <h2 class="app-modal-title">Assign Year & Class</h2>
+
+                    {{-- Selected count summary (replaces the single "Student" name row) --}}
+                    <div class="app-field yg-name">
+                        <label>Selected Students</label>
+                        <span class="yg-display" id="bulk-selected-count-display">0</span>
+                    </div>
+
+                    <div class="yg-compare">
+                        <div class="yg-col yg-col--current">
+                            <span class="yg-col-label">Current</span>
+
+                            <div class="app-field yg-field--current">
+                                <label>Academic Year</label>
+                                <span class="yg-display" id="bulk-current-year-display">-</span>
+                            </div>
+
+                            <div class="app-field yg-field--current">
+                                <label>Class / Grade</label>
+                                <span class="yg-display" id="bulk-current-class-display">-</span>
+                            </div>
+                        </div>
+
+                        <div class="yg-col yg-col--new">
+                            <span class="yg-col-label">New</span>
+
+                            <div class="app-field yg-field--new">
+                                <label>Academic Year</label>
+                                <select name="academic_year_id" form="assign-form" id="bulk-new-year">
+                                    <option value="">— Keep current —</option>
+                                    @foreach ($academicYears as $year)
+                                        <option value="{{ $year->id }}">{{ $year->year_name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('academic_year_id', 'bulk_assign')
+                                    <p class="app-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div class="app-field yg-field--new">
+                                <label>Class / Grade</label>
+                                <select name="class_id" form="assign-form" id="bulk-new-class">
+                                    <option value="">— Keep current —</option>
+                                    @foreach ($classes as $class)
+                                        <option value="{{ $class->id }}">{{ $class->grade }}</option>
+                                    @endforeach
+                                </select>
+                                @error('class_id', 'bulk_assign')
+                                    <p class="app-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="app-modal-actions">
+                        <button type="button" class="btn-modal-cancel" data-modal-close>Cancel</button>
+                        <button type="submit" form="assign-form" class="btn-modal-save">Assign Students</button>
+                    </div>
+                </div>
+            </dialog>
+
         </div>
     </section>
 
-    <x-admin.confirm-modal id="assign-confirm-modal" title="Confirm Assignment" form="assign-form" submit="Yes, Assign">
+    {{-- <x-admin.confirm-modal id="assign-confirm-modal" title="Confirm Assignment" form="assign-form" submit="Yes, Assign">
         <p class="app-modal-text">
             Assign <strong data-confirm-count></strong> student(s) to
             <strong data-confirm-target></strong>?
             Their current academic year and class will be replaced.
         </p>
-    </x-admin.confirm-modal>
+    </x-admin.confirm-modal> --}}
 @endsection
 
 @section('scripts')

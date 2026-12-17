@@ -145,8 +145,8 @@
 
             <div class="app-field yg-field--new">
                 <label>Academic Year</label>
-                <select name="academic_year_id" id="student-yg-new-year" required>
-                    <option value="">Select year</option>
+                <select name="academic_year_id" id="student-yg-new-year">
+                    <option value="">— Keep current —</option>
                     @foreach ($academicYears as $year)
                         <option value="{{ $year->id }}"
                             {{ old('academic_year_id') == $year->id ? 'selected' : '' }}>
@@ -161,8 +161,8 @@
 
             <div class="app-field yg-field--new">
                 <label>Class / Grade</label>
-                <select name="class_id" id="student-yg-new-class" required>
-                    <option value="">Select class</option>
+                <select name="class_id" id="student-yg-new-class">
+                    <option value="">— Keep current —</option>
                     @foreach ($classes as $class)
                         <option value="{{ $class->id }}" {{ old('class_id') == $class->id ? 'selected' : '' }}>
                             {{ $class->grade }}

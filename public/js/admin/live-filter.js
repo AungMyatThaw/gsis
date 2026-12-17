@@ -53,8 +53,10 @@ controls.forEach(function (control) {
     const eventName = control.tagName === "SELECT" ? "change" : "input";
     control.addEventListener(eventName, applyFilter);
 
-    // Pressing Enter in the search box must not reload the page
-    if (control.form) {
+    // Pressing Enter in the search box must not reload the page.
+    // Only do this for the dedicated filter form — never block other forms
+    // (e.g. #assign-form) that happen to contain filter controls.
+    if (control.form && control.form.classList.contains("dash-filter-form")) {
         control.form.addEventListener("submit", function (event) {
             event.preventDefault();
         });

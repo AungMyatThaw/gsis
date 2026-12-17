@@ -8,9 +8,9 @@ use App\Models\Enrollment;
 use App\Models\SchoolClass;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\DB;
 
 class StudentController extends Controller
 {
@@ -168,9 +168,12 @@ class StudentController extends Controller
 
         $request->validateWithBag('student_enrollment', [
             'academic_year_id' => [
-                'required',
+                'nullable',
                 'exists:academic_years,id',
                 function ($attribute, $value, $fail) use ($current): void {
+                    if (empty($value)) {
+                        return;
+                    }
                     $newYearId = (int) $value;
                     $currentYearId = (int) $current->academic_year_id;
 
@@ -184,9 +187,12 @@ class StudentController extends Controller
                 },
             ],
             'class_id' => [
-                'required',
+                'nullable',
                 'exists:classes,id',
                 function ($attribute, $value, $fail) use ($current): void {
+                    if (empty($value)) {
+                        return;
+                    }
                     if ((int) $value < (int) $current->class_id) {
                         $fail('The new class/grade cannot be lower than the current class/grade.');
                     }
@@ -194,8 +200,17 @@ class StudentController extends Controller
             ],
         ]);
 
-        $data = $request->only(['academic_year_id', 'class_id']);
 
+        $data = array_filter(
+            $request->only(['academic_year_id', 'class_id']),
+            fn($value) => $value !== null && $value !== ''
+        );
+
+        if (empty($data)) {
+            return back();
+            // ->withErrors(['academic_year_id' => 'Choose at least a new academic year or class.'], 'student_enrollment')
+            // ->withInput();
+        }
         $current->update($data);
 
         if ($request->expectsJson()) {
@@ -240,31 +255,40 @@ class StudentController extends Controller
             ->get();
 
         return view('pages.admin.students-bulk-assign', [
-            'students'      => $students,
+            'students' => $students,
             'academicYears' => AcademicYear::orderByDesc('year_name')->get(),
-            'classes'       => SchoolClass::orderBy('id')->get(),
+            'classes' => SchoolClass::orderBy('id')->get(),
         ]);
     }
 
     public function bulkAssignUpdate(Request $request)
     {
         $data = $request->validateWithBag('bulk_assign', [
-            'student_ids'      => ['required', 'array', 'min:1'],
-            'student_ids.*'    => ['integer', 'exists:students,id'],
-            'academic_year_id' => ['required', 'exists:academic_years,id'],
-            'class_id'         => ['required', 'exists:classes,id'],
+            'student_ids' => ['required', 'array', 'min:1'],
+            'student_ids.*' => ['integer', 'exists:students,id'],
+            'academic_year_id' => ['nullable', 'exists:academic_years,id'],
+            'class_id' => ['nullable', 'exists:classes,id'],
         ], [
-            'student_ids.required'      => 'Select at least one student.',
-            'student_ids.min'           => 'Select at least one student.',
-            'academic_year_id.required' => 'Choose the new academic year.',
-            'class_id.required'         => 'Choose the new class.',
+            'student_ids.required' => 'Select at least one student.',
+            'student_ids.min' => 'Select at least one student.',
         ]);
 
-        $ids    = $data['student_ids'];
-        $values = [
-            'academic_year_id' => $data['academic_year_id'],
-            'class_id'         => $data['class_id'],
-        ];
+        $ids = $data['student_ids'];
+        $values = [];
+
+        if (! empty($data['academic_year_id'])) {
+            $values['academic_year_id'] = $data['academic_year_id'];
+        }
+
+        if (! empty($data['class_id'])) {
+            $values['class_id'] = $data['class_id'];
+        }
+
+        if (empty($values)) {
+            return back();
+            // ->withErrors(['bulk_assign' => 'Choose at least a year or a class to assign.'])
+            // ->withInput();
+        }
 
         DB::transaction(function () use ($ids, $values) {
             // Students who already have an enrollment
@@ -279,10 +303,22 @@ class StudentController extends Controller
             }
         });
 
-        $year  = AcademicYear::find($values['academic_year_id']);
-        $class = SchoolClass::find($values['class_id']);
+        $labels = [];
+        if (isset($values['academic_year_id'])) {
+            $year = AcademicYear::find($values['academic_year_id']);
+            $labels[] = $year ? $year->year_name : '?';
+        } else {
+            $labels[] = 'current year';
+        }
+
+        if (isset($values['class_id'])) {
+            $class = SchoolClass::find($values['class_id']);
+            $labels[] = $class ? $class->grade : '?';
+        } else {
+            $labels[] = 'current class';
+        }
 
         return redirect()->back()
-            ->with('success', count($ids) . " student(s) assigned to {$year->year_name} / {$class->grade}.");
+            ->with('success', count($ids) . ' student(s) assigned to ' . implode(' / ', $labels) . '.');
     }
 }
