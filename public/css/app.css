@@ -26870,6 +26870,15 @@
       height: var(--size);
       padding-inline: calc(var(--size) / 2 - var(--border));
     }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      --tabs-height: auto;
+      --tabs-direction: row;
+      --tab-height: calc(var(--size-field, 0.25rem) * 10);
+      height: var(--tabs-height);
+      flex-direction: var(--tabs-direction);
+    }
     .card-body {
       display: flex;
       flex: auto;

@@ -75,6 +75,7 @@
 
             <x-admin.page-header title="Students"
                 subtitle="Manage student records and their class / academic-year enrollment." />
+            <x-admin.nav-tabs />
 
             <x-admin.table-card title="Students" subtitle="All students with current academic year and class"
                 :wide="true">

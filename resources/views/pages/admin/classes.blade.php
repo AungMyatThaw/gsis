@@ -13,6 +13,8 @@
 
             <x-admin.page-header title="Classes" subtitle="Manage the academic years and classes used across the school." />
 
+            <x-admin.nav-tabs />
+
             <div class="dash-grid">
 
                 {{-- Academic years --}}
