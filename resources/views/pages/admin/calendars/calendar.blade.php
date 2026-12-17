@@ -93,7 +93,7 @@
                         <article class="calendar-card gsis-card-shadow">
                             <button
                                 type="button"
-                                onclick="openCalendar('{{ asset($calendar['fileURL']) }}', @js($calendar['title'] . ' · ' . $calendar['category'] . ' · ' . $calendar['year']))"
+                                onclick="openCalendar('{{ asset($calendar['fileURL']) }}', @js($calendar['title'] . ' Â· ' . $calendar['category'] . ' Â· ' . $calendar['year']))"
                                 class="calendar-preview-btn"
                                 aria-label="Preview {{ $calendar['title'] }} Calendar"
                             >
@@ -293,13 +293,12 @@
 
                     <div class="calendar-form-field">
                         <label for="calendar-file">Calendar File (PDF or Image)</label>
-                        <input
-                            type="file"
+                        <x-file-picker
                             id="calendar-file"
                             name="file"
                             accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif,application/pdf,image/*"
-                            required
-                        >
+                            :required="true"
+                        />
                         <small>Upload a PDF or any photo image. It will be saved and converted into both PDF and JPEG in the calendar folder.</small>
                         @error('file', 'calendar')
                             <p class="calendar-form-error">{{ $message }}</p>

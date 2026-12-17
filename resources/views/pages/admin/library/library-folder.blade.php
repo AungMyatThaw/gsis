@@ -100,7 +100,7 @@
     // Convert bytes to MB (e.g. 2.45 MB)
     $formatSize = function ($bytes) {
         if (!is_numeric($bytes) || $bytes <= 0) {
-            return '—';
+            return 'â€”';
         }
         $mb = $bytes / 1048576;
         return $mb < 0.01 ? ' 0.01 MB' : number_format($mb, 2) . ' MB';
@@ -119,7 +119,7 @@
                 <span>{{ $folder->folder_name }}</span>
             </nav>
             <h1 class="library-title">{{ $folder->folder_name }}</h1>
-            <p class="library-subtitle">Manage this folder’s name, class assignments, and uploaded books.</p>
+            <p class="library-subtitle">Manage this folderâ€™s name, class assignments, and uploaded books.</p>
             <div class="library-folder-meta">
                 <span class="library-pill"><i class="ti ti-book-2" aria-hidden="true"></i>{{ $folder->books->count() }} {{ \Illuminate\Support\Str::plural('book', $folder->books->count()) }}</span>
                 <span class="library-pill accent"><i class="ti ti-users" aria-hidden="true"></i>{{ $folder->classes->count() }} {{ \Illuminate\Support\Str::plural('class', $folder->classes->count()) }} assigned</span>
@@ -208,29 +208,7 @@
                         </div>
                         <div class="library-form-field" style="margin:0;">
                             <label for="book_file_{{ $folder->id }}">File</label>
-
-                            <div class="library-file-upload">
-                                <button
-                                    type="button"
-                                    class="library-file-button"
-                                    onclick="document.getElementById('book_file_{{ $folder->id }}').click()"
-                                >
-                                    <i class="ti ti-upload"></i>
-                                    Browse
-                                </button>
-
-                                <span id="selected_file_{{ $folder->id }}" class="library-selected-file">
-                                    No file selected
-                                </span>
-
-                                <input
-                                    type="file"
-                                    id="book_file_{{ $folder->id }}"
-                                    name="book"
-                                    required
-                                    hidden
-                                >
-                            </div>
+                            <x-file-picker id="book_file_{{ $folder->id }}" name="book" :required="true" />
                         </div>
                         <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
                             <button type="submit" class="library-create-submit">Upload Book</button>
