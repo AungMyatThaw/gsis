@@ -41,7 +41,7 @@
                         <i class="ti ti-folder" aria-hidden="true"></i>
                         <span class="library-file-name">{{ $folder->folder_name }}</span>
                     </span>
-                    <span class="library-col-size">{{ $folder->books_count }} book(s)</span>
+                    <span class="library-col-size">{{ $folder->books_count }} {{ \Illuminate\Support\Str::plural('book', $folder->books_count) }}</span>
                     <span class="library-col-date">{{ optional($folder->created_at)->format('M d, Y') ?? '-' }}</span>
                     <span class="library-col-action">
                         <button

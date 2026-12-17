@@ -32,7 +32,7 @@
                 <p class="library-panel-sub">Choose a clear folder name for students and admins.</p>
             </div>
 
-            <form action="{{ route('admin.library.folders.store') }}" method="POST">
+            <form id="createLibraryFolderForm" action="{{ route('admin.library.folders.store') }}" method="POST">
                 @csrf
                 <div class="library-form-field">
                     <label for="folder_name">Folder Name</label>
@@ -43,10 +43,36 @@
                 </div>
                 <div class="library-form-actions" style="justify-content:flex-start;">
                     <a href="{{ route('admin.library.index') }}" class="library-create-cancel" style="text-decoration:none;">Cancel</a>
-                    <button type="submit" class="library-create-submit">Create Folder</button>
+                    <button type="submit" class="library-create-submit" id="createLibraryFolderSubmit">Create Folder</button>
                 </div>
             </form>
         </section>
     </div>
+
+    <x-library-loading-modal
+        id="libraryCreateFolderLoadingModal"
+        title="Creating Folder"
+        text="Please wait while the folder is being created."
+    />
 </main>
+@endsection
+
+@section('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('createLibraryFolderForm');
+    const modal = document.getElementById('libraryCreateFolderLoadingModal');
+    const submitBtn = document.getElementById('createLibraryFolderSubmit');
+    if (!form || !modal || !submitBtn) return;
+
+    form.addEventListener('submit', function () {
+        if (!form.checkValidity()) return;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating...';
+    });
+});
+</script>
 @endsection

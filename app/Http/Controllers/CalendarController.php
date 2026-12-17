@@ -118,83 +118,6 @@ class CalendarController extends Controller
     //     return redirect()->route('admin.calendar')->with('success', $message);
     // }
 
-    private function saveUploadedImageAsJpeg(string $sourcePath, string $jpegPath, string $mimeType): void
-    {
-        $normalizedMime = strtolower(trim($mimeType));
-
-        if (in_array($normalizedMime, ['image/jpeg', 'image/jpg', 'image/pjpeg'], true)) {
-            if (! @copy($sourcePath, $jpegPath)) {
-                throw new \RuntimeException('Unable to save uploaded JPEG file.');
-            }
-
-            return;
-        }
-
-        if (class_exists(\Imagick::class)) {
-            try {
-                $imagick = new \Imagick;
-                $imagick->readImage($sourcePath);
-                if (method_exists($imagick, 'autoOrientImage')) {
-                    $imagick->autoOrientImage();
-                }
-                $imagick->setImageBackgroundColor('white');
-                $imagick = $imagick->mergeImageLayers(\Imagick::LAYERMETHOD_FLATTEN);
-                $imagick->setImageFormat('jpeg');
-                $imagick->setImageCompressionQuality(90);
-                $imagick->writeImage($jpegPath);
-                $imagick->clear();
-                $imagick->destroy();
-
-                if (file_exists($jpegPath)) {
-                    return;
-                }
-            } catch (\Throwable) {
-                // Fall through to other strategies.
-            }
-        }
-
-        if (function_exists('imagecreatefromstring')) {
-            $data = @file_get_contents($sourcePath);
-            if ($data !== false) {
-                $image = @imagecreatefromstring($data);
-                if ($image !== false) {
-                    $width = imagesx($image);
-                    $height = imagesy($image);
-                    $canvas = imagecreatetruecolor($width, $height);
-                    $white = imagecolorallocate($canvas, 255, 255, 255);
-                    imagefill($canvas, 0, 0, $white);
-                    imagecopy($canvas, $image, 0, 0, 0, 0, $width, $height);
-                    $saved = imagejpeg($canvas, $jpegPath, 90);
-                    imagedestroy($canvas);
-                    imagedestroy($image);
-
-                    if ($saved && file_exists($jpegPath)) {
-                        return;
-                    }
-                }
-            }
-        }
-
-        $magick = $this->findExecutable('magick');
-        if ($magick !== null) {
-            $command = escapeshellarg($magick).' '.escapeshellarg($sourcePath)
-                .' -auto-orient -background white -flatten -quality 90 '.escapeshellarg($jpegPath);
-            @exec($command, $output, $exitCode);
-            if (($exitCode ?? 1) === 0 && file_exists($jpegPath)) {
-                return;
-            }
-        }
-
-        if ($this->convertImageToJpegWithDotNet($sourcePath, $jpegPath)) {
-            return;
-        }
-
-        throw new \RuntimeException(
-            'Unable to convert the uploaded image to JPEG on this server (no Imagick/GD/ImageMagick/.NET image converter available). '
-            .'Please upload a JPEG/PDF, or enable the PHP GD or Imagick extension.'
-        );
-    }
-
     private function convertImageToJpegWithDotNet(string $sourcePath, string $jpegPath): bool
     {
         if (PHP_OS_FAMILY !== 'Windows') {
@@ -236,53 +159,6 @@ PS;
         return ($exitCode ?? 1) === 0 && file_exists($jpegPath) && filesize($jpegPath) > 0;
     }
 
-    private function convertJpegToPdf(string $jpegPath, string $pdfPath): void
-    {
-        $data = file_get_contents($jpegPath);
-
-        if ($data === false) {
-            throw new \RuntimeException('Unable to read uploaded image file.');
-        }
-
-        [$width, $height] = $this->getJpegDimensions($data);
-
-        $object1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-        $object2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-        $object3 = "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {$width} {$height}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-        $imageDictionary = "4 0 obj\n<< /Type /XObject /Subtype /Image /Width {$width} /Height {$height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ".strlen($data)." >>\nstream\n";
-        $imageEnd = "\nendstream\nendobj\n";
-        $content = "q\n{$width} 0 0 {$height} 0 0 cm\n/Im0 Do\nQ\n";
-        $object5 = "5 0 obj\n<< /Length ".strlen($content)." >>\nstream\n{$content}endstream\nendobj\n";
-
-        $pdf = "%PDF-1.4\n";
-        $offsets = [0];
-        foreach ([$object1, $object2, $object3] as $object) {
-            $offsets[] = strlen($pdf);
-            $pdf .= $object;
-        }
-
-        $offsets[] = strlen($pdf);
-        $pdf .= $imageDictionary.$data.$imageEnd;
-
-        $offsets[] = strlen($pdf);
-        $pdf .= $object5;
-
-        $xrefOffset = strlen($pdf);
-        $pdf .= "xref\n0 6\n";
-        $pdf .= "0000000000 65535 f \n";
-        for ($i = 1; $i <= 5; $i++) {
-            $pdf .= sprintf("%010d 00000 n \n", $offsets[$i]);
-        }
-        $pdf .= "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{$xrefOffset}\n%%EOF";
-
-        if (file_put_contents($pdfPath, $pdf) === false) {
-            throw new \RuntimeException('Unable to write generated PDF file.');
-        }
-    }
-
-    /**
-     * @return array{0:int,1:int}
-     */
     private function getJpegDimensions(string $data): array
     {
         $size = @getimagesizefromstring($data);
@@ -394,25 +270,6 @@ PS;
         }
 
         return false;
-    }
-
-    private function iniBytes(string $value): int
-    {
-        $value = trim($value);
-
-        if ($value === '') {
-            return 0;
-        }
-
-        $unit = strtolower(substr($value, -1));
-        $number = (int) $value;
-
-        return match ($unit) {
-            'g' => $number * 1024 * 1024 * 1024,
-            'm' => $number * 1024 * 1024,
-            'k' => $number * 1024,
-            default => (int) $value,
-        };
     }
 
     private function findExecutable(string $name): ?string

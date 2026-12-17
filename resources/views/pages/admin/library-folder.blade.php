@@ -119,8 +119,8 @@
             <h1 class="library-title">{{ $folder->folder_name }}</h1>
             <p class="library-subtitle">Manage this folder’s name, class assignments, and uploaded books.</p>
             <div class="library-folder-meta">
-                <span class="library-pill"><i class="ti ti-book-2" aria-hidden="true"></i>{{ $folder->books->count() }} book(s)</span>
-                <span class="library-pill accent"><i class="ti ti-users" aria-hidden="true"></i>{{ $folder->classes->count() }} class(es) assigned</span>
+                <span class="library-pill"><i class="ti ti-book-2" aria-hidden="true"></i>{{ $folder->books->count() }} {{ \Illuminate\Support\Str::plural('book', $folder->books->count()) }}</span>
+                <span class="library-pill accent"><i class="ti ti-users" aria-hidden="true"></i>{{ $folder->classes->count() }} {{ \Illuminate\Support\Str::plural('class', $folder->classes->count()) }} assigned</span>
             </div>
         </header>
 
@@ -281,13 +281,11 @@
         </div>
     </div>
 
-    <div id="libraryUploadLoadingModal" class="library-create-modal" aria-hidden="true">
-        <div class="library-create-dialog" style="max-width:420px; text-align:center; padding:2rem 1.5rem;">
-            <img src="{{ asset('assets/gif/library/loading.svg') }}" alt="Uploading" style="width:140px; max-width:100%; margin:0 auto 1rem; display:block;">
-            <h3 class="library-modal-title" style="margin-bottom:0.5rem;">Uploading File</h3>
-            <p id="libraryUploadLoadingText" style="margin:0; color:var(--gsis-text-muted); font-size:0.92rem;">Please wait while your file is being uploaded. Large files may take a few minutes.</p>
-        </div>
-    </div>
+    <x-library-loading-modal
+        id="libraryUploadLoadingModal"
+        title="Uploading File"
+        text="Please wait while your file is being uploaded. Large files may take a few minutes."
+    />
 </main>
 @endsection
 
@@ -305,7 +303,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     const modal = document.getElementById('libraryUploadLoadingModal');
-    const modalText = document.getElementById('libraryUploadLoadingText');
+    const modalText = document.getElementById('libraryUploadLoadingModalText');
 
     function showUploadModal(text) {
         modalText.textContent = text || 'Please wait while your file is being uploaded. Large files may take a few minutes.';

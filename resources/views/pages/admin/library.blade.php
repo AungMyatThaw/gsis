@@ -70,8 +70,8 @@
                         <i class="ti ti-folder" aria-hidden="true"></i>
                         <span class="library-file-name">{{ $folder->folder_name }}</span>
                     </span>
-                    <span class="library-col-size">{{ $folder->books_count }} book(s)</span>
-                    <span class="library-col-size">{{ $folder->classes_count }} class(es)</span>
+                    <span class="library-col-size">{{ $folder->books_count }} {{ \Illuminate\Support\Str::plural('book', $folder->books_count) }}</span>
+                    <span class="library-col-size">{{ $folder->classes_count }} {{ \Illuminate\Support\Str::plural('class', $folder->classes_count) }}</span>
                     <span class="library-col-date">{{ optional($latestUpdate)->format('M d, Y') ?? '-' }}</span>
                     <span class="library-col-action">
                         <a class="btn-library-view" href="{{ route('admin.library.folders.show', $folder) }}" style="text-decoration:none;">Manage</a>
