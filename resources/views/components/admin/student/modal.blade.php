@@ -152,6 +152,8 @@
             </div>
         </div>
 
+        <div class="yg-arrow" aria-hidden="true">&rarr;</div>
+
         <div class="yg-col yg-col--new">
             <span class="yg-col-label">New</span>
 

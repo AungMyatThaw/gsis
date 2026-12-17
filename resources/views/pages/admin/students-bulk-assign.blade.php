@@ -132,7 +132,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="dash-empty">No students match the current filters.</td>
+                                <td colspan="5" class="dash-empty">No students match the current filters.</td>
                             </tr>
                         @endforelse
                         <tr data-filter-empty hidden>
@@ -166,6 +166,8 @@
                                 <span class="yg-display" id="bulk-current-class-display">-</span>
                             </div>
                         </div>
+
+                        <div class="yg-arrow" aria-hidden="true">&rarr;</div>
 
                         <div class="yg-col yg-col--new">
                             <span class="yg-col-label">New</span>

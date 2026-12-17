@@ -129,7 +129,7 @@ function commonValue(rows, cellIndex) {
     const values = new Set(
         rows.map((row) => {
             const cell = row.querySelector(`td:nth-child(${cellIndex})`);
-            const badge = cell.querySelector(".dash-badge");
+            const badge = cell ? cell.querySelector(".dash-badge") : null;
             return badge ? badge.textContent.trim() : "-";
         }),
     );
@@ -142,8 +142,8 @@ function commonValue(rows, cellIndex) {
 submitBtn.addEventListener("click", () => {
     const rows = selectedRows();
     countDisplay.textContent = rows.length;
-    curYearDisplay.textContent = commonValue(rows, 5);
-    curClassDisplay.textContent = commonValue(rows, 6);
+    curYearDisplay.textContent = commonValue(rows, 4);
+    curClassDisplay.textContent = commonValue(rows, 5);
 });
 
 refresh();

@@ -163,13 +163,16 @@
     font-weight: 800;
     letter-spacing: 0.01em;
     color: var(--gsis-primary);
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 1.25;
 }
 
 .dash-sort {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    max-width: 100%;
+    text-align: left;
     padding: 0;
     border: 0;
     background: none;
@@ -550,8 +553,8 @@
 }
 
 .dash-table--wide th {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow: visible;
+    text-overflow: clip;
 }
 
 .dash-table--wide td {
