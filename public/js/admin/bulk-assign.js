@@ -5,6 +5,7 @@ const counter = document.getElementById("selected-count");
 const submitBtn = document.getElementById("assign-submit");
 const newYear = document.getElementById("new-year");
 const newClass = document.getElementById("new-class");
+const confirmDialog = document.getElementById("assign-confirm-modal");
 
 // Only rows the filter is not hiding
 function visibleChecks() {
@@ -57,22 +58,22 @@ document.addEventListener("livefilter", function () {
     refresh();
 });
 
-// Ask once before changing many students
-form.addEventListener("submit", function (event) {
+// "Confirm Assign" no longer submits: it fills in and opens the confirm box
+submitBtn.addEventListener("click", function () {
     const year = newYear.options[newYear.selectedIndex].text.trim();
     const grade = newClass.options[newClass.selectedIndex].text.trim();
 
-    if (
-        !confirm(
-            "Assign " +
-                checkedCount() +
-                " student(s) to " +
-                year +
-                " / " +
-                grade +
-                "?",
-        )
-    ) {
+    confirmDialog.querySelector("[data-confirm-count]").textContent =
+        checkedCount();
+    confirmDialog.querySelector("[data-confirm-target]").textContent =
+        year + " / " + grade;
+
+    confirmDialog.showModal();
+});
+
+// Safety: the form may only be sent while the confirm box is open
+form.addEventListener("submit", function (event) {
+    if (!confirmDialog.open) {
         event.preventDefault();
     }
 });

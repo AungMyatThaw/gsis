@@ -282,7 +282,7 @@ class StudentController extends Controller
         $year  = AcademicYear::find($values['academic_year_id']);
         $class = SchoolClass::find($values['class_id']);
 
-        return redirect()->route('admin.students.index')
+        return redirect()->back()
             ->with('success', count($ids) . " student(s) assigned to {$year->year_name} / {$class->grade}.");
     }
 }

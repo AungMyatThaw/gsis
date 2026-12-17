@@ -4,6 +4,7 @@
 
 @section('styles')
     <link href="{{ asset('css/admin/admin-dashboard.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/admin/modal.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -105,7 +106,7 @@
                 <x-admin.table-card title="Students" :subtitle="$students->count() . ' student(s) shown'">
                     <x-slot:actions>
                         <span class="assign-count" id="selected-count">0 selected</span>
-                        <button type="submit" id="assign-submit" class="btn-dash-add" disabled>
+                        <button type="button" id="assign-submit" class="btn-dash-add" disabled>
                             <i class="fa-solid fa-check" aria-hidden="true"></i>
                             <span>Confirm Assign</span>
                         </button>
@@ -176,9 +177,18 @@
 
         </div>
     </section>
+
+    <x-admin.confirm-modal id="assign-confirm-modal" title="Confirm Assignment" form="assign-form" submit="Yes, Assign">
+        <p class="app-modal-text">
+            Assign <strong data-confirm-count></strong> student(s) to
+            <strong data-confirm-target></strong>?
+            Their current academic year and class will be replaced.
+        </p>
+    </x-admin.confirm-modal>
 @endsection
 
 @section('scripts')
+    <script src="{{ asset('js/admin/modal.js') }}" defer></script>
     <script src="{{ asset('js/admin/live-filter.js') }}" defer></script>
     <script src="{{ asset('js/admin/auto-submit.js') }}" defer></script>
     <script src="{{ asset('js/admin/bulk-assign.js') }}" defer></script>
