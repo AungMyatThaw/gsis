@@ -26,7 +26,7 @@
         }
 
         .ts-dropdown {
-            position: fixed: !important;
+            position: fixed !important;
             z-index: 99999 !important;
             border-radius: 0.5rem;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -101,7 +101,7 @@
 
                         {{-- Left: filters --}}
                         <div class="dash-filters">
-                            <select name="academic_year_id" class="dash-select" data-auto-submit
+                            <select name="academic_year_id" class="dash-select" data-live-filter="year"
                                 aria-label="Filter by academic year">
                                 <option value="">All Academic Years</option>
                                 @foreach ($academicYears as $year)
@@ -111,7 +111,8 @@
                                 @endforeach
                             </select>
 
-                            <select name="class_id" class="dash-select" data-auto-submit aria-label="Filter by class">
+                            <select name="class_id" class="dash-select" data-live-filter="class"
+                                aria-label="Filter by class">
                                 <option value="">All Classes</option>
                                 @foreach ($classes as $class)
                                     <option value="{{ $class->id }}" @selected(request('class_id') == $class->id)>
@@ -127,17 +128,15 @@
                                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                             </button>
                             <input type="search" name="q" value="{{ request('q') }}" enterkeyhint="search"
-                                placeholder="Search name, phone or township" maxlength="100">
+                                data-live-filter="q" placeholder="Search name, phone or township" maxlength="100">
                         </div>
 
                         {{-- Right: clear --}}
                         <div class="dash-toolbar-end">
-                            @if (request()->anyFilled(['academic_year_id', 'class_id', 'q']))
-                                <a href="{{ route('admin.students.index') }}" class="dash-clear">
-                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-                                    <span>Clear Filter</span>
-                                </a>
-                            @endif
+                            <button type="button" class="dash-clear" data-filter-clear hidden>
+                                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                <span>Clear</span>
+                            </button>
                         </div>
                     </form>
                 </x-slot:toolbar>
@@ -176,8 +175,9 @@
                             $classId = $current?->class_id ?? '';
                         @endphp
 
-                        <tr>
-                            <td class="dash-col-no">{{ $loop->iteration }}</td>
+                        <tr data-row data-year="{{ $yearId }}" data-class="{{ $classId }}"
+                            data-search="{{ $student->name }} {{ $student->phone }} {{ $student->address }}">
+                            <td class="dash-col-no" data-row-no>{{ $loop->iteration }}</td>
 
                             <td class="dash-strong">
                                 <span class="dash-truncate" data-expand
@@ -257,6 +257,9 @@
                             </td>
                         </tr>
                     @endforelse
+                    <tr data-filter-empty hidden>
+                        <td colspan="9" class="dash-empty">No students match your filters.</td>
+                    </tr>
                 </tbody>
             </x-admin.table-card>
         </div>
@@ -270,6 +273,7 @@
     <script src="{{ asset('js/admin/modal.js') }}" defer></script>
     <script src="{{ asset('js/admin/student-enrollment.js') }}" defer></script>
     <script src="{{ asset('js/admin/expand.js') }}" defer></script>
+    <script src="{{ asset('js/admin/live-filter.js') }}" defer></script>
     <script src="{{ asset('js/admin/auto-submit.js') }}" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {

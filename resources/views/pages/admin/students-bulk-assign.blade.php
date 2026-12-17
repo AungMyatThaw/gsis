@@ -28,7 +28,7 @@
                     <div class="assign-fields">
                         <div class="assign-field">
                             <label for="current-year">Academic Year</label>
-                            <select id="current-year" name="current_year_id" class="assign-select" data-auto-submit>
+                            <select id="current-year" name="current_year_id" class="assign-select" data-live-filter="year">
                                 <option value="">All years</option>
                                 @foreach ($academicYears as $year)
                                     <option value="{{ $year->id }}" @selected(request('current_year_id') == $year->id)>
@@ -40,7 +40,8 @@
 
                         <div class="assign-field">
                             <label for="current-class">Class</label>
-                            <select id="current-class" name="current_class_id" class="assign-select" data-auto-submit>
+                            <select id="current-class" name="current_class_id" class="assign-select"
+                                data-live-filter="class">
                                 <option value="">All classes</option>
                                 @foreach ($classes as $class)
                                     <option value="{{ $class->id }}" @selected(request('current_class_id') == $class->id)>
@@ -132,12 +133,13 @@
                                 $classGrade = $current?->schoolClass?->grade;
                             @endphp
 
-                            <tr>
+                            <tr data-row data-year="{{ $current?->academic_year_id }}"
+                                data-class="{{ $current?->class_id }}">
                                 <td class="dash-col-check">
                                     <label class="assign-check">
                                         <input type="checkbox" class="row-check" name="student_ids[]"
                                             value="{{ $student->id }}" @checked(in_array($student->id, old('student_ids', [])))>
-                                        <span>{{ $loop->iteration }}</span>
+                                        <span data-row-no>{{ $loop->iteration }}</span>
                                     </label>
                                 </td>
                                 <td class="dash-strong">
@@ -165,6 +167,9 @@
                                 <td colspan="5" class="dash-empty">No students match the current filters.</td>
                             </tr>
                         @endforelse
+                        <tr data-filter-empty hidden>
+                            <td colspan="5" class="dash-empty">No students match the current filters.</td>
+                        </tr>
                     </tbody>
                 </x-admin.table-card>
             </form>
@@ -174,6 +179,7 @@
 @endsection
 
 @section('scripts')
+    <script src="{{ asset('js/admin/live-filter.js') }}" defer></script>
     <script src="{{ asset('js/admin/auto-submit.js') }}" defer></script>
     <script src="{{ asset('js/admin/bulk-assign.js') }}" defer></script>
 @endsection

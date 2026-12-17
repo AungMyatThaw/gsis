@@ -6,29 +6,35 @@ const submitBtn = document.getElementById("assign-submit");
 const newYear = document.getElementById("new-year");
 const newClass = document.getElementById("new-class");
 
-function checkedCount() {
+// Only rows the filter is not hiding
+function visibleChecks() {
     return rowChecks.filter(function (box) {
+        return !box.closest("tr").hidden;
+    });
+}
+
+function checkedCount() {
+    return visibleChecks().filter(function (box) {
         return box.checked;
     }).length;
 }
 
-// Update everything that depends on what is ticked
 function refresh() {
+    const visible = visibleChecks().length;
     const count = checkedCount();
 
-    counter.textContent = count + " selected";
+    counter.textContent = count + " of " + visible + " selected";
 
-    // Header box: ticked = all, dash = some, empty = none
-    selectAll.checked = rowChecks.length > 0 && count === rowChecks.length;
-    selectAll.indeterminate = count > 0 && count < rowChecks.length;
+    selectAll.checked = visible > 0 && count === visible;
+    selectAll.indeterminate = count > 0 && count < visible;
+    selectAll.disabled = visible === 0;
 
-    // The button works only when students AND both new values are chosen
     submitBtn.disabled = !(count > 0 && newYear.value && newClass.value);
 }
 
-// Header checkbox: tick or untick every row that is shown
+// Header checkbox: tick or untick the rows that are shown
 selectAll.addEventListener("change", function () {
-    rowChecks.forEach(function (box) {
+    visibleChecks().forEach(function (box) {
         box.checked = selectAll.checked;
     });
     refresh();
@@ -40,6 +46,16 @@ rowChecks.forEach(function (box) {
 
 newYear.addEventListener("change", refresh);
 newClass.addEventListener("change", refresh);
+
+// When the filter changes, untick the rows that just disappeared
+document.addEventListener("livefilter", function () {
+    rowChecks.forEach(function (box) {
+        if (box.closest("tr").hidden) {
+            box.checked = false;
+        }
+    });
+    refresh();
+});
 
 // Ask once before changing many students
 form.addEventListener("submit", function (event) {
