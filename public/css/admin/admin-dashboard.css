@@ -297,6 +297,12 @@
     color: #ffffff;
 }
 
+.icon-btn--assign:hover {
+    background-color: var(--gsis-primary);
+    border-color: var(--gsis-primary);
+    color: #ffffff;
+}
+
 .icon-btn--delete {
     color: #b42318;
 }

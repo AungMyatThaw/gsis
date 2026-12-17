@@ -193,6 +193,11 @@
                                         <option value="{{ $class->id }}">{{ $class->grade }}</option>
                                     @endforeach
                                 </select>
+                                <p class="yg-warning" id="bulk-grade-warning" role="alert" hidden>
+                                    The selected students are in different classes, so the
+                                    class/grade can't be changed. You can still change the
+                                    academic year.
+                                </p>
                                 @error('class_id', 'bulk_assign')
                                     <p class="app-error">{{ $message }}</p>
                                 @enderror

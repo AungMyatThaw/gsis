@@ -66,34 +66,19 @@ document.querySelectorAll(".btn-toggle-pw").forEach(function (btn) {
     });
 });
 
-// Filter enrollment dropdowns based on the student's current year/class.
-// Year: keep placeholder + options with id strictly greater than current.
-// Class: keep placeholder + options with id greater than or equal to current.
+// Filter enrollment class dropdown based on the student's current class.
+// Academic years are not restricted — any existing year can be chosen.
+// Class: keep placeholder + options with id greater than or equal to current
+// (fixed grades are added in ascending order, so id order = grade order).
 function filterEnrollmentDropdowns(form) {
-    const currentYearInput = form.querySelector('[name="current_year_id"]');
     const currentClassInput = form.querySelector('[name="current_class_id"]');
-    const yearSelect = form.querySelector('select[name="academic_year_id"]');
     const classSelect = form.querySelector('select[name="class_id"]');
 
-    if (
-        !currentYearInput ||
-        !currentClassInput ||
-        !yearSelect ||
-        !classSelect
-    ) {
+    if (!currentClassInput || !classSelect) {
         return;
     }
 
-    const currentYearId = parseInt(currentYearInput.value, 10) || 0;
     const currentClassId = parseInt(currentClassInput.value, 10) || 0;
-
-    Array.from(yearSelect.options).forEach(function (option) {
-        if (option.value === "") {
-            return; // keep the placeholder
-        }
-        const id = parseInt(option.value, 10);
-        option.disabled = !(id > currentYearId);
-    });
 
     Array.from(classSelect.options).forEach(function (option) {
         if (option.value === "") {

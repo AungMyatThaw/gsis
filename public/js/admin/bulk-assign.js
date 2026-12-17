@@ -88,6 +88,8 @@ const submitBtn = document.getElementById("assign-submit");
 const countDisplay = document.getElementById("bulk-selected-count-display");
 const curYearDisplay = document.getElementById("bulk-current-year-display");
 const curClassDisplay = document.getElementById("bulk-current-class-display");
+const newClassSelect = document.getElementById("bulk-new-class");
+const gradeWarning = document.getElementById("bulk-grade-warning");
 
 function visibleChecks() {
     return rowChecks.filter((box) => !box.closest("tr").hidden);
@@ -138,12 +140,57 @@ function commonValue(rows, cellIndex) {
     return "Multiple";
 }
 
-// Before the modal opens, fill current values from selection
-submitBtn.addEventListener("click", () => {
+// Class id of a selected row (fixed grades are inserted in ascending order,
+// so class id order = grade order).
+function currentClassId(row) {
+    const value = parseInt(row.dataset.class, 10);
+    return Number.isNaN(value) ? null : value;
+}
+
+// Fill the modal from the current selection and decide whether the grade can
+// be changed:
+// - all selected students share a class -> grade can change (same or higher)
+// - selected students have different classes -> grade is locked, year only
+function updateBulkAssignModal() {
     const rows = selectedRows();
     countDisplay.textContent = rows.length;
     curYearDisplay.textContent = commonValue(rows, 4);
     curClassDisplay.textContent = commonValue(rows, 5);
-});
+
+    if (!newClassSelect) {
+        return;
+    }
+
+    const classIds = new Set(
+        rows.map(currentClassId).filter((id) => id !== null),
+    );
+    const mixedClasses = classIds.size > 1;
+    const currentId = classIds.size === 1 ? [...classIds][0] : 0;
+
+    newClassSelect.value = "";
+    newClassSelect.disabled = mixedClasses;
+
+    if (gradeWarning) {
+        gradeWarning.hidden = !mixedClasses;
+    }
+
+    Array.from(newClassSelect.options).forEach((option) => {
+        if (option.value === "") {
+            option.disabled = false;
+            return;
+        }
+
+        const id = parseInt(option.value, 10);
+        option.disabled = mixedClasses || (currentId > 0 && id < currentId);
+    });
+}
+
+// Before the modal opens, fill current values from selection
+submitBtn.addEventListener("click", updateBulkAssignModal);
 
 refresh();
+
+// If the modal is already open after a validation error, fill it immediately.
+if (document.getElementById("bulk-assign-modal")?.open) {
+    updateBulkAssignModal();
+}

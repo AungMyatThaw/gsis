@@ -23,9 +23,11 @@ document.querySelectorAll("table.dash-table").forEach(function (table) {
         return a.localeCompare(b, "en", { sensitivity: "base" });
     }
 
-    function classRank(text) {
-        const match = text.match(/\d+/);
-        return match ? parseInt(match[0], 10) : -1;
+    // Fixed grades are inserted in ascending order, so class id order is the
+    // grade order. Sort the Class column by the row's data-class id.
+    function classRank(row) {
+        const value = parseInt(row.dataset.class, 10);
+        return Number.isNaN(value) ? Number.MAX_SAFE_INTEGER : value;
     }
 
     function compareRows(a, b, index, type) {
@@ -33,8 +35,8 @@ document.querySelectorAll("table.dash-table").forEach(function (table) {
         const right = cellText(b, index);
 
         if (type === "class") {
-            const leftRank = classRank(left);
-            const rightRank = classRank(right);
+            const leftRank = classRank(a);
+            const rightRank = classRank(b);
 
             if (leftRank !== rightRank) {
                 return leftRank - rightRank;

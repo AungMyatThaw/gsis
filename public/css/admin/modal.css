@@ -362,6 +362,24 @@ body:has(dialog[open]) {
     font-size: 0.78rem;
 }
 
+.yg-field--new select:disabled {
+    background-color: #f1f5f9;
+    color: var(--gsis-text-muted);
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.yg-warning {
+    margin: 0;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid rgba(180, 35, 24, 0.25);
+    border-radius: 0.6rem;
+    background-color: rgba(180, 35, 24, 0.06);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #b42318;
+}
+
 @media (max-width: 560px) {
     .yg-compare {
         grid-template-columns: 1fr;

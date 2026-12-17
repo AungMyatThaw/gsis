@@ -29,17 +29,17 @@ class StudentController extends Controller
                         $enrollment
                             ->when(
                                 $request->filled('academic_year_id'),
-                                fn($e) => $e->where('academic_year_id', $request->academic_year_id)
+                                fn ($e) => $e->where('academic_year_id', $request->academic_year_id)
                             )
                             ->when(
                                 $request->filled('class_id'),
-                                fn($e) => $e->where('class_id', $request->class_id)
+                                fn ($e) => $e->where('class_id', $request->class_id)
                             );
                     });
                 }
             )
             ->when($request->filled('q'), function ($query) use ($request) {
-                $term = '%' . $request->q . '%';
+                $term = '%'.$request->q.'%';
 
                 $query->where(function ($search) use ($term) {
                     $search->where('name', 'like', $term)
@@ -56,14 +56,14 @@ class StudentController extends Controller
         $path = storage_path('app/data/townships.json');
         $townships = File::exists($path)
             ? collect(json_decode(File::get($path), true))
-            ->filter(function ($item) {
-                return collect($item['ancestors'] ?? [])->contains('id', 'MMR013');
-            })
-            ->pluck('name.en')
-            ->filter()
-            ->unique()
-            ->sort()
-            ->values()
+                ->filter(function ($item) {
+                    return collect($item['ancestors'] ?? [])->contains('id', 'MMR013');
+                })
+                ->pluck('name.en')
+                ->filter()
+                ->unique()
+                ->sort()
+                ->values()
             : collect();
 
         return view('pages.admin.students', compact('students', 'academicYears', 'classes', 'townships'));
@@ -167,25 +167,7 @@ class StudentController extends Controller
         }
 
         $request->validateWithBag('student_enrollment', [
-            'academic_year_id' => [
-                'nullable',
-                'exists:academic_years,id',
-                function ($attribute, $value, $fail) use ($current): void {
-                    if (empty($value)) {
-                        return;
-                    }
-                    $newYearId = (int) $value;
-                    $currentYearId = (int) $current->academic_year_id;
-
-                    if ($newYearId === $currentYearId) {
-                        $fail('The new academic year must be different from the current academic year.');
-                    }
-
-                    if ($newYearId < $currentYearId) {
-                        $fail('The new academic year must be later than the current academic year.');
-                    }
-                },
-            ],
+            'academic_year_id' => ['nullable', 'exists:academic_years,id'],
             'class_id' => [
                 'nullable',
                 'exists:classes,id',
@@ -193,6 +175,9 @@ class StudentController extends Controller
                     if (empty($value)) {
                         return;
                     }
+                    // Fixed grades are added in ascending order, so class id
+                    // order matches the grade order. Same class (repeat) or
+                    // higher class (promote) is allowed; lower is not.
                     if ((int) $value < (int) $current->class_id) {
                         $fail('The new class/grade cannot be lower than the current class/grade.');
                     }
@@ -200,10 +185,9 @@ class StudentController extends Controller
             ],
         ]);
 
-
         $data = array_filter(
             $request->only(['academic_year_id', 'class_id']),
-            fn($value) => $value !== null && $value !== ''
+            fn ($value) => $value !== null && $value !== ''
         );
 
         if (empty($data)) {
@@ -242,11 +226,11 @@ class StudentController extends Controller
                         $enrollment
                             ->when(
                                 $request->filled('current_year_id'),
-                                fn($e) => $e->where('academic_year_id', $request->current_year_id)
+                                fn ($e) => $e->where('academic_year_id', $request->current_year_id)
                             )
                             ->when(
                                 $request->filled('current_class_id'),
-                                fn($e) => $e->where('class_id', $request->current_class_id)
+                                fn ($e) => $e->where('class_id', $request->current_class_id)
                             );
                     });
                 }
@@ -267,7 +251,51 @@ class StudentController extends Controller
             'student_ids' => ['required', 'array', 'min:1'],
             'student_ids.*' => ['integer', 'exists:students,id'],
             'academic_year_id' => ['nullable', 'exists:academic_years,id'],
-            'class_id' => ['nullable', 'exists:classes,id'],
+            'class_id' => [
+                'nullable',
+                'exists:classes,id',
+                function ($attribute, $value, $fail) use ($request): void {
+                    if (empty($value)) {
+                        return;
+                    }
+
+                    $ids = (array) $request->input('student_ids', []);
+
+                    if (empty($ids)) {
+                        return;
+                    }
+
+                    // Latest enrollment per selected student = current class.
+                    $currentClassIds = Enrollment::whereIn('student_id', $ids)
+                        ->orderByDesc('id')
+                        ->get(['student_id', 'class_id'])
+                        ->unique('student_id')
+                        ->pluck('class_id')
+                        ->filter()
+                        ->map(fn ($classId) => (int) $classId)
+                        ->unique()
+                        ->values();
+
+                    if ($currentClassIds->isEmpty()) {
+                        return;
+                    }
+
+                    // Students from different classes cannot be changed to one
+                    // new class together; they can still change year only.
+                    if ($currentClassIds->count() > 1) {
+                        $fail('The selected students are in different classes. To change the class/grade, select students from the same class, or change only the academic year.');
+
+                        return;
+                    }
+
+                    // Fixed grades are added in ascending order, so class id
+                    // order matches the grade order. Same class (repeat) or
+                    // higher class (promote) is allowed; lower is not.
+                    if ($currentClassIds->first() > (int) $value) {
+                        $fail("The new class/grade cannot be lower than a selected student's current class/grade.");
+                    }
+                },
+            ],
         ], [
             'student_ids.required' => 'Select at least one student.',
             'student_ids.min' => 'Select at least one student.',
@@ -319,6 +347,6 @@ class StudentController extends Controller
         }
 
         return redirect()->back()
-            ->with('success', count($ids) . ' student(s) assigned to ' . implode(' / ', $labels) . '.');
+            ->with('success', count($ids).' student(s) assigned to '.implode(' / ', $labels).'.');
     }
 }
