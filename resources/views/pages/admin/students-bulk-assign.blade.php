@@ -139,6 +139,9 @@
                             <td colspan="5" class="dash-empty">No students match the current filters.</td>
                         </tr>
                     </tbody>
+                    <x-slot:footer>
+                        <div class="dash-pagination" data-pagination></div>
+                    </x-slot:footer>
                 </x-admin.table-card>
             </form>
 
@@ -230,4 +233,5 @@
     <script src="{{ asset('js/admin/auto-submit.js') }}" defer></script>
     <script src="{{ asset('js/admin/bulk-assign.js') }}" defer></script>
     <script src="{{ asset('js/admin/table-sort.js') }}" defer></script>
+    <script src="{{ asset('js/admin/table-pagination.js') }}" defer></script>
 @endsection

@@ -23,4 +23,10 @@
             {{ $slot }}
         </table>
     </div>
+
+    @isset($footer)
+        <div class="dash-card-footer">
+            {{ $footer }}
+        </div>
+    @endisset
 </section>

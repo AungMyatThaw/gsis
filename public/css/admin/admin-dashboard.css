@@ -981,6 +981,93 @@
     display: none;
 }
 
+/* Rows hidden because they belong to another page */
+.dash-table tr.is-page-hidden {
+    display: none;
+}
+
+/* ================= Pagination ================= */
+.dash-card-footer {
+    border-top: 1px solid var(--gsis-border);
+    padding: 0.85rem 1.5rem;
+    background-color: #fbfcfe;
+}
+
+.dash-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.dash-pagination[hidden] {
+    display: none;
+}
+
+.dash-pagination-info {
+    font-size: 0.825rem;
+    color: var(--gsis-text-muted);
+}
+
+.dash-pagination-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.dash-page-btn {
+    min-width: 2.1rem;
+    height: 2.1rem;
+    padding: 0 0.55rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.6rem;
+    background-color: #ffffff;
+    color: var(--gsis-text);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.dash-page-btn:hover:not(:disabled):not(.is-active) {
+    border-color: var(--gsis-primary);
+    color: var(--gsis-primary);
+}
+
+.dash-page-btn.is-active {
+    border-color: var(--gsis-accent);
+    background-color: var(--gsis-accent);
+    color: #ffffff;
+    cursor: default;
+}
+
+.dash-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.dash-page-btn:focus-visible {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 1px;
+}
+
+.dash-page-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 2.1rem;
+    color: var(--gsis-text-muted);
+    font-size: 0.82rem;
+}
+
 /* "Clear" is now a button, not a link */
 button.dash-clear {
     border: 0;

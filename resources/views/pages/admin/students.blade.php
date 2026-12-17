@@ -277,6 +277,9 @@
                         <td colspan="9" class="dash-empty">No students match your filters.</td>
                     </tr>
                 </tbody>
+                <x-slot:footer>
+                    <div class="dash-pagination" data-pagination></div>
+                </x-slot:footer>
             </x-admin.table-card>
         </div>
     </section>
@@ -292,6 +295,7 @@
     <script src="{{ asset('js/admin/live-filter.js') }}" defer></script>
     <script src="{{ asset('js/admin/auto-submit.js') }}" defer></script>
     <script src="{{ asset('js/admin/table-sort.js') }}" defer></script>
+    <script src="{{ asset('js/admin/table-pagination.js') }}" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Init TomSelect inside a specific dialog so the dropdown stays in the
