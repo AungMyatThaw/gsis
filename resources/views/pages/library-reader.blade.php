@@ -12,6 +12,61 @@
         .library-reader-page canvas { width:100%; height:auto; display:block; border-radius:0.5rem; background:#f3f4f6; }
         .library-reader-note { font-size:0.85rem; color:var(--gsis-text-muted); margin:0; }
         .library-reader-page { user-select:none; -webkit-user-select:none; }
+
+        /* Floating page navigation */
+    .reader-floating-controls {
+        position: fixed;
+        right: 1rem;
+        bottom: 5.5rem;
+        z-index: 50;
+
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+
+        padding: 0.35rem;
+        background: #fff;
+        border: 1px solid var(--gsis-border);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .reader-floating-controls label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--gsis-text);
+    }
+
+    .reader-page-jump {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .reader-page-jump input {
+        width: 90px;
+        min-width: 0;
+        padding: 0.55rem;
+        border: 1px solid var(--gsis-border);
+        border-radius: 0.5rem;
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+    }
+
+    .reader-page-jump button {
+        padding: 0.45rem 1rem;
+        font-size: 0.8rem;
+        border: none;
+        border-radius: 0.5rem;
+        background: var(--gsis-primary);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .reader-page-jump button:hover {
+        opacity: 0.9;
+    }
     </style>
 @endsection
 
@@ -48,10 +103,28 @@
             <div class="library-reader-toolbar">
                 <p class="library-reader-note" id="readerStatus">Loading pages...</p>
                 <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                    <label for="readerPageInput" class="library-reader-note" style="font-weight:600; color:var(--gsis-text);">Go to page</label>
+                    <!-- <label for="readerPageInput" class="library-reader-note" style="font-weight:600; color:var(--gsis-text);">Go to page</label>
                     <input id="readerPageInput" type="number" min="1" max="{{ $pageCount }}" placeholder="Page #" style="width:110px; border:1px solid var(--gsis-border); border-radius:0.5rem; padding:0.55rem 0.75rem; font-family:var(--font-sans); font-size:0.9rem;">
-                    <button type="button" id="readerGoBtn" class="library-create-submit" style="padding:0.55rem 1rem;">Go</button>
-                    <p class="library-reader-note">Total: {{ $pageCount }}</p>
+                    <button type="button" id="readerGoBtn" class="library-create-submit" style="padding:0.55rem 1rem;">Go</button> -->
+
+                    <div class="reader-floating-controls">
+                        
+
+                        <div class="reader-page-jump">
+                            <label for="readerPageInput">Go to page</label>
+                            <input
+                                id="readerPageInput"
+                                type="number"
+                                min="1"
+                                max="{{ $pageCount }}"
+                                placeholder="Page #"
+                            >
+                            <button type="button" id="readerGoBtn">
+                                Go
+                            </button>
+                        </div>
+                    </div>
+                    <p class="library-reader-note">Total: {{ $pageCount }} pages</p>
                 </div>
             </div>
 
