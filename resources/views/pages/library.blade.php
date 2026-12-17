@@ -77,11 +77,11 @@
                     <p id="libraryAccessFolderName" style="margin:0; color:var(--gsis-text-muted); font-size:0.9rem;"></p>
                     <div class="library-form-field">
                         <label for="library_student_name">Student Name</label>
-                        <input type="text" id="library_student_name" name="name" required maxlength="250">
+                        <input type="text" id="library_student_name" name="name" required maxlength="250" autocomplete="username" autofocus>
                     </div>
                     <div class="library-form-field">
                         <label for="library_student_password">Password</label>
-                        <input type="password" id="library_student_password" name="password" required maxlength="255">
+                        <input type="password" id="library_student_password" name="password" required maxlength="255" enterkeyhint="go">
                     </div>
                     <p id="libraryAccessError" class="library-form-error" style="display:none;"></p>
                     <div class="library-form-actions">
@@ -104,6 +104,7 @@ function openLibraryAccessModal(btn) {
     document.getElementById('libraryAccessError').style.display = 'none';
     document.getElementById('libraryAccessForm').reset();
     document.getElementById('libraryAccessModal').classList.add('is-open');
+    document.getElementById('library_student_name').focus();
     document.body.style.overflow = 'hidden';
 }
 function closeLibraryAccessModal() {

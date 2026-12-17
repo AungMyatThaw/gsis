@@ -730,7 +730,7 @@
 }
 
 .library-row.library-row--5cols {
-    grid-template-columns: minmax(0, 1fr) 100px 100px 140px 110px;
+    grid-template-columns: minmax(0, 1fr) 100px 110px 130px 170px;
 }
 
 .library-row:last-child { border-bottom: 0; }

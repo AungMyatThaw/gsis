@@ -7,21 +7,8 @@
     <style>
 
         /* Center the header (higher specificity so load order can't override it) */
-        .library-container .library-header {
-            max-width: 680px;
-            margin: 0 auto 3.25rem;
-            text-align: center;
-        }
 
-        .library-container .library-breadcrumb {
-            display: flex;
-            justify-content: center;
-        }
 
-        .library-container .library-folder-meta {
-            width: 100%;
-            justify-content: center;
-        }
 
         .library-admin-grid { display: grid; gap: 1.5rem; }
         .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); }
@@ -64,13 +51,12 @@
             overflow-wrap: anywhere;
         }
 
-        .library-book-meta {
+        .library-container .library-header .library-folder-meta {
             display: flex;
+            justify-content: flex-start !important;
             align-items: center;
-            gap: 1.25rem;
-            flex-shrink: 0;
-            font-size: 0.85rem;
-            color: var(--gsis-text-muted);
+            width: 100%;
+            margin-left: 0;
         }
 
         @media (max-width: 640px) {
@@ -101,7 +87,7 @@
             return '—';
         }
         $mb = $bytes / 1048576;
-        return $mb < 0.01 ? '< 0.01 MB' : number_format($mb, 2) . ' MB';
+        return $mb < 0.01 ? ' 0.01 MB' : number_format($mb, 2) . ' MB';
     };
 @endphp
 
@@ -224,10 +210,18 @@
                     </div>
                 @endif
                 @if ($folder->books->isNotEmpty())
-                    <ul class="library-books">
+                    <div class="library-list gsis-card-shadow" style="max-width:none;">
+                        <div class="library-row library-row-head library-row--5cols" aria-hidden="true">
+                            <span class="library-col-name">Book Name</span>
+                            <span class="library-col-size">File Type</span>
+                            <span class="library-col-size">File Size</span>
+                            <span class="library-col-date">Created At</span>
+                            <span class="library-col-action">Action</span>
+                        </div>
+
                         @foreach ($folder->books as $book)
                             @php
-                                $ext = strtolower(pathinfo((string) $book->book_path, PATHINFO_EXTENSION));
+                                $ext = strtolower((string) ($book->file_type ?: pathinfo((string) $book->book_path, PATHINFO_EXTENSION)));
                                 $icon = match ($ext) {
                                     'pdf' => 'ti-file-type-pdf',
                                     'doc', 'docx' => 'ti-file-type-docx',
@@ -238,46 +232,45 @@
                                     default => 'ti-file',
                                 };
                             @endphp
-                            <li class="library-book-item" style="flex-wrap:wrap;">
-                                <i class="ti {{ $icon }}" aria-hidden="true"></i>
-
-                                <span class="library-book-name">{{ $book->book_name }}</span>
-
-                                <div class="library-book-meta">
-                                    <span>File Size: {{ $formatSize($book->file_size ?? null) }}</span>
-                                    <span>Created at: {{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
-                                </div>
-
-                                <div style="display:flex; gap:0.5rem; align-items:center; margin-left:auto; flex-shrink:0;">
-                                    <button type="button" class="library-create-cancel js-book-edit-toggle" data-target="book-edit-{{ $book->id }}" style="padding:0.45rem 0.85rem; font-size:0.82rem;">Rename</button>
-                                    <form action="{{ route('admin.library.folders.books.destroy', [$folder, $book]) }}" method="POST" onsubmit="return confirm('Delete this file? This cannot be undone.');" style="margin:0;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="library-create-cancel" style="padding:0.45rem 0.85rem; font-size:0.82rem; border-color:#FCA5A5; color:#DC2626;">Delete</button>
-                                    </form>
-                                </div>
-
-                                <div id="book-edit-{{ $book->id }}" class="js-book-edit-panel" style="display:none; width:100%; margin-top:0.75rem; padding-top:0.75rem; border-top:1px dashed var(--gsis-border);">
-                                    <form action="{{ route('admin.library.folders.books.update', [$folder, $book]) }}" method="POST">
-                                        @csrf
-                                        @method('PUT')
-                                        <div class="library-form-grid">
-                                            <div class="library-form-field" style="margin:0;">
-                                                <label for="book_name_edit_{{ $book->id }}">File Name</label>
-                                                <input type="text" id="book_name_edit_{{ $book->id }}" name="book_name" value="{{ $book->book_name }}" maxlength="250" required>
-                                            </div>
-                                            <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
-                                                <button type="submit" class="library-create-submit">Save</button>
-                                            </div>
+                            <div class="library-row library-row--5cols">
+                                <span class="library-col-name">
+                                    <i class="ti {{ $icon }}" aria-hidden="true"></i>
+                                    <span class="library-file-name">{{ $book->book_name }}</span>
+                                </span>
+                                <span class="library-col-size">{{ strtoupper($ext ?: '-') }}</span>
+                                <span class="library-col-size">{{ $formatSize($book->file_size ?? null) }}</span>
+                                <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
+                                <span class="library-col-action">
+                                    <div style="display:flex; gap:0.5rem; align-items:center; justify-content:center; flex-wrap:wrap;">
+                                        <button type="button" class="library-create-cancel js-book-edit-toggle" data-target="book-edit-{{ $book->id }}" style="padding:0.45rem 0.85rem; font-size:0.82rem;">Rename</button>
+                                        <form action="{{ route('admin.library.folders.books.destroy', [$folder, $book]) }}" method="POST" onsubmit="return confirm('Delete this file? This cannot be undone.');" style="margin:0;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="library-create-cancel" style="padding:0.45rem 0.85rem; font-size:0.82rem; border-color:#FCA5A5; color:#DC2626;">Delete</button>
+                                        </form>
+                                    </div>
+                                </span>
+                            </div>
+                            <div id="book-edit-{{ $book->id }}" class="js-book-edit-panel" style="display:none; padding:0.85rem 1.05rem; border-bottom:1px solid #e5e7eb; background:#fafafa;">
+                                <form action="{{ route('admin.library.folders.books.update', [$folder, $book]) }}" method="POST">
+                                    @csrf
+                                    @method('PUT')
+                                    <div class="library-form-grid">
+                                        <div class="library-form-field" style="margin:0;">
+                                            <label for="book_name_edit_{{ $book->id }}">File Name</label>
+                                            <input type="text" id="book_name_edit_{{ $book->id }}" name="book_name" value="{{ $book->book_name }}" maxlength="250" required>
                                         </div>
-                                    </form>
-                                </div>
-                            </li>
+                                        <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
+                                            <button type="submit" class="library-create-submit">Save</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
                         @endforeach
-                    </ul>
-                @else                    <p class="library-empty-inline">No books uploaded yet.</p>
-                @endif
-            </section>
+                    </div>
+                @else
+                    <p class="library-empty-inline">No books uploaded yet.</p>
+                @endif            </section>
         </div>
     </div>
 

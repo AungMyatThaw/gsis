@@ -53,7 +53,7 @@ class LibraryController extends Controller
         $folder->load(['books', 'classes']);
         $classes = SchoolClass::query()->orderBy('grade')->get();
 
-        return view('pages.admin.library-folder', [
+        return view('pages.admin.library.library-folder', [
             'folder' => $folder,
             'classes' => $classes,
         ]);
@@ -202,6 +202,7 @@ class LibraryController extends Controller
             'book_name' => trim($validated['book_name']),
             'book_path' => $path,
             'file_size' => $fileSize,
+            'file_type' => strtolower($extension),
         ]);
 
         return redirect()
@@ -311,6 +312,7 @@ class LibraryController extends Controller
             'book_name' => trim((string) $validated['book_name']),
             'book_path' => $finalRelative,
             'file_size' => $fileSize,
+            'file_type' => strtolower($extension),
         ]);
 
         return response()->json([

@@ -11,7 +11,7 @@ class LibraryBook extends Model
 
     protected $table = 'libraries';
 
-    protected $fillable = ['library_folder_id', 'book_name', 'book_path', 'file_size'];
+    protected $fillable = ['library_folder_id', 'book_name', 'book_path', 'file_size', 'file_type'];
 
     public function folder(): BelongsTo
     {
