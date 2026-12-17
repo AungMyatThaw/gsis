@@ -10,8 +10,9 @@
     <div class="app-field password-field-wrapper">
         <label for="student-add-password">Password</label>
         <div class="app-password-input">
-            <input type="password" id="student-add-password" name="password" placeholder="••••••••" maxlength="255"
-                required>
+            <input type="password" id="student-add-password" name="password"
+                value="{{ $errors->hasBag('add_student') ? old('password') : '' }}" placeholder="••••••••"
+                maxlength="255" required>
             <button type="button" class="btn-toggle-pw" id="toggle-add-password" title="Show/Hide password"
                 aria-label="Toggle password visibility">
                 <i class="fa-solid fa-eye" aria-hidden="true"></i>
@@ -29,6 +30,9 @@
         <label for="student-add-address">Township / Address</label>
         <select name="address" id="student-add-address" class="township-searchable" required>
             <option value="">Select township</option>
+            @if ($errors->hasBag('add_student') && old('address') && !$townships->contains(old('address')))
+                <option value="{{ old('address') }}" selected>{{ old('address') }}</option>
+            @endif
             @foreach ($townships as $township)
                 <option value="{{ $township }}" @selected($errors->hasBag('add_student') && old('address') === $township)>
                     {{ $township }}
@@ -45,7 +49,9 @@
         <select name="academic_year_id" id="student-add-year" required>
             <option value="">Select year</option>
             @foreach ($academicYears as $year)
-                <option value="{{ $year->id }}">{{ $year->year_name }}</option>
+                <option value="{{ $year->id }}" @selected($errors->hasBag('add_student') && old('academic_year_id') == $year->id)>
+                    {{ $year->year_name }}
+                </option>
             @endforeach
         </select>
         @error('academic_year_id', 'add_student')
@@ -58,7 +64,9 @@
         <select name="class_id" id="student-add-class" required>
             <option value="">Select class</option>
             @foreach ($classes as $class)
-                <option value="{{ $class->id }}">{{ $class->grade }}</option>
+                <option value="{{ $class->id }}" @selected($errors->hasBag('add_student') && old('class_id') == $class->id)>
+                    {{ $class->grade }}
+                </option>
             @endforeach
         </select>
         @error('class_id', 'add_student')
@@ -78,8 +86,9 @@
     <div class="app-field password-field-wrapper">
         <label for="student-edit-password">Password</label>
         <div class="app-password-input">
-            <input type="password" id="student-edit-password" name="password" value="{{ old('password') }}"
-                placeholder="••••••••" maxlength="255" required>
+            <input type="password" id="student-edit-password" name="password"
+                value="{{ $errors->hasBag('edit_student') ? old('password') : '' }}" placeholder="••••••••"
+                maxlength="255" required>
             <button type="button" class="btn-toggle-pw" id="toggle-edit-password" title="Show/Hide password"
                 aria-label="Toggle password visibility">
                 <i class="fa-solid fa-eye" aria-hidden="true"></i>
@@ -96,6 +105,9 @@
         <label for="student-edit-address">Township / Address</label>
         <select name="address" id="student-edit-address" class="township-searchable" required>
             <option value="">Select township</option>
+            @if ($errors->hasBag('edit_student') && old('address') && !$townships->contains(old('address')))
+                <option value="{{ old('address') }}" selected>{{ old('address') }}</option>
+            @endif
             @foreach ($townships as $township)
                 <option value="{{ $township }}" @selected($errors->hasBag('edit_student') && old('address') === $township)>
                     {{ $township }}
@@ -148,8 +160,7 @@
                 <select name="academic_year_id" id="student-yg-new-year">
                     <option value="">— Keep current —</option>
                     @foreach ($academicYears as $year)
-                        <option value="{{ $year->id }}"
-                            {{ old('academic_year_id') == $year->id ? 'selected' : '' }}>
+                        <option value="{{ $year->id }}" @selected($errors->hasBag('student_enrollment') && old('academic_year_id') == $year->id)>
                             {{ $year->year_name }}
                         </option>
                     @endforeach
@@ -164,7 +175,7 @@
                 <select name="class_id" id="student-yg-new-class">
                     <option value="">— Keep current —</option>
                     @foreach ($classes as $class)
-                        <option value="{{ $class->id }}" {{ old('class_id') == $class->id ? 'selected' : '' }}>
+                        <option value="{{ $class->id }}" @selected($errors->hasBag('student_enrollment') && old('class_id') == $class->id)>
                             {{ $class->grade }}
                         </option>
                     @endforeach
