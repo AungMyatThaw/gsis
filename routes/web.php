@@ -98,8 +98,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::patch('students/{student}/enrollment', [StudentController::class, 'updateEnrollment'])
         ->name('students.enrollment');
 
-    Route::get('/super-admins', [SuperAdminController::class, 'index'])
-        ->name('super-admins.index');
+    Route::resource('super-admins', SuperAdminController::class)
+        ->only(['index', 'store', 'update']);
 
     Route::resource('page-admins', PageAdminController::class)
         ->only(['index', 'store', 'update', 'destroy']);
