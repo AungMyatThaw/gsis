@@ -16,15 +16,22 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class LibraryController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $allowedSorts = ['folder_name', 'created_at'];
+        $sort = in_array($request->query('sort'), $allowedSorts, true) ? $request->query('sort') : 'created_at';
+        $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+
         $folders = LibraryFolder::query()
             ->withCount('books')
-            ->orderBy('id')
-            ->get();
+            ->orderBy($sort, $direction)
+            ->paginate(5)
+            ->withQueryString()->fragment('library-table');
 
         return view('pages.library', [
             'folders' => $folders,
+            'sort' => $sort,
+            'direction' => $direction,
         ]);
     }
 
@@ -80,12 +87,21 @@ class LibraryController extends Controller
             return redirect()->route('library.index')->with('library_error', 'Please verify student access first.');
         }
 
-        $folder->load(['books' => fn ($query) => $query->orderBy('id')]);
+        $allowedSorts = ['book_name', 'created_at'];
+        $sort = in_array($request->query('sort'), $allowedSorts, true) ? $request->query('sort') : 'created_at';
+        $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+
+        $books = $folder->books()
+            ->orderBy($sort, $direction)
+            ->paginate(5)
+            ->withQueryString()->fragment('library-table');
 
         return view('pages.library-books', [
             'folder' => $folder,
-            'books' => $folder->books,
+            'books' => $books,
             'studentName' => $access['student_name'],
+            'sort' => $sort,
+            'direction' => $direction,
         ]);
     }
 

@@ -731,7 +731,14 @@
 }
 
 .library-row.library-row--5cols {
-    grid-template-columns: minmax(0, 1fr) 100px 110px 130px 170px;
+    grid-template-columns:
+        45px
+        minmax(200px, 1fr)
+        145px
+        125px
+        150px
+        140px;
+    column-gap: 1.5rem;
 }
 
 .library-row:last-child { border-bottom: 0; }
@@ -785,3 +792,57 @@
 .library-form-field input,
 .library-form-field select,
 .library-form-field textarea { max-width: 100%; }
+
+/* No. column + sort headers */
+.library-col-no { width: 56px; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+.library-row { grid-template-columns: 56px minmax(0, 1fr) 90px 120px 110px; }
+.library-row.library-row--5cols { grid-template-columns: 56px minmax(0, 2fr) repeat(3, minmax(0, 1fr)) 120px; column-gap: 1rem; }
+.library-row.library-row--6cols { grid-template-columns: 56px minmax(0, 1fr) 100px 110px 130px 130px 170px; }
+.library-sort-link { display:inline-flex; align-items:center; gap:0.35rem; color:inherit; text-decoration:none; }
+.library-sort-link:hover { color: var(--gsis-primary); }
+.library-sort-indicator { font-size:0.75rem; line-height:1; opacity:0.75; }
+.library-pagination { padding: 0.9rem 1rem; border-top:1px solid #e5e7eb; }
+.library-pagination nav { display:flex; justify-content:center; }
+.library-pagination .pagination { display:flex; gap:0.35rem; list-style:none; padding:0; margin:0; flex-wrap:wrap; }
+.library-pagination .page-link, .library-pagination .page-item span { display:inline-flex; align-items:center; justify-content:center; min-width:2rem; padding:0.35rem 0.65rem; border:1px solid var(--gsis-border, #e5e7eb); border-radius:0.5rem; text-decoration:none; color:var(--gsis-primary); font-size:0.85rem; }
+.library-pagination .page-item.active .page-link, .library-pagination .page-item.active span { background:var(--gsis-primary); color:#fff; border-color:var(--gsis-primary); }
+.library-pagination .page-item.disabled span { opacity:.5; }
+
+/* Tablet: drop the date column, let File Type / Size wrap */
+@media (max-width: 900px) {
+    .library-row.library-row--5cols {
+        grid-template-columns: 44px minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto;
+        column-gap: 0.75rem;
+    }
+    .library-row--5cols .library-col-date { display: none; }
+    .library-row--5cols .library-col-size { white-space: normal; }
+    .library-col-no { width: 44px; min-width: 44px; }
+}
+
+/* Phone: keep only No. + name + actions */
+@media (max-width: 640px) {
+    .library-row, .library-row.library-row--5cols, .library-row.library-row--6cols { grid-template-columns: 44px minmax(0, 1fr) auto; }
+    .library-row--5cols .library-col-size,
+    .library-row--5cols .library-col-date { display: none; }
+}
+
+/* Smooth scroll target for table sort/pagination */
+#library-table { scroll-margin-top: 1rem; }
+
+.library-col-size {
+    white-space: nowrap;
+}
+
+/* .library-row:not(.library-row-head) .library-col-name,
+.library-row:not(.library-row-head) .library-col-size,
+.library-row:not(.library-row-head) .library-col-date {
+    font-weight: 400;
+} */
+/* .library-row:not(.library-row-head) .library-file-name {
+    font-weight: 400;
+} */
+
+/* .library-delete-btn:hover{
+    background-color: #DC2626;
+    color: #fff;
+} */

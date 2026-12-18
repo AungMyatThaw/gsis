@@ -175,7 +175,11 @@
                 <form action="{{ route('admin.library.folders.assign', $folder) }}" method="POST">
                     @csrf
                     <div class="library-form-field">
-                        <label>Assign to Classes</label>
+                        
+                        <div class="library-form-actions" style="justify-content:space-between; align-items:center; width: 100%; margin:0 0 0.85rem;">
+                            <label>Assign to Classes</label>
+                            <button type="submit" class="library-create-cancel">Update Assignment</button>
+                        </div>
                         <div class="library-classes">
                             @forelse ($classes as $class)
                                 <label class="library-class-option">
@@ -195,9 +199,7 @@
                             <p class="library-form-error">{{ $message }}</p>
                         @enderror
                     </div>
-                    <div class="library-form-actions" style="justify-content:flex-start;">
-                        <button type="submit" class="library-create-cancel">Update Assignment</button>
-                    </div>
+
                 </form>
             </section>
 
@@ -237,17 +239,22 @@
                         {{ $errors->libraryBookUpdate->first() }}
                     </div>
                 @endif
-                @if ($folder->books->isNotEmpty())
-                    <div class="library-list gsis-card-shadow" style="max-width:none;">
+                @if ($books->isNotEmpty())
+                    <div id="library-table" class="library-list gsis-card-shadow" style="max-width:none;">
                         <div class="library-row library-row-head library-row--5cols" aria-hidden="true">
-                            <span class="library-col-name">Book Name</span>
+                            <span class="library-col-no">No.</span>
+                            <span class="library-col-name">
+                                <x-sort-link label="Book Name" sort-key="book_name" :sort="$sort" :direction="$direction" :href-base="route('admin.library.folders.show', $folder)" />
+                            </span>
                             <span class="library-col-size">File Type</span>
                             <span class="library-col-size">File Size</span>
-                            <span class="library-col-date">Created At</span>
+                            <span class="library-col-date">
+                                <x-sort-link label="Created At" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('admin.library.folders.show', $folder)" />
+                            </span>
                             <span class="library-col-action">Action</span>
                         </div>
 
-                        @foreach ($folder->books as $book)
+                        @foreach ($books as $book)
                             @php
                                 $ext = strtolower((string) ($book->file_type ?: pathinfo((string) $book->book_path, PATHINFO_EXTENSION)));
                                 $icon = match ($ext) {
@@ -259,13 +266,30 @@
                                     'txt' => 'ti-file-text',
                                     default => 'ti-file',
                                 };
+
+                                $fileTypeLabel = match ($ext) {
+                                    'pdf' => 'PDF Document',
+                                    'doc' => 'Word Document',
+                                    'docx' => 'Word Document',
+                                    'xls' => 'Excel Spreadsheet',
+                                    'xlsx' => 'Excel Spreadsheet',
+                                    'ppt' => 'Powerpoint Presentation',
+                                    'pptx' => 'Powerpoint Presentation',
+                                    'jpg', 'jpeg', 'png', 'gif', 'webp' => 'Image',
+                                    'txt' => 'Text File',
+                                    'csv' => 'CSV File',
+                                    default => strtoupper($ext ?: '-'), 
+                                };
                             @endphp
                             <div class="library-row library-row--5cols">
+                                <span class="library-col-no">{{ ($books->firstItem() ?? 0) + $loop->index }}</span>
                                 <span class="library-col-name">
                                     <i class="ti {{ $icon }}" aria-hidden="true"></i>
-                                    <span class="library-file-name">{{ $book->book_name }}</span>
+                                    <span class="library-file-name font-medium">{{ $book->book_name }}</span>
                                 </span>
-                                <span class="library-col-size">{{ strtoupper($ext ?: '-') }}</span>
+                                <span class="library-col-size whitespace-nowrap">
+                                    {{ $fileTypeLabel }}
+                                </span>
                                 <span class="library-col-size">{{ $formatSize($book->file_size ?? null) }}</span>
                                 <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
                                 <span class="library-col-action">
@@ -295,6 +319,12 @@
                                 </form>
                             </div>
                         @endforeach
+
+                        @if ($books->hasPages())
+                            <div class="library-pagination">
+                                {{ $books->links() }}
+                            </div>
+                        @endif
                     </div>
                 @else
                     <p class="library-empty-inline">No books uploaded yet.</p>

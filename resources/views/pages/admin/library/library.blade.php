@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Admin Library')
 
@@ -13,10 +13,6 @@
         .library-folder-meta { display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem; }
         .library-pill { display:inline-flex; align-items:center; gap:0.35rem; padding:0.3rem 0.8rem; border-radius:9999px; background:#EEF2FA; color:var(--gsis-primary); font-size:0.78rem; font-weight:600; }
         .library-pill.accent { background: rgba(232,93,69,0.12); color: var(--gsis-accent); }
-        .library-folder-card { text-decoration:none; color:inherit; display:block; transition: transform .2s ease, border-color .2s ease; }
-        .library-folder-card:hover { transform: translateY(-3px); border-color: rgba(36,59,130,0.25); }
-        .library-folder-card-top { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-        .library-folder-icon { width:3rem; height:3rem; border-radius:0.9rem; background:#EEF2FA; color:var(--gsis-primary); display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; margin-inline: auto;}
         .library-alert { margin-bottom:1.5rem; padding:1rem 1.25rem; border-radius:0.85rem; border:1px solid #BBF7D0; background:#F0FDF4; color:#166534; font-weight:600; }
     </style>
 @endsection
@@ -45,34 +41,32 @@
             <div class="library-alert">{{ session('success') }}</div>
         @endif
 
-        <div class="library-list gsis-card-shadow" style="margin-top:1.25rem;">
+        <div id="library-table" class="library-list gsis-card-shadow" style="margin-top:1.25rem;">
             @if ($folders->isNotEmpty())
                 <div class="library-row library-row-head library-row--5cols" aria-hidden="true">
-                    <span class="library-col-name">Folder</span>
+                    <span class="library-col-no">No.</span>
+                    <span class="library-col-name">
+                        <x-sort-link label="Folder" sort-key="folder_name" :sort="$sort" :direction="$direction" :href-base="route('admin.library.index')" />
+                    </span>
                     <span class="library-col-size">Books</span>
                     <span class="library-col-size">Classes</span>
-                    <span class="library-col-date">Latest Update</span>
+                    <span class="library-col-date">
+                        <x-sort-link label="Created" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('admin.library.index')" />
+                    </span>
                     <span class="library-col-action"></span>
                 </div>
             @endif
 
-            @forelse ($folders as $folder)  
-                @php
-                    $latestUpdate = $folder->latest_book_created_at
-                        ? \Illuminate\Support\Carbon::parse($folder->latest_book_created_at)
-                        : $folder->created_at;
-                    if ($folder->created_at && $latestUpdate && $folder->created_at->gt($latestUpdate)) {
-                        $latestUpdate = $folder->created_at;
-                    }
-                @endphp
+            @forelse ($folders as $folder)
                 <div class="library-row library-row--5cols">
+                    <span class="library-col-no">{{ ($folders->firstItem() ?? 0) + $loop->index }}</span>
                     <span class="library-col-name">
                         <i class="ti ti-folder" aria-hidden="true"></i>
                         <span class="library-file-name">{{ $folder->folder_name }}</span>
                     </span>
                     <span class="library-col-size">{{ $folder->books_count }} {{ \Illuminate\Support\Str::plural('book', $folder->books_count) }}</span>
                     <span class="library-col-size">{{ $folder->classes_count }} {{ \Illuminate\Support\Str::plural('class', $folder->classes_count) }}</span>
-                    <span class="library-col-date">{{ optional($latestUpdate)->format('M d, Y') ?? '-' }}</span>
+                    <span class="library-col-date">{{ optional($folder->created_at)->format('M d, Y') ?? '-' }}</span>
                     <span class="library-col-action">
                         <a class="btn-library-view" href="{{ route('admin.library.folders.show', $folder) }}" style="text-decoration:none;">Manage</a>
                     </span>
@@ -83,6 +77,12 @@
                     <p>Create your first library folder to get started.</p>
                 </div>
             @endforelse
+
+            @if ($folders->hasPages())
+                <div class="library-pagination">
+                    {{ $folders->links() }}
+                </div>
+            @endif
         </div>
     </div>
 </main>

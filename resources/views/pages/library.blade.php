@@ -25,18 +25,24 @@
             </div>
         @endif
 
-        <div class="library-list gsis-card-shadow">
+        <div id="library-table" class="library-list gsis-card-shadow">
             @if ($folders->isNotEmpty())
                 <div class="library-row library-row-head" aria-hidden="true">
-                    <span class="library-col-name">Folder</span>
+                    <span class="library-col-no">No.</span>
+                    <span class="library-col-name">
+                        <x-sort-link label="Folder" sort-key="folder_name" :sort="$sort" :direction="$direction" :href-base="route('library.index')" />
+                    </span>
                     <span class="library-col-size">Books</span>
-                    <span class="library-col-date">Created</span>
+                    <span class="library-col-date">
+                        <x-sort-link label="Created" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('library.index')" />
+                    </span>
                     <span class="library-col-action"></span>
                 </div>
             @endif
 
             @forelse ($folders as $folder)
                 <div class="library-row">
+                    <span class="library-col-no">{{ ($folders->firstItem() ?? 0) + $loop->index }}</span>
                     <span class="library-col-name">
                         <i class="ti ti-folder" aria-hidden="true"></i>
                         <span class="library-file-name">{{ $folder->folder_name }}</span>
@@ -62,6 +68,12 @@
                     <p>Library folders will appear here.</p>
                 </div>
             @endforelse
+
+            @if ($folders->hasPages())
+                <div class="library-pagination">
+                    {{ $folders->links() }}
+                </div>
+            @endif
         </div>
 
         <div id="libraryAccessModal" class="library-create-modal" role="dialog" aria-modal="true" aria-labelledby="libraryAccessTitle" onclick="if (event.target === this) closeLibraryAccessModal()">

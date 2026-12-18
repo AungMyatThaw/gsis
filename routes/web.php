@@ -91,5 +91,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/library/folders/{folder}/books/chunk', [AdminLibraryController::class, 'storeBookChunk'])->name('library.folders.books.chunk');
     Route::put('/library/folders/{folder}/books/{book}', [AdminLibraryController::class, 'updateBook'])->name('library.folders.books.update');
     Route::delete('/library/folders/{folder}/books/{book}', [AdminLibraryController::class, 'destroyBook'])->name('library.folders.books.destroy');
-
+    Route::delete('/library/folders/{folder}', [AdminLibraryController::class, 'destoryFolder'])->name('library.folders.books.destory');
 });

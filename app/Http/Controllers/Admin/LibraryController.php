@@ -17,16 +17,23 @@ use Illuminate\View\View;
 
 class LibraryController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $allowedSorts = ['folder_name', 'created_at'];
+        $sort = in_array($request->query('sort'), $allowedSorts, true) ? $request->query('sort') : 'created_at';
+        $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+
         $folders = LibraryFolder::query()
             ->withCount(['books', 'classes'])
             ->withMax('books as latest_book_created_at', 'created_at')
-            ->orderBy('id')
-            ->get();
+            ->orderBy($sort, $direction)
+            ->paginate(5)
+            ->withQueryString()->fragment('library-table');
 
         return view('pages.admin.library.library', [
             'folders' => $folders,
+            'sort' => $sort,
+            'direction' => $direction,
         ]);
     }
 
@@ -48,14 +55,26 @@ class LibraryController extends Controller
         return redirect()->route('admin.library.folders.show', $folder)->with('success', 'Library folder created successfully.');
     }
 
-    public function show(LibraryFolder $folder): View
+    public function show(Request $request, LibraryFolder $folder): View
     {
-        $folder->load(['books', 'classes']);
+        $folder->load('classes');
         $classes = SchoolClass::query()->orderBy('grade')->get();
+
+        $allowedSorts = ['book_name', 'created_at'];
+        $sort = in_array($request->query('sort'), $allowedSorts, true) ? $request->query('sort') : 'created_at';
+        $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+
+        $books = $folder->books()
+            ->orderBy($sort, $direction)
+            ->paginate(5)
+            ->withQueryString()->fragment('library-table');
 
         return view('pages.admin.library.library-folder', [
             'folder' => $folder,
             'classes' => $classes,
+            'books' => $books,
+            'sort' => $sort,
+            'direction' => $direction,
         ]);
     }
 
@@ -345,6 +364,22 @@ class LibraryController extends Controller
 
         $path = $book->book_path;
         $book->delete();
+
+        if ($path && Storage::disk('local')->exists($path)) {
+            Storage::disk('local')->delete($path);
+        }
+
+        return redirect()
+            ->route('admin.library.folders.show', $folder)
+            ->with('success', 'File deleted successfully.');
+    }
+
+    public function destoryFolder(LibraryFolder $folder, LibraryBook $book): RedirectResponse
+    {
+        $this->ensureFolderExists($folder);
+
+        $path = $folder->folder_name;
+        $folder->delete();
 
         if ($path && Storage::disk('local')->exists($path)) {
             Storage::disk('local')->delete($path);

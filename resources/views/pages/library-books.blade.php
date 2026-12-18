@@ -32,12 +32,17 @@
             <p class="library-subtitle">Verified as {{ $studentName }}. You can read assigned books below.</p>
         </header>
 
-        <div class="library-list gsis-card-shadow">
+        <div id="library-table" class="library-list gsis-card-shadow">
             @if ($books->isNotEmpty())
                 <div class="library-row library-row-head" aria-hidden="true">
-                    <span class="library-col-name">File name</span>
+                    <span class="library-col-no">No.</span>
+                    <span class="library-col-name">
+                        <x-sort-link label="File name" sort-key="book_name" :sort="$sort" :direction="$direction" :href-base="route('library.books', $folder)" />
+                    </span>
                     <span class="library-col-size">Size</span>
-                    <span class="library-col-date">Created</span>
+                    <span class="library-col-date">
+                        <x-sort-link label="Created" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('library.books', $folder)" />
+                    </span>
                     <span class="library-col-action"></span>
                 </div>
             @endif
@@ -57,6 +62,7 @@
                     $actionLabel = $ext === 'pdf' ? 'Read Book' : (in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true) ? 'View Image' : 'Open File');
                 @endphp
                 <div class="library-row">
+                    <span class="library-col-no">{{ ($books->firstItem() ?? 0) + $loop->index }}</span>
                     <span class="library-col-name">
                         <i class="ti {{ $icon }}" aria-hidden="true"></i>
                         <span class="library-file-name">{{ $book->book_name }}</span>
@@ -66,12 +72,19 @@
                     <span class="library-col-action">
                         <a class="btn-library-view" href="{{ route('library.reader', [$folder, $book]) }}">{{ $actionLabel }}</a>
                     </span>
-                </div>            @empty
+                </div>
+            @empty
                 <div class="library-empty">
                     <h2>No books in this folder</h2>
                     <p>Please check back later.</p>
                 </div>
             @endforelse
+
+            @if ($books->hasPages())
+                <div class="library-pagination">
+                    {{ $books->links() }}
+                </div>
+            @endif
         </div>
     </div>
 </main>
