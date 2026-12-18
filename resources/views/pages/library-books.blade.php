@@ -13,7 +13,7 @@
             return '—';
         }
         $mb = $bytes / 1048576;
-        return $mb < 0.01 ? '< 0.01 MB' : number_format($mb, 2) . ' MB';
+        return $mb < 0.01 ? '0.01 MB' : number_format($mb, 2) . ' MB';
     };
 @endphp
 

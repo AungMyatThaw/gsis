@@ -94,6 +94,17 @@
         .library-file-button:hover {
             background: #E0E7F5;
         }
+        .library-delete-btn {
+            border-color: #FCA5A5;
+            color: #DC2626;
+            transition: all 0.2s ease;
+        }
+
+        .library-delete-btn:hover {
+            background-color: #DC2626;
+            border-color: #DC2626;
+            color: #FFFFFF !important;
+        }
     </style>
 @endsection
 
@@ -259,11 +270,11 @@
                                 <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
                                 <span class="library-col-action">
                                     <div style="display:flex; gap:0.5rem; align-items:center; justify-content:center; flex-wrap:wrap;">
-                                        <button type="button" class="library-create-cancel js-book-edit-toggle" data-target="book-edit-{{ $book->id }}" style="padding:0.45rem 0.85rem; font-size:0.82rem;">Rename</button>
+                                        <button type="button" class="library-create-cancel js-book-edit-toggle" data-target="book-edit-{{ $book->id }}" style="padding:0.45rem 0.85rem; font-size:0.82rem;"><i class="ti ti-pencil"></i></button>
                                         <form action="{{ route('admin.library.folders.books.destroy', [$folder, $book]) }}" method="POST" onsubmit="return confirm('Delete this file? This cannot be undone.');" style="margin:0;">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="library-create-cancel" style="padding:0.45rem 0.85rem; font-size:0.82rem; border-color:#FCA5A5; color:#DC2626;">Delete</button>
+                                            <button type="submit" class="library-create-cancel library-delete-btn" style="padding:0.45rem 0.85rem; font-size:0.82rem; border-color:#FCA5A5; color:#DC2626;"><i class="ti ti-trash"></i></button>
                                         </form>
                                     </div>
                                 </span>

@@ -15,19 +15,19 @@
 
         /* Floating page navigation */
     .reader-floating-controls {
+        width: 245px;
+        box-sizing: border-box;
         position: fixed;
         right: 1rem;
         bottom: 5.5rem;
         z-index: 50;
-
         display: flex;
         flex-direction: column;
         gap: 0.4rem;
-
         padding: 0.35rem;
         background: #fff;
         border: 1px solid var(--gsis-border);
-        border-radius: 0.75rem;
+        border-radius: 0.35rem;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
     }
 
