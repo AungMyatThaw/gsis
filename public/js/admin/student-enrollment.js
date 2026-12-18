@@ -56,6 +56,8 @@ document.querySelectorAll(".btn-toggle-pw").forEach(function (btn) {
         if (!text) return;
 
         const isHidden = text.textContent === "••••••••";
+        text.classList.remove("is-expanded");
+
         if (isHidden) {
             text.textContent = this.dataset.password || "";
             icon.classList.replace("fa-eye", "fa-eye-slash");

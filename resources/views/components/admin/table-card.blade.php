@@ -1,4 +1,4 @@
-@props(['title', 'subtitle' => null, 'wide' => false])
+@props(['title', 'subtitle' => null, 'wide' => false, 'tableClass' => ''])
 
 <section class="dash-card">
     <header class="dash-card-head">
@@ -19,7 +19,7 @@
     @endisset
 
     <div class="dash-table-wrap">
-        <table class="dash-table {{ $wide ? 'dash-table--wide' : '' }}">
+        <table class="dash-table {{ $wide ? 'dash-table--wide' : '' }} {{ $tableClass }}">
             {{ $slot }}
         </table>
     </div>

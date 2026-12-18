@@ -329,10 +329,10 @@
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0.2rem;
+    padding: 0.15rem;
     font-size: 0.85rem;
     color: var(--gsis-text-muted);
-    margin-left: 0.4rem;
+    margin-left: 0.15rem;
     vertical-align: middle;
 }
 
@@ -411,7 +411,8 @@
 
 .pw-text {
     display: inline-block;
-    width: 8.5rem;
+    width: auto;
+    max-width: 6.25rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -482,7 +483,8 @@
     max-width: none;
 }
 .dash-table--wide .pw-text {
-    width: 6.5rem;
+    width: auto;
+    max-width: 6.25rem;
 }
 
 /* Click a cut-off cell to see everything */
@@ -539,7 +541,7 @@
 
 /* Keep the eye button beside the password when it opens */
 .pw-text.is-expanded {
-    max-width: calc(100% - 2rem);
+    max-width: calc(100% - 1.5rem);
 }
 
 /* ================= Students table ================= */
@@ -597,10 +599,16 @@
     width: 7.5rem;
 }
 .tc-password {
-    width: 10.5rem;
+    width: 9.25rem;
 }
 .tc-actions {
-    width: 9.5rem;
+    width: 9.25rem;
+}
+
+/* Keep the actions tight so the remaining width goes to the Name column */
+.dash-table--wide th.dash-col-actions,
+.dash-table--wide td.dash-col-actions {
+    padding-right: 0.75rem;
 }
 
 /* ---- Text helpers ---- */
@@ -636,7 +644,8 @@
 
 .pw-text {
     display: inline-block;
-    width: 7.4rem;
+    width: auto;
+    max-width: 6.25rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1142,10 +1151,42 @@ button.dash-clear {
     margin-bottom: 1.25rem;
 }
 
+/* Fixed bulk assign table layout — column widths never change with content */
+.bulk-assign-table {
+    table-layout: fixed;
+    min-width: 900px;
+}
+
+.bulk-assign-table th,
+.bulk-assign-table td {
+    overflow: hidden;
+}
+
+.bulk-assign-table .dash-col-check {
+    width: auto;
+}
+
 .bulk-col-check {
-    width: 7rem;
+    width: 11%;
 }
 
 .bulk-col-name {
-    width: 20%; /* wider Name column */
+    width: 25%; /* wider Name column, still fixed */
+}
+
+.bulk-col-phone {
+    width: 18%;
+}
+
+.bulk-col-year {
+    width: 17%;
+}
+
+.bulk-col-class {
+    width: 17%;
+}
+
+.bulk-assign-table .assign-name {
+    max-width: 100%;
+    width: 100%;
 }

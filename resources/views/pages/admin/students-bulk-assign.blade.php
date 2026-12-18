@@ -32,7 +32,7 @@
                     </div>
                 @endif
 
-                <x-admin.table-card title="Students" :subtitle="$students->count() . ' student(s) shown'">
+                <x-admin.table-card title="Students" :subtitle="$students->count() . ' student(s) shown'" table-class="bulk-assign-table">
                     <x-slot:actions>
                         <span class="assign-count" id="selected-count">0 selected</span>
                         <button type="button" id="assign-submit" class="btn-dash-add" disabled
@@ -71,9 +71,9 @@
                     <colgroup>
                         <col class="bulk-col-check">
                         <col class="bulk-col-name">
-                        <col class="tc-phone">
-                        <col class="tc-year">
-                        <col class="tc-class">
+                        <col class="bulk-col-phone">
+                        <col class="bulk-col-year">
+                        <col class="bulk-col-class">
                     </colgroup>
 
                     <thead>
