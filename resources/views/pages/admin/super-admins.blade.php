@@ -15,13 +15,22 @@
 
             <x-admin.nav-tabs />
 
-            <x-admin.table-card title="Super Admins" :subtitle="$superAdmins->count() . ' account(s)'">
+            <x-admin.table-card title="Super Admins" :subtitle="$superAdmins->count() . ' account(s)'"
+                table-class="accounts-table accounts-table--super">
                 <x-slot:actions>
                     <button type="button" class="btn-dash-add" data-modal-open="super-admin-add-modal">
                         <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         <span>Add Super Admin</span>
                     </button>
                 </x-slot:actions>
+
+                <colgroup>
+                    <col class="ac-no">
+                    <col class="ac-name">
+                    <col class="ac-email">
+                    <col class="ac-phone">
+                    <col class="ac-actions">
+                </colgroup>
 
                 <thead>
                     <tr>

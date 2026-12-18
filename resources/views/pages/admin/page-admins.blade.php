@@ -15,13 +15,22 @@
 
             <x-admin.nav-tabs />
 
-            <x-admin.table-card title="Page Admins" :subtitle="$pageAdmins->count() . ' account(s)'">
+            <x-admin.table-card title="Page Admins" :subtitle="$pageAdmins->count() . ' account(s)'"
+                table-class="accounts-table accounts-table--page">
                 <x-slot:actions>
                     <button type="button" class="btn-dash-add" data-modal-open="page-admin-add-modal">
                         <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         <span>Add Page Admin</span>
                     </button>
                 </x-slot:actions>
+
+                <colgroup>
+                    <col class="ac-no">
+                    <col class="ac-name">
+                    <col class="ac-phone">
+                    <col class="ac-password">
+                    <col class="ac-actions">
+                </colgroup>
 
                 <thead>
                     <tr>

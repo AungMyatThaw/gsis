@@ -385,7 +385,7 @@
 /* One line, cut off with "..." */
 .dash-truncate {
     display: block;
-    max-width: 11rem;
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -411,8 +411,8 @@
 
 .pw-text {
     display: inline-block;
-    width: auto;
-    max-width: 6.25rem;
+    width: 4.5rem;
+    max-width: 4.5rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -483,8 +483,8 @@
     max-width: none;
 }
 .dash-table--wide .pw-text {
-    width: auto;
-    max-width: 6.25rem;
+    width: 4.5rem;
+    max-width: 4.5rem;
 }
 
 /* Click a cut-off cell to see everything */
@@ -539,9 +539,10 @@
     line-clamp: unset;
 } */
 
-/* Keep the eye button beside the password when it opens */
+/* Keep the eye button in a fixed spot even when the password is long */
 .pw-text.is-expanded {
-    max-width: calc(100% - 1.5rem);
+    width: 4.5rem;
+    max-width: 4.5rem;
 }
 
 /* ================= Students table ================= */
@@ -644,8 +645,8 @@
 
 .pw-text {
     display: inline-block;
-    width: auto;
-    max-width: 6.25rem;
+    width: 4.5rem;
+    max-width: 4.5rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1149,6 +1150,63 @@ button.dash-clear {
 /* Tighter gap between the page title and the tabs */
 .dash-header:has(+ .dash-tabs) {
     margin-bottom: 1.25rem;
+}
+
+/* Fixed account tables (Page Admin / Super Admin) */
+.accounts-table {
+    table-layout: fixed;
+    min-width: 900px;
+}
+
+.accounts-table th,
+.accounts-table td {
+    overflow: hidden;
+}
+
+.accounts-table .dash-truncate {
+    max-width: 100%;
+}
+
+/* Page Admin columns — adjust these percentages by hand */
+.accounts-table--page .ac-no {
+    width: 6%;
+}
+
+.accounts-table--page .ac-name {
+    width: 40%;
+}
+
+.accounts-table--page .ac-phone {
+    width: 20%;
+}
+
+.accounts-table--page .ac-password {
+    width: 18%;
+}
+
+.accounts-table--page .ac-actions {
+    width: 16%;
+}
+
+/* Super Admin columns — adjust these percentages by hand */
+.accounts-table--super .ac-no {
+    width: 5%;
+}
+
+.accounts-table--super .ac-name {
+    width: 30%;
+}
+
+.accounts-table--super .ac-email {
+    width: 30%;
+}
+
+.accounts-table--super .ac-phone {
+    width: 18%;
+}
+
+.accounts-table--super .ac-actions {
+    width: 17%;
 }
 
 /* Fixed bulk assign table layout — column widths never change with content */
