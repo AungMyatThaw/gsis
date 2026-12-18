@@ -70,31 +70,31 @@ document.querySelectorAll(".btn-toggle-pw").forEach(function (btn) {
 // Academic years are not restricted — any existing year can be chosen.
 // Class: keep placeholder + options with id greater than or equal to current
 // (fixed grades are added in ascending order, so id order = grade order).
-function filterEnrollmentDropdowns(form) {
-    const currentClassInput = form.querySelector('[name="current_class_id"]');
-    const classSelect = form.querySelector('select[name="class_id"]');
+// function filterEnrollmentDropdowns(form) {
+//     const currentClassInput = form.querySelector('[name="current_class_id"]');
+//     const classSelect = form.querySelector('select[name="class_id"]');
 
-    if (!currentClassInput || !classSelect) {
-        return;
-    }
+//     if (!currentClassInput || !classSelect) {
+//         return;
+//     }
 
-    const currentClassId = parseInt(currentClassInput.value, 10) || 0;
+//     const currentClassId = parseInt(currentClassInput.value, 10) || 0;
 
-    Array.from(classSelect.options).forEach(function (option) {
-        if (option.value === "") {
-            return; // keep the placeholder
-        }
-        const id = parseInt(option.value, 10);
-        option.disabled = !(id >= currentClassId);
-    });
-}
+//     Array.from(classSelect.options).forEach(function (option) {
+//         if (option.value === "") {
+//             return; // keep the placeholder
+//         }
+//         const id = parseInt(option.value, 10);
+//         option.disabled = !(id >= currentClassId);
+//     });
+// }
 
 // Map data-fill keys to display-only span IDs (spans have no `name` attr,
 // so modal.js cannot fill them automatically).
 const ygSpanMap = {
-    student_name:        "student-yg-name-display",
-    current_year_name:   "student-yg-current-year-display",
-    current_class_name:  "student-yg-current-class-display",
+    student_name: "student-yg-name-display",
+    current_year_name: "student-yg-current-year-display",
+    current_class_name: "student-yg-current-class-display",
 };
 
 // Fill display-only spans from data-fill when the assign modal opens.
@@ -120,6 +120,6 @@ document
 
             const values = JSON.parse(btn.dataset.fill);
             fillYgDisplaySpans(form, values);
-            filterEnrollmentDropdowns(form);
+            // filterEnrollmentDropdowns(form);
         });
     });

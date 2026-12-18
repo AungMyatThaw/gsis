@@ -29,17 +29,17 @@ class StudentController extends Controller
                         $enrollment
                             ->when(
                                 $request->filled('academic_year_id'),
-                                fn ($e) => $e->where('academic_year_id', $request->academic_year_id)
+                                fn($e) => $e->where('academic_year_id', $request->academic_year_id)
                             )
                             ->when(
                                 $request->filled('class_id'),
-                                fn ($e) => $e->where('class_id', $request->class_id)
+                                fn($e) => $e->where('class_id', $request->class_id)
                             );
                     });
                 }
             )
             ->when($request->filled('q'), function ($query) use ($request) {
-                $term = '%'.$request->q.'%';
+                $term = '%' . $request->q . '%';
 
                 $query->where(function ($search) use ($term) {
                     $search->where('name', 'like', $term)
@@ -56,14 +56,14 @@ class StudentController extends Controller
         $path = storage_path('app/data/townships.json');
         $townships = File::exists($path)
             ? collect(json_decode(File::get($path), true))
-                ->filter(function ($item) {
-                    return collect($item['ancestors'] ?? [])->contains('id', 'MMR013');
-                })
-                ->pluck('name.en')
-                ->filter()
-                ->unique()
-                ->sort()
-                ->values()
+            ->filter(function ($item) {
+                return collect($item['ancestors'] ?? [])->contains('id', 'MMR013');
+            })
+            ->pluck('name.en')
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values()
             : collect();
 
         return view('pages.admin.students', compact('students', 'academicYears', 'classes', 'townships'));
@@ -170,24 +170,13 @@ class StudentController extends Controller
             'academic_year_id' => ['nullable', 'exists:academic_years,id'],
             'class_id' => [
                 'nullable',
-                'exists:classes,id',
-                function ($attribute, $value, $fail) use ($current): void {
-                    if (empty($value)) {
-                        return;
-                    }
-                    // Fixed grades are added in ascending order, so class id
-                    // order matches the grade order. Same class (repeat) or
-                    // higher class (promote) is allowed; lower is not.
-                    if ((int) $value < (int) $current->class_id) {
-                        $fail('The new class/grade cannot be lower than the current class/grade.');
-                    }
-                },
+                'exists:classes,id'
             ],
         ]);
 
         $data = array_filter(
             $request->only(['academic_year_id', 'class_id']),
-            fn ($value) => $value !== null && $value !== ''
+            fn($value) => $value !== null && $value !== ''
         );
 
         if (empty($data)) {
@@ -226,11 +215,11 @@ class StudentController extends Controller
                         $enrollment
                             ->when(
                                 $request->filled('current_year_id'),
-                                fn ($e) => $e->where('academic_year_id', $request->current_year_id)
+                                fn($e) => $e->where('academic_year_id', $request->current_year_id)
                             )
                             ->when(
                                 $request->filled('current_class_id'),
-                                fn ($e) => $e->where('class_id', $request->current_class_id)
+                                fn($e) => $e->where('class_id', $request->current_class_id)
                             );
                     });
                 }
@@ -272,7 +261,7 @@ class StudentController extends Controller
                         ->unique('student_id')
                         ->pluck('class_id')
                         ->filter()
-                        ->map(fn ($classId) => (int) $classId)
+                        ->map(fn($classId) => (int) $classId)
                         ->unique()
                         ->values();
 
@@ -347,6 +336,6 @@ class StudentController extends Controller
         }
 
         return redirect()->back()
-            ->with('success', count($ids).' student(s) assigned to '.implode(' / ', $labels).'.');
+            ->with('success', count($ids) . ' student(s) assigned to ' . implode(' / ', $labels) . '.');
     }
 }

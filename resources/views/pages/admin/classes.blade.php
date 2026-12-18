@@ -60,7 +60,7 @@
                 </x-admin.table-card>
 
                 {{-- Classes --}}
-                <x-admin.table-card title="Classes" subtitle="In the order they were created">
+                {{-- <x-admin.table-card title="Classes" subtitle="In the order they were created">
                     <x-slot:actions>
                         <button type="button" class="btn-dash-add" data-modal-open="class-add-modal">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
@@ -98,7 +98,7 @@
                             </tr>
                         @endforelse
                     </tbody>
-                </x-admin.table-card>
+                </x-admin.table-card> --}}
 
             </div>
         </div>

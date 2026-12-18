@@ -228,7 +228,7 @@
                             </td>
 
                             <td class="dash-col-password">
-                                <span class="pw-text">••••••••</span>
+                                <span class="pw-text" data-expand>••••••••</span>
                                 <button type="button" class="btn-toggle-pw" data-password="{{ $student->password }}"
                                     title="Show/Hide password" aria-label="Toggle password visibility">
                                     <i class="fa-solid fa-eye" aria-hidden="true"></i>

@@ -68,6 +68,14 @@
                         </div>
                     </x-slot:toolbar>
 
+                    <colgroup>
+                        <col class="bulk-col-check">
+                        <col class="bulk-col-name">
+                        <col class="tc-phone">
+                        <col class="tc-year">
+                        <col class="tc-class">
+                    </colgroup>
+
                     <thead>
                         <tr>
                             <th class="dash-col-check">
@@ -110,7 +118,7 @@
                                     </label>
                                 </td>
                                 <td class="dash-strong">
-                                    <span class="dash-truncate assign-name"
+                                    <span class="dash-truncate assign-name" data-expand
                                         title="{{ $student->name }}">{{ $student->name }}</span>
                                 </td>
                                 <td class="dash-nowrap">{{ $student->phone }}</td>
@@ -230,6 +238,7 @@
 @section('scripts')
     <script src="{{ asset('js/admin/modal.js') }}" defer></script>
     <script src="{{ asset('js/admin/live-filter.js') }}" defer></script>
+    <script src="{{ asset('js/admin/expand.js') }}" defer></script>
     <script src="{{ asset('js/admin/auto-submit.js') }}" defer></script>
     <script src="{{ asset('js/admin/bulk-assign.js') }}" defer></script>
     <script src="{{ asset('js/admin/table-sort.js') }}" defer></script>

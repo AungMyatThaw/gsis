@@ -4,8 +4,10 @@ use App\Http\Controllers\Admin\AcademicYearController;
 // use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Admin\ClassPageController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
+use App\Http\Controllers\Admin\PageAdminController;
 use App\Http\Controllers\Admin\SchoolClassController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\SuperAdminController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GalleryController;
@@ -95,4 +97,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::patch('students/{student}/enrollment', [StudentController::class, 'updateEnrollment'])
         ->name('students.enrollment');
+
+    Route::get('/super-admins', [SuperAdminController::class, 'index'])
+        ->name('super-admins.index');
+
+    Route::resource('page-admins', PageAdminController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
 });

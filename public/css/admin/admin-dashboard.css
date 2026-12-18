@@ -315,7 +315,7 @@
 
 /* ---------- Table password column ---------- */
 .dash-col-password {
-    width: 13rem;
+    width: 10rem;
     white-space: nowrap;
 }
 
@@ -953,7 +953,8 @@
 }
 
 .assign-name {
-    max-width: 18rem;
+    max-width: 100%;
+    width: 100%;
 }
 
 .assign-count {
@@ -1090,7 +1091,7 @@ button.dash-clear {
     margin-bottom: 1.75rem;
     padding: 0.35rem;
     border-radius: 9999px;
-    background-color: #eef2fa;
+    background-color: #e7edf8;
     overflow-x: auto;
     scrollbar-width: none;
 }
@@ -1139,4 +1140,12 @@ button.dash-clear {
 /* Tighter gap between the page title and the tabs */
 .dash-header:has(+ .dash-tabs) {
     margin-bottom: 1.25rem;
+}
+
+.bulk-col-check {
+    width: 7rem;
+}
+
+.bulk-col-name {
+    width: 20%; /* wider Name column */
 }
