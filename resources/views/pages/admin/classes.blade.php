@@ -11,7 +11,7 @@
     <section class="dash-page gsis-bg-gradient">
         <div class="dash-container">
 
-            <x-admin.page-header title="Classes" subtitle="Manage the academic years and classes used across the school." />
+            <x-admin.page-header title="Academic Years" subtitle="Manage the academic years." />
 
             <x-admin.nav-tabs />
 
@@ -107,7 +107,7 @@
     <x-admin.academic-year.modal />
     <x-admin.school-class.modal />
     <x-admin.confirm-delete-modal id="year-delete-modal" title="Delete Academic Year" />
-    <x-admin.confirm-delete-modal id="class-delete-modal" title="Delete Class" />
+    {{-- <x-admin.confirm-delete-modal id="class-delete-modal" title="Delete Class" /> --}}
 @endsection
 
 @section('scripts')

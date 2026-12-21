@@ -25,7 +25,7 @@
             'roles' => ['super_admin', 'page_admin'],
         ],
         [
-            'label' => 'Classes & Years',
+            'label' => 'Academic Years',
             'icon' => 'fa-school',
             'route' => 'admin.classes.index',
             'active' => ['admin.classes.*', 'admin.academic-years.*'],
