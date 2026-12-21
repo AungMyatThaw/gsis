@@ -22,8 +22,13 @@ class LibraryController extends Controller
         $allowedSorts = ['folder_name', 'created_at'];
         $sort = in_array($request->query('sort'), $allowedSorts, true) ? $request->query('sort') : 'created_at';
         $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+        $type = $request->query('type', LibraryFolder::TYPE_ADVANCED);
+        if (! in_array($type, [LibraryFolder::TYPE_FREE, LibraryFolder::TYPE_ADVANCED], true)) {
+            $type = LibraryFolder::TYPE_ADVANCED;
+        }
 
         $folders = LibraryFolder::query()
+            ->where('access_type', $type)
             ->withCount(['books', 'classes'])
             ->withMax('books as latest_book_created_at', 'created_at')
             ->orderBy($sort, $direction)
@@ -34,22 +39,25 @@ class LibraryController extends Controller
             'folders' => $folders,
             'sort' => $sort,
             'direction' => $direction,
+            'activeType' => $type,
         ]);
     }
 
     public function createFolder(): View
     {
-        return view('pages.admin.library-create');
+        return view('pages.admin.library.library-create');
     }
 
     public function storeFolder(Request $request): RedirectResponse
     {
         $validated = $request->validateWithBag('libraryFolder', [
             'folder_name' => ['required', 'string', 'max:250', 'unique:library_folder,folder_name'],
+            'access_type' => ['required', 'string', Rule::in([LibraryFolder::TYPE_FREE, LibraryFolder::TYPE_ADVANCED])],
         ]);
 
         $folder = LibraryFolder::create([
             'folder_name' => trim($validated['folder_name']),
+            'access_type' => $validated['access_type'],
         ]);
 
         return redirect()->route('admin.library.folders.show', $folder)->with('success', 'Library folder created successfully.');
@@ -91,8 +99,48 @@ class LibraryController extends Controller
         return redirect()->route('admin.library.folders.show', $folder)->with('success', 'Library folder updated successfully.');
     }
 
+    public function destroyFolder(Request $request, LibraryFolder $folder): RedirectResponse
+    {
+        $validated = $request->validateWithBag('libraryFolderDelete', [
+            'confirm_folder_name' => ['required', 'string'],
+        ]);
+
+        if ($validated['confirm_folder_name'] !== $folder->folder_name) {
+            throw ValidationException::withMessages([
+                'confirm_folder_name' => 'Folder name does not match. Type the exact folder name to confirm deletion.',
+            ])->errorBag('libraryFolderDelete');
+        }
+
+        $type = $folder->access_type;
+        $folder->load('books');
+
+        foreach ($folder->books as $book) {
+            if ($book->book_path && Storage::disk('local')->exists($book->book_path)) {
+                Storage::disk('local')->delete($book->book_path);
+            }
+        }
+
+        // Remove any remaining files in the folder directory.
+        Storage::disk('local')->deleteDirectory('library/'.$folder->id);
+
+        $folder->books()->delete();
+        $folder->classes()->detach();
+        if (method_exists($folder, 'assignments')) {
+            $folder->assignments()->delete();
+        }
+        $folder->delete();
+
+        return redirect()
+            ->route('admin.library.index', ['type' => $type])
+            ->with('success', 'Folder and its books were deleted successfully.');
+    }
+
     public function assignClasses(Request $request, LibraryFolder $folder): RedirectResponse
     {
+        if ($folder->isFree()) {
+            return redirect()->route('admin.library.folders.show', $folder)->with('success', 'Free resource folders do not require class assignments.');
+        }
+
         $validated = $request->validateWithBag('libraryAssign', [
             'class_ids' => ['nullable', 'array'],
             'class_ids.*' => ['integer', 'exists:classes,id'],

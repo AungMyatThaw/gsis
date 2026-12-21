@@ -17,6 +17,30 @@
     };
 @endphp
 
+@once
+    <style>
+
+.btn-library-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    color: #243b82;
+    background: #eef2ff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.btn-library-view:hover {
+    background: #243b82;
+    color: white;
+}
+
+    </style>
+@endonce
 @section('content')
 <main class="gsis-library-page gsis-bg-gradient">
     <div class="library-container">
@@ -24,7 +48,7 @@
             <nav class="library-breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Home</a>
                 <span aria-hidden="true">&gt;</span>
-                <a href="{{ route('library.index') }}">Library</a>
+                <a href="{{ ($activeType ?? $folder->access_type) === 'advanced' ? route('library.advanced') : route('library.index') }}">Library</a>
                 <span aria-hidden="true">&gt;</span>
                 <span>{{ $folder->folder_name }}</span>
             </nav>
@@ -34,11 +58,12 @@
 
         <div id="library-table" class="library-list gsis-card-shadow">
             @if ($books->isNotEmpty())
-                <div class="library-row library-row-head" aria-hidden="true">
+                <div class="library-row library-row-head library-row--5cols" aria-hidden="true">
                     <span class="library-col-no">No.</span>
                     <span class="library-col-name">
                         <x-sort-link label="File name" sort-key="book_name" :sort="$sort" :direction="$direction" :href-base="route('library.books', $folder)" />
                     </span>
+                    <span class="library-col-size">File Type</span>
                     <span class="library-col-size">Size</span>
                     <span class="library-col-date">
                         <x-sort-link label="Created" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('library.books', $folder)" />
@@ -49,7 +74,7 @@
 
             @forelse ($books as $book)
                 @php
-                    $ext = strtolower(pathinfo((string) $book->book_path, PATHINFO_EXTENSION));
+                    $ext = strtolower((string) ($book->file_type ?: pathinfo((string) $book->book_path, PATHINFO_EXTENSION)));
                     $icon = match ($ext) {
                         'pdf' => 'ti-file-type-pdf',
                         'doc', 'docx' => 'ti-file-type-docx',
@@ -60,17 +85,40 @@
                         default => 'ti-file',
                     };
                     $actionLabel = $ext === 'pdf' ? 'Read Book' : (in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true) ? 'View Image' : 'Open File');
+
+                    $fileTypeLabel = match ($ext) {
+                        'pdf' => 'PDF Document',
+                        'doc' => 'Word Document',
+                        'docx' => 'Word Document',
+                        'xls' => 'Excel Spreadsheet',
+                        'xlsx' => 'Excel Spreadsheet',
+                        'ppt' => 'Powerpoint Presentation',
+                        'pptx' => 'Powerpoint Presentation',
+                        'jpg', 'jpeg', 'png', 'gif', 'webp' => 'Image',
+                        'txt' => 'Text File',
+                        'csv' => 'CSV File',
+                        default => strtoupper($ext ?: '-'), 
+                    };
                 @endphp
-                <div class="library-row">
+                <div class="library-row library-row--5cols">
                     <span class="library-col-no">{{ ($books->firstItem() ?? 0) + $loop->index }}</span>
                     <span class="library-col-name">
                         <i class="ti {{ $icon }}" aria-hidden="true"></i>
-                        <span class="library-file-name">{{ $book->book_name }}</span>
+                        <x-tooltip :text="$book->book_name" position="top" style="display:inline-block; min-width:0; max-width:100%;"><span class="library-file-name">{{ $book->book_name }}</span></x-tooltip>
                     </span>
+                    <span class="library-col-size">{{ $fileTypeLabel }}</span>
                     <span class="library-col-size">{{ $formatSize($book->file_size ?? null) }}</span>
                     <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
                     <span class="library-col-action">
-                        <a class="btn-library-view" href="{{ route('library.reader', [$folder, $book]) }}">{{ $actionLabel }}</a>
+<x-tooltip text="{{ $actionLabel }}" position="top">
+    <a
+        class="btn-library-view"
+        href="{{ route('library.reader', [$folder, $book]) }}"
+        aria-label="{{ $actionLabel }}"
+    >
+        <i class="ti ti-eye"></i>
+    </a>
+</x-tooltip>
                     </span>
                 </div>
             @empty

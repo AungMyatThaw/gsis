@@ -68,10 +68,16 @@
                 </div>
             </div>
 
-            <button type="button" class="btn-calendar-view" onclick="popModal()">
-                <i class="ti ti-cloud-upload" aria-hidden="true"></i>
-                <span>Upload Calendar</span>
-            </button>
+            <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+                <button type="submit" form="calendarDeleteForm" class="btn-calendar-view" id="calendarDeleteBtn" style="background:#fff; color:#DC2626; border-color:#FCA5A5;" disabled>
+                    <i class="ti ti-trash" aria-hidden="true"></i>
+                    <span>Delete Selected</span>
+                </button>
+                <button type="button" class="btn-calendar-view" onclick="popModal()">
+                    <i class="ti ti-cloud-upload" aria-hidden="true"></i>
+                    <span>Upload Calendar</span>
+                </button>
+            </div>
         </div>
 
         @if (collect($calendars)->flatten(1)->isEmpty())
@@ -87,13 +93,20 @@
 
         @else
 
-            <div class="calendar-grid">
+            <form id="calendarDeleteForm" action="{{ route('admin.calendar.destroy') }}" method="POST">
+                @csrf
+                @method('DELETE')
+                <div class="calendar-grid">
                 @foreach ($calendars as $category => $items)
                     @foreach ($items as $calendar)
                         <article class="calendar-card gsis-card-shadow">
+                            <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem; cursor:pointer; font-size:0.85rem; color:var(--gsis-text-muted);">
+                                <input type="checkbox" name="calendar_ids[]" value="{{ $calendar['id'] }}" class="js-calendar-select" style="width:1rem; height:1rem; accent-color:#DC2626;">
+                                <span>Select</span>
+                            </label>
                             <button
                                 type="button"
-                                onclick="openCalendar('{{ asset($calendar['fileURL']) }}', @js($calendar['title'] . ' Â· ' . $calendar['category'] . ' Â· ' . $calendar['year']))"
+                                onclick="openCalendar('{{ asset($calendar['fileURL']) }}', @js($calendar['title'] . ' · ' . $calendar['category'] . ' · ' . $calendar['year']))"
                                 class="calendar-preview-btn"
                                 aria-label="Preview {{ $calendar['title'] }} Calendar"
                             >
@@ -117,7 +130,8 @@
                         </article>
                     @endforeach
                 @endforeach
-            </div>
+                </div>
+            </form>
 
             {{-- PDF Modal --}}
             <div
@@ -313,7 +327,7 @@
             </div>
         </div>
 
-        <x-library-loading-modal
+        <x-loading-modal
             id="calendarUploadLoadingModal"
             title="Uploading Calendar"
             text="Please wait while the calendar is being uploaded and processed."
@@ -329,16 +343,54 @@
             const form = document.getElementById('calendarUploadForm');
             const modal = document.getElementById('calendarUploadLoadingModal');
             const submitBtn = document.getElementById('calendarUploadSubmitBtn');
-            if (!form || !modal || !submitBtn) return;
+            if (form && modal && submitBtn) {
+                form.addEventListener('submit', function () {
+                    if (!form.checkValidity()) return;
+                    modal.classList.add('is-open');
+                    modal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Uploading...';
+                });
+            }
 
-            form.addEventListener('submit', function () {
-                if (!form.checkValidity()) return;
-                modal.classList.add('is-open');
-                modal.setAttribute('aria-hidden', 'false');
-                document.body.style.overflow = 'hidden';
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Uploading...';
-            });
+            const deleteForm = document.getElementById('calendarDeleteForm');
+            const deleteBtn = document.getElementById('calendarDeleteBtn');
+            const checkboxes = Array.from(document.querySelectorAll('.js-calendar-select'));
+
+            function syncDeleteBtn() {
+                if (!deleteBtn) return;
+                const count = checkboxes.filter(function (cb) { return cb.checked; }).length;
+                deleteBtn.disabled = count === 0;
+                deleteBtn.querySelector('span').textContent = count > 0 ? ('Delete Selected (' + count + ')') : 'Delete Selected';
+            }
+
+            checkboxes.forEach(function (cb) { cb.addEventListener('change', syncDeleteBtn); });
+            syncDeleteBtn();
+
+            if (deleteForm) {
+                deleteForm.addEventListener('submit', function (e) {
+                    const count = checkboxes.filter(function (cb) { return cb.checked; }).length;
+                    if (count === 0) {
+                        e.preventDefault();
+                        return;
+                    }
+                    if (!confirm('Delete ' + count + ' selected calendar(s)? This cannot be undone.')) {
+                        e.preventDefault();
+                        return;
+                    }
+                    if (modal) {
+                        const title = modal.querySelector('.library-modal-title');
+                        const text = modal.querySelector('p');
+                        if (title) title.textContent = 'Deleting Calendars';
+                        if (text) text.textContent = 'Please wait while selected calendars are being deleted.';
+                        modal.classList.add('is-open');
+                        modal.setAttribute('aria-hidden', 'false');
+                        document.body.style.overflow = 'hidden';
+                    }
+                    if (deleteBtn) deleteBtn.disabled = true;
+                });
+            }
         });
     </script>
 @endsection

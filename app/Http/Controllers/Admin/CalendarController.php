@@ -25,7 +25,7 @@ class CalendarController extends Controller
         ));
     }
 
-        private function iniBytes(string $value): int
+    private function iniBytes(string $value): int
     {
         $value = trim($value);
 
@@ -168,7 +168,6 @@ class CalendarController extends Controller
     /**
      * @return array{0:int,1:int}
      */
-
     private function getJpegDimensions(string $data): array
     {
         $size = @getimagesizefromstring($data);
@@ -282,7 +281,7 @@ class CalendarController extends Controller
         return false;
     }
 
-        private function findExecutable(string $name): ?string
+    private function findExecutable(string $name): ?string
     {
         $found = trim((string) shell_exec('where '.$name.' 2>NUL'));
         if ($found !== '') {
@@ -318,7 +317,34 @@ class CalendarController extends Controller
 
         return null;
     }
-    
+
+    public function destroy(Request $request)
+    {
+        $validated = $request->validate([
+            'calendar_ids' => ['required', 'array', 'min:1'],
+            'calendar_ids.*' => ['integer', 'exists:academic_calendars,id'],
+        ]);
+
+        $calendars = AcademicCalendar::query()
+            ->whereIn('id', $validated['calendar_ids'])
+            ->get();
+
+        foreach ($calendars as $calendar) {
+            foreach ([$calendar->pdf_path, $calendar->image_path] as $path) {
+                if (! $path) {
+                    continue;
+                }
+                $fullPath = public_path($path);
+                if (is_file($fullPath)) {
+                    @unlink($fullPath);
+                }
+            }
+            $calendar->delete();
+        }
+
+        return redirect()->back()->with('success', count($calendars).' calendar(s) deleted successfully.');
+    }
+
     public function store(Request $request)
     {
         $contentLength = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
@@ -403,7 +429,7 @@ class CalendarController extends Controller
         return redirect()->route('admin.calendar')->with('success', $message);
     }
 
-     private function buildData(string $type = 'all', ?string $year = null): array
+    private function buildData(string $type = 'all', ?string $year = null): array
     {
         $query = AcademicCalendar::query()->with(['category', 'academicYear']);
 
@@ -459,6 +485,4 @@ class CalendarController extends Controller
             'year' => $year,
         ];
     }
-
-
 }

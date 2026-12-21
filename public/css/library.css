@@ -79,17 +79,20 @@
 
 /* Empty State */
 .library-empty {
+    width: calc(100% - 2rem);   /* always leaves 1rem on each side */
     max-width: 520px;
-    margin: 2rem auto 0;
+    margin: 2rem auto;
     background-color: var(--gsis-surface);
     border: 1px solid var(--gsis-border);
     border-radius: 1.25rem;
     padding: 3rem 2rem;
     text-align: center;
+    box-sizing: border-box;
 }
 
 .library-empty img {
     width: 180px;
+    max-width: 100%;
     height: auto;
     margin: 0 auto 1.5rem;
     display: block;
@@ -109,6 +112,10 @@
     margin: 0;
 }
 
+@media (max-width: 640px) {
+    .library-empty { padding: 2rem 1.25rem; }
+    .library-empty h2 { font-size: 1.4rem; }
+}
 /* Cards Grid */
 .library-grid {
     display: grid;
@@ -227,7 +234,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.7rem 0.80rem;
+    padding: 0.5rem 0.65rem;
     border-radius: 9999px;
     background-color: var(--gsis-primary);
     color: #FFFFFF;
@@ -584,7 +591,7 @@
     opacity: 1;
 }
 
-.library-create-modal {
+.loading-modal {
     position: fixed;
     inset: 0;
     z-index: 60;
@@ -595,7 +602,7 @@
     padding: 1rem;
 }
 
-.library-create-modal.is-open {
+.loading-modal.is-open {
     display: flex;
 }
 
@@ -671,27 +678,27 @@
     margin-top: 0.5rem;
 }
 
-.library-create-cancel,
+.library-action-btn,
 .library-create-submit {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.65rem 1.4rem;
+    padding: 0.5rem 0.65rem;
     border-radius: 9999px;
     font-family: var(--font-sans);
-    font-size: 0.9rem;
+    font-size: 0.7rem;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.library-create-cancel {
+.library-action-btn {
     background-color: var(--gsis-surface);
     border: 1.5px solid var(--gsis-border);
     color: var(--gsis-text);
 }
 
-.library-create-cancel:hover {
+.library-action-btn:hover {
     border-color: var(--gsis-primary);
     color: var(--gsis-primary);
 }
@@ -846,3 +853,20 @@
     background-color: #DC2626;
     color: #fff;
 } */
+/* Icon action buttons */
+.library-col-action .library-action-btn {
+    padding: 0.45rem 0.7rem;
+    font-size: 1rem;
+    line-height: 1;
+    min-width: 2.25rem;
+}
+.library-action-btn--danger {
+    border-color: #FCA5A5;
+    color: #DC2626;
+    background: #fff;
+}
+.library-action-btn--danger:hover {
+    background: #FEF2F2;
+    border-color: #DC2626;
+    color: #DC2626;
+}

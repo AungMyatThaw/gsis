@@ -9,7 +9,7 @@
         /* Center the header (higher specificity so load order can't override it) */
 
         .library-admin-grid { display: grid; gap: 1.5rem; min-width: 0; }
-        .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); min-width: 0; overflow: hidden; }
+        .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); min-width: 0; }
         .library-panel-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
         .library-panel-title { font-family: var(--font-serif); font-size:1.35rem; font-weight:700; color:var(--gsis-primary); margin:0; }
         .library-panel-sub { margin:0.3rem 0 0; color:var(--gsis-text-muted); font-size:0.9rem; }
@@ -105,6 +105,20 @@
             border-color: #DC2626;
             color: #FFFFFF !important;
         }
+
+        .library-classes {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .library-class-group {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+    }
     </style>
 @endsection
 
@@ -112,7 +126,7 @@
     // Convert bytes to MB (e.g. 2.45 MB)
     $formatSize = function ($bytes) {
         if (!is_numeric($bytes) || $bytes <= 0) {
-            return 'â€”';
+            return 'Ã¢‚¬€';
         }
         $mb = $bytes / 1048576;
         return $mb < 0.01 ? ' 0.01 MB' : number_format($mb, 2) . ' MB';
@@ -126,15 +140,18 @@
             <nav class="library-breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Home</a>
                 <span aria-hidden="true">&gt;</span>
-                <a href="{{ route('admin.library.index') }}">Admin Library</a>
+                <a href="{{ route('admin.library.index', ['type' => $folder->access_type]) }}">Admin Library</a>
                 <span aria-hidden="true">&gt;</span>
                 <span>{{ $folder->folder_name }}</span>
             </nav>
             <h1 class="library-title">{{ $folder->folder_name }}</h1>
             <p class="library-subtitle">Manage this folder's name, class assignments, and uploaded books.</p>
             <div class="library-folder-meta">
+                <span class="library-pill"><i class="ti {{ $folder->isFree() ? 'ti-book' : 'ti-lock' }}" aria-hidden="true"></i>{{ $folder->isFree() ? 'Free Resources' : 'Advanced' }}</span>
                 <span class="library-pill"><i class="ti ti-book-2" aria-hidden="true"></i>{{ $folder->books->count() }} {{ \Illuminate\Support\Str::plural('book', $folder->books->count()) }}</span>
-                <span class="library-pill accent"><i class="ti ti-users" aria-hidden="true"></i>{{ $folder->classes->count() }} {{ \Illuminate\Support\Str::plural('class', $folder->classes->count()) }} assigned</span>
+                @if($folder->isAdvanced())
+                    <span class="library-pill accent"><i class="ti ti-users" aria-hidden="true"></i>{{ $folder->classes->count() }} {{ \Illuminate\Support\Str::plural('class', $folder->classes->count()) }} assigned</span>
+                @endif
             </div>
         </header>
 
@@ -146,8 +163,13 @@
             <section class="library-panel">
                 <div class="library-panel-header">
                     <div>
-                        <h2 class="library-panel-title">Folder Settings</h2>
-                        <p class="library-panel-sub">Rename this folder and control which classes can access it.</p>
+                        <div style="display:flex; align-items:center; gap:0.5rem;">
+                            <h2 class="library-panel-title">Folder Settings</h2>
+                            <x-tooltip :text="$folder->isAdvanced() ? 'Rename this folder and control which classes can access it.' : 'Rename this free resource folder.'" position="top" style="display:inline-flex;">
+                                <i class="ti ti-info-circle" style="color:var(--gsis-text-muted); font-size:1rem; cursor:help;"></i>
+                            </x-tooltip>
+                        </div>
+                        <!-- <p class="library-panel-sub">{{ $folder->isAdvanced() ? 'Rename this folder and control which classes can access it.' : 'Rename this free resource folder.' }}</p> -->
                     </div>
                 </div>
 
@@ -164,11 +186,13 @@
                             @enderror
                         </div>
                         <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
-                            <button type="submit" class="library-create-cancel">Save Name</button>
+                            <button type="submit" class="library-action-btn">Save Name</button>
                         </div>
                     </div>
                 </form>
 
+
+                @if($folder->isAdvanced())
                 <hr class="library-divider">
 
                 <h3 class="library-section-title">Class Assignment</h3>
@@ -178,22 +202,70 @@
                         
                         <div class="library-form-actions" style="justify-content:space-between; align-items:center; width: 100%; margin:0 0 0.85rem;">
                             <label>Assign to Classes</label>
-                            <button type="submit" class="library-create-cancel">Update Assignment</button>
+                            <button type="submit" class="library-action-btn">Update Assignment</button>
                         </div>
                         <div class="library-classes">
-                            @forelse ($classes as $class)
-                                <label class="library-class-option">
-                                    <input
-                                        type="checkbox"
-                                        name="class_ids[]"
-                                        value="{{ $class->id }}"
-                                        {{ $folder->classes->contains('id', $class->id) ? 'checked' : '' }}
-                                    >
-                                    <span>Grade {{ $class->grade }}</span>
-                                </label>
-                            @empty
-                                <p class="library-empty-inline">No classes found. Add classes first.</p>
-                            @endforelse
+
+                            {{-- Row 1: Preschool to Primary-6 --}}
+                            <div class="library-class-group">
+                                @foreach ($classes->whereIn('grade', [
+                                    'Preschool',
+                                    'Primary-1',
+                                    'Primary-2',
+                                    'Primary-3',
+                                    'Primary-4',
+                                    'Primary-5',
+                                    'Primary-6'
+                                ]) as $class)
+                                    <label class="library-class-option">
+                                        <input
+                                            type="checkbox"
+                                            name="class_ids[]"
+                                            value="{{ $class->id }}"
+                                            {{ $folder->classes->contains('id', $class->id) ? 'checked' : '' }}
+                                        >
+                                        <span>{{ $class->grade }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+
+                            {{-- Row 2: Secondary-1 to Secondary-3 --}}
+                            <div class="library-class-group">
+                                @foreach ($classes->whereIn('grade', [
+                                    'Secondary-1',
+                                    'Secondary-2',
+                                    'Secondary-3'
+                                ]) as $class)
+                                    <label class="library-class-option">
+                                        <input
+                                            type="checkbox"
+                                            name="class_ids[]"
+                                            value="{{ $class->id }}"
+                                            {{ $folder->classes->contains('id', $class->id) ? 'checked' : '' }}
+                                        >
+                                        <span>{{ $class->grade }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+
+                            {{-- Row 3: IGCSE --}}
+                            <div class="library-class-group">
+                                @foreach ($classes->whereIn('grade', [
+                                    'Pre-IGCSE',
+                                    'IGCSE O Level'
+                                ]) as $class)
+                                    <label class="library-class-option">
+                                        <input
+                                            type="checkbox"
+                                            name="class_ids[]"
+                                            value="{{ $class->id }}"
+                                            {{ $folder->classes->contains('id', $class->id) ? 'checked' : '' }}
+                                        >
+                                        <span>{{ $class->grade }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+
                         </div>
                         @error('class_ids', 'libraryAssign')
                             <p class="library-form-error">{{ $message }}</p>
@@ -201,18 +273,29 @@
                     </div>
 
                 </form>
+                @endif
             </section>
 
             <section class="library-panel">
                 <div class="library-panel-header">
                     <div>
-                        <h2 class="library-panel-title">Books</h2>
-                        <p class="library-panel-sub">Upload files and manage the books in this folder.</p>
+                        <div style="display:flex; align-items:center; gap:0.5rem;">
+                            <h2 class="library-panel-title">Books</h2>
+                            <x-tooltip text="Upload files and manage the books in this folder." position="top" style="display:inline-flex;">
+                                <i class="ti ti-info-circle" style="color:var(--gsis-text-muted); font-size:1rem; cursor:help;"></i>
+                            </x-tooltip>
+                        </div>
+                        <!-- <p class="library-panel-sub">Upload files and manage the books in this folder.</p> -->
                     </div>
                 </div>
 
-                <h3 class="library-section-title">Upload Book</h3>
-                <p class="library-panel-sub" style="margin-bottom:0.85rem;">Upload any supported file (small or large). Files are uploaded in chunks for reliable progress.</p>
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <h3 class="library-section-title" style="margin:0;">Upload Book</h3>
+                    <x-tooltip text="Upload any supported file (small or large). Files are uploaded in chunks for reliable progress." position="top" style="display:inline-flex;">
+                        <i class="ti ti-info-circle" style="color:var(--gsis-text-muted); font-size:1rem; cursor:help;"></i>
+                    </x-tooltip>
+                </div>
+                <!-- <p class="library-panel-sub" style="margin-bottom:0.85rem;">Upload any supported file (small or large). Files are uploaded in chunks for reliable progress.</p> -->
                 <form class="library-chunk-upload-form" data-chunk-url="{{ route('admin.library.folders.books.chunk', $folder) }}">
                     @csrf
                     <div class="library-upload-grid">
@@ -285,7 +368,7 @@
                                 <span class="library-col-no">{{ ($books->firstItem() ?? 0) + $loop->index }}</span>
                                 <span class="library-col-name">
                                     <i class="ti {{ $icon }}" aria-hidden="true"></i>
-                                    <span class="library-file-name font-medium">{{ $book->book_name }}</span>
+                                    <x-tooltip :text="$book->book_name" position="top" style="display:inline-block; min-width:0; max-width:100%;"><span class="library-file-name font-medium">{{ $book->book_name }}</span></x-tooltip>
                                 </span>
                                 <span class="library-col-size whitespace-nowrap">
                                     {{ $fileTypeLabel }}
@@ -294,11 +377,11 @@
                                 <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
                                 <span class="library-col-action">
                                     <div style="display:flex; gap:0.5rem; align-items:center; justify-content:center; flex-wrap:wrap;">
-                                        <button type="button" class="library-create-cancel js-book-edit-toggle" data-target="book-edit-{{ $book->id }}" style="padding:0.45rem 0.85rem; font-size:0.82rem;"><i class="ti ti-pencil"></i></button>
-                                        <form action="{{ route('admin.library.folders.books.destroy', [$folder, $book]) }}" method="POST" onsubmit="return confirm('Delete this file? This cannot be undone.');" style="margin:0;">
+                                        <button type="button" class="library-action-btn js-book-edit-toggle" data-target="book-edit-{{ $book->id }}" style="padding:0.45rem 0.85rem; font-size:0.82rem;"><i class="ti ti-pencil"></i></button>
+                                        <form action="{{ route('admin.library.folders.books.destroy', [$folder, $book]) }}" method="POST" class="js-book-delete-form" style="margin:0;">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="library-create-cancel library-delete-btn" style="padding:0.45rem 0.85rem; font-size:0.82rem; border-color:#FCA5A5; color:#DC2626;"><i class="ti ti-trash"></i></button>
+                                            <button type="submit" class="library-action-btn library-delete-btn" style="padding:0.45rem 0.85rem; font-size:0.82rem; border-color:#FCA5A5; color:#DC2626;"><i class="ti ti-trash"></i></button>
                                         </form>
                                     </div>
                                 </span>
@@ -332,10 +415,15 @@
         </div>
     </div>
 
-    <x-library-loading-modal
+    <x-loading-modal
         id="libraryUploadLoadingModal"
         title="Uploading File"
         text="Please wait while your file is being uploaded. Large files may take a few minutes."
+    />
+    <x-loading-modal
+        id="folderDeleteLoadingModal"
+        title="Deleting a Folder"
+        text="Please wait while your folder is being deleted."
     />
 </main>
 @endsection
@@ -349,7 +437,11 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!panel) return;
             const isOpen = panel.style.display !== 'none';
             panel.style.display = isOpen ? 'none' : 'block';
-            btn.textContent = isOpen ? 'Rename' : 'Close';
+            btn.innerHTML = isOpen
+                ? '<i class="ti ti-pencil"></i>'
+                : '<i class="ti ti-x"></i>';
+            btn.setAttribute('title', isOpen ? 'Rename' : 'Cancel');
+            btn.setAttribute('aria-label', isOpen ? 'Rename' : 'Cancel');
         });
     });
 
@@ -370,6 +462,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('libraryUploadLoadingModal');
     const modalText = document.getElementById('libraryUploadLoadingModalText');
 
+    const deleteModal = document.getElementById('folderDeleteLoadingModal');
+    const deleteModalText = document.getElementById('folderDeleteLoadingModalText');
+
     function showUploadModal(text) {
         modalText.textContent = text || 'Please wait while your file is being uploaded. Large files may take a few minutes.';
         modal.classList.add('is-open');
@@ -383,6 +478,31 @@ document.addEventListener('DOMContentLoaded', function () {
         document.body.style.overflow = '';
     }
 
+    function showDeleteModal(text) {
+        deleteModalText.textContent = text || 'Please wait while the file is being deleted.';
+        deleteModal.classList.add('is-open');
+        deleteModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function hideDeleteModal() {
+        deleteModal.classList.remove('is-open');
+        deleteModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.js-book-delete-form').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+            if (!confirm('Delete this file? This cannot be undone.')) {
+                e.preventDefault();
+                return;
+            }
+            if (deleteModal) {
+                showDeleteModal('Please wait while the file is being deleted.');
+            }
+        });
+    });
+
     document.querySelectorAll('.library-chunk-upload-form').forEach(function (form) {
         form.addEventListener('submit', async function (e) {
             e.preventDefault();
@@ -392,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const nameInput = form.querySelector('input[name="book_name"]');
             const statusEl = form.querySelector('.library-chunk-status');
             const submitBtn = form.querySelector('button[type="submit"]');
-            const file = fileInput.file[0];
+            const file = fileInput.files[0];
             const bookName = nameInput.value.trim();
             const chunkUrl = form.dataset.chunkUrl;
             const csrf = form.querySelector('input[name="_token"]').value;

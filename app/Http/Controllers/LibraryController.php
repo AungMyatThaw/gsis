@@ -23,19 +23,61 @@ class LibraryController extends Controller
         $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
 
         $folders = LibraryFolder::query()
+            ->where('access_type', LibraryFolder::TYPE_FREE)
             ->withCount('books')
             ->orderBy($sort, $direction)
             ->paginate(5)
-            ->withQueryString()->fragment('library-table');
+            ->withQueryString()
+            ->fragment('library-table');
 
         return view('pages.library', [
             'folders' => $folders,
             'sort' => $sort,
             'direction' => $direction,
+            'activeType' => LibraryFolder::TYPE_FREE,
+            'advancedStudent' => null,
         ]);
     }
 
-    public function access(Request $request, LibraryFolder $folder): JsonResponse
+    public function advanced(Request $request): View
+    {
+        $allowedSorts = ['folder_name', 'created_at'];
+        $sort = in_array($request->query('sort'), $allowedSorts, true) ? $request->query('sort') : 'created_at';
+        $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+
+        $advancedAccess = $this->advancedAccessData($request);
+        $folders = null;
+        $studentName = null;
+
+        if ($advancedAccess) {
+            $student = Student::query()->find($advancedAccess['student_id']);
+            if ($student) {
+                $studentName = $student->name;
+                $folders = LibraryFolder::query()
+                    ->where('access_type', LibraryFolder::TYPE_ADVANCED)
+                    ->whereHas('classes.enrollments', function ($query) use ($student) {
+                        $query->where('student_id', $student->id);
+                    })
+                    ->withCount('books')
+                    ->orderBy($sort, $direction)
+                    ->paginate(5)
+                    ->withQueryString()
+                    ->fragment('library-table');
+            } else {
+                $request->session()->forget('library_access.advanced');
+            }
+        }
+
+        return view('pages.library', [
+            'folders' => $folders,
+            'sort' => $sort,
+            'direction' => $direction,
+            'activeType' => LibraryFolder::TYPE_ADVANCED,
+            'advancedStudent' => $studentName,
+        ]);
+    }
+
+    public function advancedAccess(Request $request): JsonResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:250'],
@@ -54,37 +96,30 @@ class LibraryController extends Controller
             ], 422);
         }
 
-        $isAssigned = $student->enrollments()
-            ->whereIn('class_id', $folder->classes()->select('classes.id'))
-            ->exists();
-
-        if (! $isAssigned) {
-            return response()->json([
-                'ok' => false,
-                'message' => 'This student is not assigned to this library folder.',
-            ], 403);
-        }
-
-        $token = Str::random(48);
-
-        $request->session()->put('library_access.'.$folder->id, [
+        $request->session()->put('library_access.advanced', [
             'student_id' => $student->id,
             'student_name' => $student->name,
-            'token' => $token,
             'granted_at' => now()->timestamp,
         ]);
 
         return response()->json([
             'ok' => true,
-            'redirect' => route('library.books', $folder),
+            'redirect' => route('library.advanced'),
         ]);
+    }
+
+    public function advancedLogout(Request $request): RedirectResponse
+    {
+        $request->session()->forget('library_access.advanced');
+
+        return redirect()->route('library.advanced');
     }
 
     public function books(Request $request, LibraryFolder $folder): View|RedirectResponse
     {
-        $access = $this->folderAccess($request, $folder);
-        if (! $access) {
-            return redirect()->route('library.index')->with('library_error', 'Please verify student access first.');
+        $accessError = $this->ensureFolderAccess($request, $folder);
+        if ($accessError) {
+            return $accessError;
         }
 
         $allowedSorts = ['book_name', 'created_at'];
@@ -94,28 +129,39 @@ class LibraryController extends Controller
         $books = $folder->books()
             ->orderBy($sort, $direction)
             ->paginate(5)
-            ->withQueryString()->fragment('library-table');
+            ->withQueryString()
+            ->fragment('library-table');
+
+        $studentName = $folder->isFree()
+            ? 'Guest'
+            : (string) ($this->advancedAccessData($request)['student_name'] ?? 'Student');
 
         return view('pages.library-books', [
             'folder' => $folder,
             'books' => $books,
-            'studentName' => $access['student_name'],
+            'studentName' => $studentName,
             'sort' => $sort,
             'direction' => $direction,
+            'activeType' => $folder->access_type,
         ]);
     }
 
     public function reader(Request $request, LibraryFolder $folder, LibraryBook $book): View|RedirectResponse
     {
-        $access = $this->folderAccess($request, $folder);
-        if (! $access) {
-            return redirect()->route('library.index')->with('library_error', 'Please verify student access first.');
+        $accessError = $this->ensureFolderAccess($request, $folder);
+        if ($accessError) {
+            return $accessError;
         }
 
         $this->ensureBookBelongsToFolder($folder, $book);
 
         $extension = strtolower(pathinfo((string) $book->book_path, PATHINFO_EXTENSION));
         $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+        $studentName = $folder->isFree()
+            ? 'Guest'
+            : (string) ($this->advancedAccessData($request)['student_name'] ?? 'Student');
+        $studentId = $folder->isFree() ? 0 : (int) ($this->advancedAccessData($request)['student_id'] ?? 0);
+        $token = $folder->isFree() ? 'public' : (string) ($this->advancedAccessData($request)['token'] ?? 'public');
 
         if ($extension !== 'pdf') {
             if (in_array($extension, $imageExtensions, true)) {
@@ -123,8 +169,8 @@ class LibraryController extends Controller
                     'folder' => $folder,
                     'book' => $book,
                     'pageCount' => 1,
-                    'token' => $access['token'],
-                    'studentName' => $access['student_name'],
+                    'token' => $token,
+                    'studentName' => $studentName,
                     'fileType' => 'image',
                     'fileUrl' => route('library.file', [$folder, $book]),
                 ]);
@@ -140,8 +186,8 @@ class LibraryController extends Controller
             'folder' => $folder,
             'book' => $book,
             'pageCount' => $pageCount,
-            'token' => $access['token'],
-            'studentName' => $access['student_name'],
+            'token' => $token,
+            'studentName' => $studentName,
             'fileType' => 'pdf',
             'fileUrl' => null,
         ]);
@@ -149,8 +195,8 @@ class LibraryController extends Controller
 
     public function pageImage(Request $request, LibraryFolder $folder, LibraryBook $book, int $page): BinaryFileResponse|Response
     {
-        $access = $this->folderAccess($request, $folder);
-        if (! $access || ! hash_equals((string) $access['token'], (string) $request->query('token', ''))) {
+        $accessError = $this->ensureFolderAccess($request, $folder);
+        if ($accessError) {
             abort(403);
         }
 
@@ -162,7 +208,9 @@ class LibraryController extends Controller
             abort(404);
         }
 
-        $imagePath = $this->renderPdfPage($pdfPath, $page, (string) $access['student_name'], (int) $access['student_id']);
+        $studentName = $folder->isFree() ? 'Guest' : (string) ($this->advancedAccessData($request)['student_name'] ?? 'Student');
+        $studentId = $folder->isFree() ? 0 : (int) ($this->advancedAccessData($request)['student_id'] ?? 0);
+        $imagePath = $this->renderPdfPage($pdfPath, $page, $studentName, $studentId);
 
         return response()->file($imagePath, [
             'Content-Type' => 'image/png',
@@ -175,8 +223,8 @@ class LibraryController extends Controller
 
     public function file(Request $request, LibraryFolder $folder, LibraryBook $book): BinaryFileResponse|Response
     {
-        $access = $this->folderAccess($request, $folder);
-        if (! $access) {
+        $accessError = $this->ensureFolderAccess($request, $folder);
+        if ($accessError) {
             abort(403);
         }
 
@@ -198,10 +246,35 @@ class LibraryController extends Controller
         ]);
     }
 
-    private function folderAccess(Request $request, LibraryFolder $folder): ?array
+    private function ensureFolderAccess(Request $request, LibraryFolder $folder): ?RedirectResponse
     {
-        $access = $request->session()->get('library_access.'.$folder->id);
-        if (! is_array($access) || empty($access['student_id']) || empty($access['token'])) {
+        if ($folder->isFree()) {
+            return null;
+        }
+
+        $access = $this->advancedAccessData($request);
+        if (! $access) {
+            return redirect()->route('library.advanced')->with('library_error', 'Please login to access Advanced library.');
+        }
+
+        $isAssigned = Student::query()
+            ->whereKey($access['student_id'])
+            ->whereHas('enrollments', function ($query) use ($folder) {
+                $query->whereIn('class_id', $folder->classes()->select('classes.id'));
+            })
+            ->exists();
+
+        if (! $isAssigned) {
+            return redirect()->route('library.advanced')->with('library_error', 'This account is not assigned to this folder.');
+        }
+
+        return null;
+    }
+
+    private function advancedAccessData(Request $request): ?array
+    {
+        $access = $request->session()->get('library_access.advanced');
+        if (! is_array($access) || empty($access['student_id'])) {
             return null;
         }
 
@@ -330,47 +403,38 @@ class LibraryController extends Controller
         $textWidth = imagefontwidth($font) * strlen($text);
         $textHeight = imagefontheight($font);
 
-        // Diagonal-ish repeating watermark
         for ($y = (int) ($height * 0.2); $y < $height; $y += 180) {
             for ($x = -(int) ($width * 0.2); $x < $width; $x += max(260, $textWidth + 80)) {
                 @imagestring($image, $font, $x + (int) (($y % 360) / 3), $y, $text, $overlay);
             }
         }
 
-        // Bottom bar watermark
         $barColor = imagecolorallocatealpha($image, 255, 255, 255, 35);
         imagefilledrectangle($image, 0, $height - $textHeight - 16, $width, $height, $barColor);
-        $bottomColor = imagecolorallocatealpha($image, 36, 59, 130, 20);
-        @imagestring($image, $font, 12, $height - $textHeight - 8, $text, $bottomColor);
+        $bottom = imagecolorallocatealpha($image, 30, 41, 59, 20);
+        @imagestring($image, $font, 12, $height - $textHeight - 8, $text, $bottom);
 
-        imagepng($image, $targetPath, 6);
+        imagepng($image, $targetPath);
         imagedestroy($image);
     }
 
     private function findExecutable(string $name): ?string
     {
-        $command = PHP_OS_FAMILY === 'Windows' ? 'where '.$name.' 2>NUL' : 'which '.$name.' 2>/dev/null';
-        $found = trim((string) shell_exec($command));
-        if ($found !== '') {
-            $lines = preg_split('/\r?\n/', $found);
-            $first = trim((string) ($lines[0] ?? ''));
-            if ($first !== '' && is_file($first)) {
-                return $first;
-            }
+        $candidates = [$name];
+        if (PHP_OS_FAMILY === 'Windows') {
+            $candidates[] = $name.'.exe';
         }
 
-        $localAppData = getenv('LOCALAPPDATA');
-        if ($localAppData) {
-            $wingetPackages = $localAppData.'\\Microsoft\\WinGet\\Packages';
-            if (is_dir($wingetPackages)) {
-                $iterator = new \RecursiveIteratorIterator(
-                    new \RecursiveDirectoryIterator($wingetPackages, \FilesystemIterator::SKIP_DOTS)
-                );
-                foreach ($iterator as $file) {
-                    if ($file->isFile() && strcasecmp($file->getFilename(), $name.'.exe') === 0) {
-                        return $file->getPathname();
-                    }
-                }
+        foreach ($candidates as $candidate) {
+            $command = PHP_OS_FAMILY === 'Windows'
+                ? 'where '.escapeshellarg($candidate)
+                : 'command -v '.escapeshellarg($candidate);
+
+            $output = [];
+            $exitCode = 1;
+            @exec($command, $output, $exitCode);
+            if ($exitCode === 0 && ! empty($output[0])) {
+                return trim((string) $output[0]);
             }
         }
 

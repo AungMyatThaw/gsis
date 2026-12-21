@@ -77,7 +77,7 @@
             <nav class="library-breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Home</a>
                 <span aria-hidden="true">&gt;</span>
-                <a href="{{ route('library.index') }}">Library</a>
+                <a href="{{ ($folder->access_type ?? 'free') === 'advanced' ? route('library.advanced') : route('library.index') }}">Library</a>
                 <span aria-hidden="true">&gt;</span>
                 <a href="{{ route('library.books', $folder) }}">{{ $folder->folder_name }}</a>
                 <span aria-hidden="true">&gt;</span>
