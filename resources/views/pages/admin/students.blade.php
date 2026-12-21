@@ -18,6 +18,16 @@
 
             <x-admin.table-card title="Students" subtitle="All students with current academic year and class"
                 :wide="true">
+                <x-slot:info>
+                    {{-- Replace this with your Burmese information text. --}}
+                    {{-- <p>Write the information for this page here.</p> --}}
+                    <h2 style="color:green;">Good Practices</h2>
+                    <p>၁။ စာသင်နှစ် (Academic Year) တစ်ခုပြီးတိုင်း ဆက်လက်တက်ရောက်မည့် ကျောင်းသားများ၏ Academic Year နှင့်
+                        Class ကို update လုပ်ရန်။</p>
+                    <p>၂။ တစ်ယောက်ထက်ပိုသော ကျောင်းသားများ၏ အတန်းကို update လုပ်လိုလျှင် “Assign Classes” မှ
+                        ပြုလုပ်နိုင်သည်။ </p>
+                    <p style="color: red;">၃။ ဆက်လက်တက်ရောက်ခြင်း မရှိတော့သော ကျောင်းသားများကို delete လုပ်ရန်***</p>
+                </x-slot:info>
                 {{-- <x-slot:actions>
                     <button type="button" class="btn-dash-add" data-modal-open="student-add-modal">
                         <i class="fa-solid fa-plus" aria-hidden="true"></i>

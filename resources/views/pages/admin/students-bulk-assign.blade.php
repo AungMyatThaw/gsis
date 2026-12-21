@@ -33,6 +33,10 @@
                 @endif
 
                 <x-admin.table-card title="Students" :subtitle="$students->count() . ' student(s) shown'" table-class="bulk-assign-table">
+                    <x-slot:info>
+                        <h2 style="color:red;">သတိပြုရန်**</h2>
+                        <p>၁။ Multiple assign ပြုလုပ်ရန် ရွေးချယ်ထားသော ကျောင်းသားများသည် တူညီသော class မှ ဖြစ်ရမည်။</p>
+                    </x-slot:info>
                     <x-slot:actions>
                         <span class="assign-count" id="selected-count">0 selected</span>
                         <button type="button" id="assign-submit" class="btn-dash-add" disabled

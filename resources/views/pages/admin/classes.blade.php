@@ -19,6 +19,14 @@
 
                 {{-- Academic years --}}
                 <x-admin.table-card title="Academic Years" subtitle="Newest year first">
+                    <x-slot:info>
+                        {{-- Replace this with your Burmese information text. --}}
+                        {{-- <p>Write the information for this page here.</p> --}}
+                        <h2 style="color:red;">သတိပြုရန်**</h2>
+
+                        <p>၁။ Academic Year ကိုဖျက်ရန် enrollments နှင့် calendars တို့သည် “0” ဖြစ်ရမည်။</p>
+
+                    </x-slot:info>
                     <x-slot:actions>
                         <button type="button" class="btn-dash-add" data-modal-open="year-add-modal">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
@@ -48,8 +56,7 @@
                                             :fill="['year_id' => $year->id, 'year_name' => $year->year_name]" /> --}}
 
                                         <x-admin.icon-btn variant="delete" modal="year-delete-modal" :action="route('admin.academic-years.destroy', $year)"
-                                            :text="$year->year_name" blocked-modal="year-delete-blocked-modal"
-                                            :blocked-message="$year->deletionBlockedMessage(
+                                            :text="$year->year_name" blocked-modal="year-delete-blocked-modal" :blocked-message="$year->deletionBlockedMessage(
                                                 $year->enrollments_count,
                                                 $year->academic_calendars_count,
                                             )" />
