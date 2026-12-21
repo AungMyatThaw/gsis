@@ -697,6 +697,11 @@
     .dash-filter-form {
         grid-template-columns: 1fr minmax(16rem, 24rem) 1fr; /* search sits in the true middle */
     }
+
+    /* No search box on the page: filters left, "Clear" pinned to the right end */
+    .dash-filter-form:not(:has(.dash-search)) {
+        grid-template-columns: 1fr auto;
+    }
 }
 
 .dash-filters {

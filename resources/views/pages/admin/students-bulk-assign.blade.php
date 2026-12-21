@@ -65,7 +65,14 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="dash-toolbar-end">
+                                <button type="button" class="dash-clear" data-filter-clear hidden>
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                    <span>Clear</span>
+                                </button>
+                            </div>
                         </div>
+
                     </x-slot:toolbar>
 
                     <colgroup>
