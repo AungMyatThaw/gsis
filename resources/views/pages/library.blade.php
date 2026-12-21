@@ -6,11 +6,29 @@
     <link href="{{ asset('css/library.css') }}" rel="stylesheet">
     <style>
         .library-tabs { display:flex; gap:0.75rem;  flex-wrap:wrap; margin: 0 auto 1.5rem; }
-        .library-tab { display:inline-flex; align-items:center; gap:0.5rem; padding:0.75rem 1.15rem; border-radius:9999px; border:1px solid var(--gsis-border); background:#fff; color:var(--gsis-text); text-decoration:none; font-weight:600; font-size:0.92rem; }
+        .library-tab { display:inline-flex; align-items:center; gap:0.5rem; padding:0.5rem 0.75rem; border-radius:9999px; border:1px solid var(--gsis-border); background:#fff; color:var(--gsis-text); text-decoration:none; font-weight:600; font-size:0.92rem; }
         .library-tab.is-active { background:var(--gsis-primary); color:#fff; border-color:var(--gsis-primary); }
         .library-access-card { max-width:520px; margin:0 auto; background:#fff; border:1px solid var(--gsis-border); border-radius:1rem; padding:1.5rem; box-shadow:0 10px 24px rgba(17,24,39,.06); }
         .library-access-card h2 { margin:0 0 0.35rem; font-family:var(--font-serif); color:var(--gsis-primary); font-size:1.35rem; }
         .library-access-card p { margin:0 0 1rem; color:var(--gsis-text-muted); font-size:0.9rem; }
+        .btn-library-view {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            color: #243b82;
+            background: #eef2ff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-library-view:hover {
+            background: #243b82;
+            color: white;
+        }
     </style>
 @endsection
 
@@ -30,13 +48,22 @@
         </header>
 
         <div class="library-tabs">
-            <a class="btn-library-view {{ $activeType === 'free' ? 'is-active' : '' }}" href="{{ route('library.index') }}" style="text-decoration:none; background:#fff; color:var(--gsis-primary);">
+            <a
+                class="library-tab {{ $activeType === 'free' ? 'is-active' : '' }}"
+                href="{{ route('library.index') }}"
+                @if ($activeType === 'free') aria-current="page" @endif
+            >
                 <i class="ti ti-book" aria-hidden="true"></i> Free Resources
             </a>
-            <a class="btn-library-view {{ $activeType === 'advanced' ? 'is-active' : '' }}" href="{{ route('library.advanced') }}" style="text-decoration:none;">
+            <a
+                class="library-tab {{ $activeType === 'advanced' ? 'is-active' : '' }}"
+                href="{{ route('library.advanced') }}"
+                @if ($activeType === 'advanced') aria-current="page" @endif
+            >
                 <i class="ti ti-lock" aria-hidden="true"></i> Advanced
             </a>
         </div>
+
 
         @if (session('library_error'))
             <div class="library-empty gsis-card-shadow" style="max-width:none; margin-bottom:1.5rem; padding:1rem 1.25rem; text-align:left;">
@@ -100,7 +127,16 @@
                         <span class="library-col-size">{{ $folder->books_count }} {{ \Illuminate\Support\Str::plural('book', $folder->books_count) }}</span>
                         <span class="library-col-date">{{ optional($folder->created_at)->format('M d, Y') ?? '-' }}</span>
                         <span class="library-col-action">
-                            <a class="btn-library-view" href="{{ route('library.books', $folder) }}" style="text-decoration:none;">Open Folder</a>
+                            <x-tooltip text="Open Folder" position="top" style="display:inline-flex;">
+                                <a
+                                    class="library-action-btn"
+                                    href="{{ route('library.books', $folder) }}"
+                                    aria-label="Open Folder"
+                                    style="text-decoration:none; border-radius:9999px;"
+                                >
+                                    <i class="ti ti-eye"></i>
+                                </a>
+                            </x-tooltip>
                         </span>
                     </div>
                 @empty

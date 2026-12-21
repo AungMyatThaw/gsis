@@ -99,10 +99,10 @@
                 <div class="calendar-grid">
                 @foreach ($calendars as $category => $items)
                     @foreach ($items as $calendar)
-                        <article class="calendar-card gsis-card-shadow">
-                            <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem; cursor:pointer; font-size:0.85rem; color:var(--gsis-text-muted);">
-                                <input type="checkbox" name="calendar_ids[]" value="{{ $calendar['id'] }}" class="js-calendar-select" style="width:1rem; height:1rem; accent-color:#DC2626;">
-                                <span>Select</span>
+                        <article class="calendar-card gsis-card-shadow" style="position:relative;">
+                            <label style="position:absolute; top:0.75rem; right:0.75rem; z-index:5; display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem; background:rgba(255,255,255,0.92); border:1px solid var(--gsis-border); border-radius:0.5rem; cursor:pointer; box-shadow:0 4px 10px rgba(17,24,39,0.08);">
+                                <input type="checkbox" name="calendar_ids[]" value="{{ $calendar['id'] }}" class="js-calendar-select" style="width:1rem; height:1rem; accent-color:#DC2626; cursor:pointer;">
+                                <span class="sr-only">Select calendar</span>
                             </label>
                             <button
                                 type="button"

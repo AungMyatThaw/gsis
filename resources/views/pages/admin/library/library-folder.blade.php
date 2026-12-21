@@ -329,7 +329,7 @@
                             <span class="library-col-name">
                                 <x-sort-link label="Book Name" sort-key="book_name" :sort="$sort" :direction="$direction" :href-base="route('admin.library.folders.show', $folder)" />
                             </span>
-                            <span class="library-col-size">File Type</span>
+                            <span class="library-col-type">File Type</span>
                             <span class="library-col-size">File Size</span>
                             <span class="library-col-date">
                                 <x-sort-link label="Created At" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('admin.library.folders.show', $folder)" />

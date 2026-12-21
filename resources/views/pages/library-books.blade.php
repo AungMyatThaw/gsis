@@ -20,24 +20,24 @@
 @once
     <style>
 
-.btn-library-view {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    color: #243b82;
-    background: #eef2ff;
-    text-decoration: none;
-    font-size: 1.2rem;
-    transition: all 0.2s ease;
-}
+        .btn-library-view {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            color: #243b82;
+            background: #eef2ff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+        }
 
-.btn-library-view:hover {
-    background: #243b82;
-    color: white;
-}
+        .btn-library-view:hover {
+            background: #243b82;
+            color: white;
+        }
 
     </style>
 @endonce
@@ -63,7 +63,7 @@
                     <span class="library-col-name">
                         <x-sort-link label="File name" sort-key="book_name" :sort="$sort" :direction="$direction" :href-base="route('library.books', $folder)" />
                     </span>
-                    <span class="library-col-size">File Type</span>
+                    <span class="library-col-type">File Type</span>
                     <span class="library-col-size">Size</span>
                     <span class="library-col-date">
                         <x-sort-link label="Created" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('library.books', $folder)" />
@@ -106,19 +106,20 @@
                         <i class="ti {{ $icon }}" aria-hidden="true"></i>
                         <x-tooltip :text="$book->book_name" position="top" style="display:inline-block; min-width:0; max-width:100%;"><span class="library-file-name">{{ $book->book_name }}</span></x-tooltip>
                     </span>
-                    <span class="library-col-size">{{ $fileTypeLabel }}</span>
+                    <span class="library-col-type">{{ $fileTypeLabel }}</span>
                     <span class="library-col-size">{{ $formatSize($book->file_size ?? null) }}</span>
                     <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
                     <span class="library-col-action">
-<x-tooltip text="{{ $actionLabel }}" position="top">
-    <a
-        class="btn-library-view"
-        href="{{ route('library.reader', [$folder, $book]) }}"
-        aria-label="{{ $actionLabel }}"
-    >
-        <i class="ti ti-eye"></i>
-    </a>
-</x-tooltip>
+                        <x-tooltip text="{{ $actionLabel }}" position="top" style="display:inline-flex;">
+                            <a
+                                class="library-action-btn"
+                                href="{{ route('library.reader', [$folder, $book]) }}"
+                                aria-label="{{ $actionLabel }}"
+                                style="text-decoration:none; border-radius:9999px;"
+                            >
+                                <i class="ti ti-eye"></i>
+                            </a>
+                        </x-tooltip>
                     </span>
                 </div>
             @empty

@@ -5,6 +5,9 @@
 @section('styles')
     <link href="{{ asset('css/library.css') }}" rel="stylesheet">
     <style>
+        .library-tabs { display:flex; gap:0.75rem;  flex-wrap:wrap; margin: 0 auto 1.5rem; }
+        .library-tab { display:inline-flex; align-items:center; gap:0.5rem; padding:0.5rem 0.75rem; border-radius:9999px; border:1px solid var(--gsis-border); background:#fff; color:var(--gsis-text); text-decoration:none; font-weight:600; font-size:0.92rem; }
+        .library-tab.is-active { background:var(--gsis-primary); color:#fff; border-color:var(--gsis-primary); }
         .library-admin-grid { display: grid; gap: 1.5rem; }
         .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); }
         .library-panel-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
@@ -32,15 +35,15 @@
 
         <div class="library-admin-toolbar" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
             <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-                <a href="{{ route('admin.library.index', ['type' => 'free']) }}" class="btn-library-view" style="text-decoration:none; {{ ($activeType ?? 'advanced') === 'free' ? '' : 'background:#fff; color:var(--gsis-primary);' }}">
+                <a href="{{ route('admin.library.index', ['type' => 'free']) }}" class="library-tab {{ ($activeType ?? 'advanced') === 'free' ? 'is-active' : '' }}" style="text-decoration:none;">
                     <i class="ti ti-book" aria-hidden="true"></i><span>Free Resources</span>
                 </a>
-                <a href="{{ route('admin.library.index', ['type' => 'advanced']) }}" class="btn-library-view" style="text-decoration:none; {{ ($activeType ?? 'advanced') === 'advanced' ? '' : 'background:#fff; color:var(--gsis-primary);' }}">
+                <a href="{{ route('admin.library.index', ['type' => 'advanced']) }}" class="library-tab {{ ($activeType ?? 'advanced') === 'advanced' ? 'is-active' : '' }}" style="text-decoration:none;">
                     <i class="ti ti-lock" aria-hidden="true"></i><span>Advanced</span>
                 </a>
             </div>
             <div>
-                <a href="{{ route('admin.library.folders.create', ['type' => $activeType ?? 'advanced']) }}" class="btn-library-view" style="text-decoration:none;">
+                <a href="{{ route('admin.library.folders.create', ['type' => $activeType ?? 'advanced']) }}" class="library-tab" style="text-decoration:none;">
                     <i class="ti ti-folder-plus" aria-hidden="true"></i>
                     <span>Create Folder</span>
                 </a>
