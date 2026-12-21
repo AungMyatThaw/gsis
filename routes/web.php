@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\AcademicYearController;
 // use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Admin\ClassPageController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
+use App\Http\Controllers\Admin\HomeCarouselController;
+use App\Http\Controllers\Admin\HomeController as AdminHomeController;
 use App\Http\Controllers\Admin\PageAdminController;
 use App\Http\Controllers\Admin\SchoolClassController;
 use App\Http\Controllers\Admin\StudentController;
@@ -11,6 +13,7 @@ use App\Http\Controllers\Admin\SuperAdminController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProgramController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,9 +32,11 @@ use Illuminate\Support\Facades\Route;
 //     return response()->json($townships);
 // })->name('api.townships');
 
-Route::get('/', function () {
-    return view('pages.index');
-})->name('home');
+// Route::get('/', function () {
+//     return view('pages.index');
+// })->name('home');
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/about', function () {
     return view('pages.about');
@@ -103,4 +108,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('page-admins', PageAdminController::class)
         ->only(['index', 'store', 'update', 'destroy']);
+
+    Route::get('home', [AdminHomeController::class, 'index'])->name('home.index');
+
+    Route::resource('home-carousel', HomeCarouselController::class)
+        ->only(['store', 'update', 'destroy'])
+        ->parameters(['home-carousel' => 'home_carousel_photo']);
 });
