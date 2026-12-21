@@ -11,7 +11,7 @@ class ClassPageController extends Controller
 {
     public function index()
     {
-        $academicYears = AcademicYear::withCount('enrollments')
+        $academicYears = AcademicYear::withCount(['enrollments', 'academicCalendars'])
             ->orderByDesc('id')
             ->get();
 

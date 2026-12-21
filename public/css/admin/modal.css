@@ -140,6 +140,37 @@ body:has(dialog[open]) {
     border-color: #8e1b12;
 }
 
+/* ---------- Notice modal: X close button ---------- */
+.app-modal-box--with-close {
+    position: relative;
+}
+
+.app-modal-box--with-close .app-modal-title {
+    padding-right: 2.5rem;
+}
+
+.app-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--gsis-text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.app-modal-close:hover {
+    background-color: var(--gsis-bg);
+    color: var(--gsis-text);
+}
+
 /* ---------- Form password toggle ---------- */
 .app-password-input {
     position: relative;

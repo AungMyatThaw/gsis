@@ -1,6 +1,21 @@
 // 1. Buttons with data-modal-open="dialog-id" open that dialog
 document.querySelectorAll("[data-modal-open]").forEach(function (button) {
     button.addEventListener("click", function () {
+        // Blocked deletion: show a notice with only an OK button instead of
+        // the delete confirmation. The server decides whether it is blocked.
+        if (button.dataset.blockedMessage) {
+            const blockedDialog = document.getElementById(
+                button.dataset.modalBlocked,
+            );
+
+            if (blockedDialog) {
+                blockedDialog.querySelector("[data-modal-text]").textContent =
+                    button.dataset.blockedMessage;
+                blockedDialog.showModal();
+                return;
+            }
+        }
+
         const dialog = document.getElementById(button.dataset.modalOpen);
         const form = dialog.querySelector("form");
 
@@ -23,11 +38,18 @@ document.querySelectorAll("[data-modal-open]").forEach(function (button) {
                 // If a select is handed a value that has no matching option
                 // (e.g. a legacy address not in the township list), add it so
                 // the field can still display the saved value.
-                if (field.tagName === "SELECT" && value !== null && value !== undefined && value !== "") {
+                if (
+                    field.tagName === "SELECT" &&
+                    value !== null &&
+                    value !== undefined &&
+                    value !== ""
+                ) {
                     const stringValue = String(value);
-                    const hasOption = Array.from(field.options).some(function (option) {
-                        return option.value === stringValue;
-                    });
+                    const hasOption = Array.from(field.options).some(
+                        function (option) {
+                            return option.value === stringValue;
+                        },
+                    );
 
                     if (!hasOption) {
                         const option = document.createElement("option");
@@ -36,12 +58,16 @@ document.querySelectorAll("[data-modal-open]").forEach(function (button) {
                         field.appendChild(option);
 
                         if (field.tomselect) {
-                            field.tomselect.addOption({ value: stringValue, text: stringValue });
+                            field.tomselect.addOption({
+                                value: stringValue,
+                                text: stringValue,
+                            });
                         }
                     }
                 }
 
-                field.value = value === null || value === undefined ? "" : value;
+                field.value =
+                    value === null || value === undefined ? "" : value;
 
                 // TomSelect-enhanced selects (e.g. township) keep their own
                 // state, so sync them too or they show the previous value.

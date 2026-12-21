@@ -4,6 +4,8 @@
     'action',
     'fill' => null,
     'text' => null,
+    'blockedModal' => null,
+    'blockedMessage' => null,
 ])
 
 @php
@@ -18,6 +20,8 @@
 <button type="button" class="icon-btn icon-btn--{{ $variant }}" title="{{ $label }}"
     aria-label="{{ $label }}" data-modal-open="{{ $modal }}" data-action="{{ $action }}"
     @if ($fill) data-fill="{{ json_encode($fill) }}" @endif
-    @if ($text !== null) data-text="{{ $text }}" @endif>
+    @if ($text !== null) data-text="{{ $text }}" @endif
+    @if ($blockedModal) data-modal-blocked="{{ $blockedModal }}" @endif
+    @if ($blockedMessage) data-blocked-message="{{ $blockedMessage }}" @endif>
     <i class="fa-solid {{ $icon }}" aria-hidden="true"></i>
 </button>

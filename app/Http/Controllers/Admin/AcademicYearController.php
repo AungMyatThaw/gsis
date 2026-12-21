@@ -47,10 +47,20 @@ class AcademicYearController extends Controller
 
     public function destroy(AcademicYear $academicYear)
     {
-        if ($academicYear->enrollments()->exists()) {
+        $message = $academicYear->deletionBlockedMessage(
+            $academicYear->enrollments()->count(),
+            $academicYear->academicCalendars()->count(),
+        );
+
+        if ($message) {
             return redirect()->route('admin.classes.index')
-                ->with('error', 'This academic year has students assigned, so it cannot be deleted.');
+                ->with('error', $message);
         }
+
+        // if ($academicYear->enrollments()->exists()) {
+        //     return redirect()->route('admin.classes.index')
+        //         ->with('error', 'This academic year has students assigned, so it cannot be deleted.');
+        // }
 
         $academicYear->delete();
 

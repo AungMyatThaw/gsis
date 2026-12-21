@@ -31,6 +31,7 @@
                             <th class="dash-col-no">No.</th>
                             <th>Academic Year</th>
                             <th>Enrollments</th>
+                            <th>Calendars</th>
                             <th class="dash-col-actions">Actions</th>
                         </tr>
                     </thead>
@@ -40,19 +41,24 @@
                                 <td class="dash-col-no">{{ $loop->iteration }}</td>
                                 <td class="dash-strong">{{ $year->year_name }}</td>
                                 <td><span class="dash-badge">{{ $year->enrollments_count }}</span></td>
+                                <td><span class="dash-badge">{{ $year->academic_calendars_count }}</span></td>
                                 <td class="dash-col-actions">
                                     <div class="dash-actions">
                                         {{-- <x-admin.icon-btn variant="edit" modal="year-edit-modal" :action="route('admin.academic-years.update', $year)"
                                             :fill="['year_id' => $year->id, 'year_name' => $year->year_name]" /> --}}
 
                                         <x-admin.icon-btn variant="delete" modal="year-delete-modal" :action="route('admin.academic-years.destroy', $year)"
-                                            :text="$year->year_name" />
+                                            :text="$year->year_name" blocked-modal="year-delete-blocked-modal"
+                                            :blocked-message="$year->deletionBlockedMessage(
+                                                $year->enrollments_count,
+                                                $year->academic_calendars_count,
+                                            )" />
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="dash-empty">No academic years yet. Click "Add Year" to create one.
+                                <td colspan="5" class="dash-empty">No academic years yet. Click "Add Year" to create one.
                                 </td>
                             </tr>
                         @endforelse
@@ -107,6 +113,7 @@
     <x-admin.academic-year.modal />
     <x-admin.school-class.modal />
     <x-admin.confirm-delete-modal id="year-delete-modal" title="Delete Academic Year" />
+    <x-admin.notice-modal id="year-delete-blocked-modal" title="Cannot Delete Academic Year" />
     {{-- <x-admin.confirm-delete-modal id="class-delete-modal" title="Delete Class" /> --}}
 @endsection
 
