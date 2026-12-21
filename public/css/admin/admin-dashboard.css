@@ -1253,3 +1253,9 @@ button.dash-clear {
     max-width: 100%;
     width: 100%;
 }
+
+.alert-pw-text {
+    font-size: small;
+    font-weight: 400;
+    color: var(--gsis-accent);
+}

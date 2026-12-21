@@ -8,7 +8,7 @@
         :maxlength="15" :digits="true" />
 
     <div class="app-field password-field-wrapper">
-        <label for="student-add-password">Password</label>
+        <label for="student-add-password">Password <span class="alert-pw-text">(Minimum 6 characters!)</span></label>
         <div class="app-password-input">
             <input type="password" id="student-add-password" name="password"
                 value="{{ $errors->hasBag('add_student') ? old('password') : '' }}" placeholder="••••••••"
@@ -23,7 +23,8 @@
         @enderror
     </div>
 
-    <x-admin.field name="dob" label="Date of Birth" type="date" id="student-add-dob" bag="add_student" />
+    <x-admin.field name="dob" label="Date of Birth" type="date" id="student-add-dob" bag="add_student"
+        :max="today()->subDay()->format('Y-m-d')" />
     {{-- <x-admin.field name="address" label="Address" id="student-add-address" bag="add_student"
         placeholder="e.g. 123 Street, City" :maxlength="500" /> --}}
     <div class="app-field">
@@ -84,7 +85,7 @@
     <x-admin.field name="phone" label="Phone" id="student-edit-phone" bag="edit_student"
         placeholder="e.g. 09123456789" :maxlength="15" :digits="true" />
     <div class="app-field password-field-wrapper">
-        <label for="student-edit-password">Password</label>
+        <label for="student-edit-password">Password <span class="alert-pw-text">(Minimum 6 characters!)</span></label>
         <div class="app-password-input">
             <input type="password" id="student-edit-password" name="password"
                 value="{{ $errors->hasBag('edit_student') ? old('password') : '' }}" placeholder="••••••••"
@@ -98,7 +99,8 @@
             <p class="app-error">{{ $message }}</p>
         @enderror
     </div>
-    <x-admin.field name="dob" label="Date of Birth" type="date" id="student-edit-dob" bag="edit_student" />
+    <x-admin.field name="dob" label="Date of Birth" type="date" id="student-edit-dob" bag="edit_student"
+        :max="today()->subDay()->format('Y-m-d')" />
     {{-- <x-admin.field name="address" label="Address" id="student-edit-address" bag="edit_student" placeholder="e.g. Insein"
         :maxlength="500" /> --}}
     <div class="app-field">

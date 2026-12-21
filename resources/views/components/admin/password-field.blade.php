@@ -1,7 +1,14 @@
-@props(['name' => 'password', 'label' => 'Password', 'id', 'bag', 'maxlength' => 100, 'placeholder' => '••••••••'])
+@props([
+    'name' => 'password',
+    'label' => '(Minimum 6 characters!)',
+    'id',
+    'bag',
+    'maxlength' => 100,
+    'placeholder' => '••••••••',
+])
 
 <div class="app-field password-field-wrapper">
-    <label for="{{ $id }}">{{ $label }}</label>
+    <label for="{{ $id }}">Password <span class="alert-pw-text">{{ $label }}</span></label>
     <div class="app-password-input">
         <input type="password" id="{{ $id }}" name="{{ $name }}"
             value="{{ $errors->hasBag($bag) ? old($name) : '' }}" placeholder="{{ $placeholder }}"
