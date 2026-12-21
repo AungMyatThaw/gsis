@@ -5,68 +5,7 @@
 @section('styles')
     <link href="{{ asset('css/admin/admin-dashboard.css') }}" rel="stylesheet">
     <link href="{{ asset('css/admin/modal.css') }}" rel="stylesheet">
-    <style>
-        .ts-wrapper.township-searchable {
-            width: 100%;
-        }
-
-        .ts-wrapper.township-searchable .ts-control {
-            width: 100%;
-            border-radius: 0.5rem;
-            padding: 0.55rem 0.75rem;
-            font-size: 0.95rem;
-            border: 1px solid #d1d5db;
-            background-color: #fff;
-            box-shadow: none;
-        }
-
-        .ts-wrapper.township-searchable.focus .ts-control {
-            border-color: #3b82f6;
-            outline: none;
-        }
-
-        .ts-dropdown {
-            position: fixed !important;
-            z-index: 99999 !important;
-            border-radius: 0.5rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            font-size: 0.95rem;
-        }
-
-        .ts-dropdown .ts-dropdown-content {
-            max-height: 220px;
-        }
-
-        .ts-wrapper.township-searchable .ts-control {
-            min-height: 2.75rem;
-            /* give caret room vertically */
-            line-height: 1.5;
-            overflow: visible;
-            /* don't clip the caret */
-        }
-
-        .ts-wrapper.township-searchable .ts-control .ts-input {
-            line-height: inherit;
-            height: auto;
-            min-height: 1em;
-            caret-color: auto;
-            /* make sure cursor is visible */
-        }
-
-        .ts-wrapper.township-searchable .ts-control .ts-item {
-            line-height: 1.5;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Keep the whole control on one line; don't let selected tag + input wrap */
-        .ts-wrapper.township-searchable .ts-control {
-            display: flex;
-            flex-wrap: nowrap;
-            align-items: center;
-        }
-    </style>
+    <link href="{{ asset('css/admin/township-dropdown.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -296,56 +235,5 @@
     <script src="{{ asset('js/admin/auto-submit.js') }}" defer></script>
     <script src="{{ asset('js/admin/table-sort.js') }}" defer></script>
     <script src="{{ asset('js/admin/table-pagination.js') }}" defer></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Init TomSelect inside a specific dialog so the dropdown stays in the
-            // dialog's top layer and is not hidden behind the modal backdrop.
-            function initTownshipSelect(dialog) {
-                dialog.querySelectorAll('.township-searchable').forEach(function(el) {
-                    // Prevent double-initialization if the modal is opened more than once
-                    if (el.tomselect) return;
-
-                    new TomSelect(el, {
-                        create: false,
-                        sortField: {
-                            field: "text",
-                            direction: "asc"
-                        },
-                        placeholder: "Type to search township...",
-                        dropdownParent: dialog, // <-- KEY FIX: inside the modal, not body
-                        maxOptions: 50,
-                        onDropdownOpen: function() {
-                            const rect = this.control.getBoundingClientRect();
-                            const dropdown = this.dropdown;
-                            dropdown.style.position = 'fixed';
-                            dropdown.style.top = rect.bottom + 'px';
-                            dropdown.style.left = rect.left + 'px';
-                            dropdown.style.width = rect.width + 'px';
-                            dropdown.style.zIndex = '999999';
-                        }
-                    });
-                });
-            }
-
-            // Initialize when Add or Edit modal is opened by clicking its button
-            document.querySelectorAll(
-                '[data-modal-open="student-add-modal"], [data-modal-open="student-edit-modal"]'
-            ).forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    const dialog = document.getElementById(btn.dataset.modalOpen);
-                    if (dialog) {
-                        initTownshipSelect(dialog);
-                    }
-                });
-            });
-
-            // Also initialize if a modal re-opens automatically after failed validation
-            // (modal.js shows dialogs that have data-open="true")
-            document.querySelectorAll(
-                'dialog[data-open="true"]#student-add-modal, dialog[data-open="true"]#student-edit-modal'
-            ).forEach(function(dialog) {
-                initTownshipSelect(dialog);
-            });
-        });
-    </script>
+    <script src="{{ asset('js/admin/township-dropdown.js') }}" defer></script>
 @endsection
