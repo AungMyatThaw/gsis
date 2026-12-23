@@ -29,6 +29,18 @@
             background: #243b82;
             color: white;
         }
+        .library-row--clickable-cols { grid-template-columns: 56px minmax(0, 1fr) 120px 140px; }
+        a.library-row-link { text-decoration: none; color: inherit; cursor: pointer; }
+        a.library-row-link:hover { background: #f3f4f6; }
+        @media (max-width: 768px) {
+            .library-row--clickable-cols { grid-template-columns: 44px minmax(0, 1fr) auto; }
+            .library-row--clickable-cols .library-col-date { display: none; }
+        }
+        @media (max-width: 560px) {
+            .library-row--clickable-cols { grid-template-columns: 44px minmax(0, 1fr) auto; }
+            .library-row--clickable-cols .library-col-size,
+            .library-row--clickable-cols .library-col-date { display: none; }
+        }
     </style>
 @endsection
 
@@ -104,7 +116,7 @@
 
             <div id="library-table" class="library-list gsis-card-shadow">
                 @if ($folders->isNotEmpty())
-                    <div class="library-row library-row-head" aria-hidden="true">
+                    <div class="library-row library-row-head library-row--clickable-cols" aria-hidden="true">
                         <span class="library-col-no">No.</span>
                         <span class="library-col-name">
                             <x-sort-link label="Folder" sort-key="folder_name" :sort="$sort" :direction="$direction" :href-base="$activeType === 'advanced' ? route('library.advanced') : route('library.index')" />
@@ -113,12 +125,11 @@
                         <span class="library-col-date">
                             <x-sort-link label="Created" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="$activeType === 'advanced' ? route('library.advanced') : route('library.index')" />
                         </span>
-                        <span class="library-col-action"></span>
                     </div>
                 @endif
 
                 @forelse ($folders as $folder)
-                    <div class="library-row">
+                    <a class="library-row library-row--clickable-cols library-row-link" href="{{ route('library.books', $folder) }}" aria-label="Open folder {{ $folder->folder_name }}">
                         <span class="library-col-no">{{ ($folders->firstItem() ?? 0) + $loop->index }}</span>
                         <span class="library-col-name">
                             <i class="ti ti-folder" aria-hidden="true"></i>
@@ -126,19 +137,7 @@
                         </span>
                         <span class="library-col-size">{{ $folder->books_count }} {{ \Illuminate\Support\Str::plural('book', $folder->books_count) }}</span>
                         <span class="library-col-date">{{ optional($folder->created_at)->format('M d, Y') ?? '-' }}</span>
-                        <span class="library-col-action">
-                            <x-tooltip text="Open Folder" position="top" style="display:inline-flex;">
-                                <a
-                                    class="library-action-btn"
-                                    href="{{ route('library.books', $folder) }}"
-                                    aria-label="Open Folder"
-                                    style="text-decoration:none; border-radius:9999px;"
-                                >
-                                    <i class="ti ti-eye"></i>
-                                </a>
-                            </x-tooltip>
-                        </span>
-                    </div>
+                    </a>
                 @empty
                     <div class="library-empty">
                         <h2>{{ $activeType === 'advanced' ? 'No advanced folders assigned' : 'No free resource folders' }}</h2>

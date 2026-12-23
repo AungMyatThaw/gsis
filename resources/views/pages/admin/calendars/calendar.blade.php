@@ -4,6 +4,18 @@
 
 @section('styles')
     <link href="{{ asset('css/calendar.css') }}" rel="stylesheet">
+    <style>
+        .calendar-confirm-modal { display:none; position:fixed; inset:0; z-index:1200; }
+        .calendar-confirm-modal.is-open { display:flex; align-items:center; justify-content:center; padding:1rem; }
+        .calendar-confirm-overlay { position:absolute; inset:0; background:rgba(17,24,39,.45); }
+        .calendar-confirm-dialog { position:relative; width:min(100%, 32rem); background:#fff; border:1px solid var(--gsis-border); border-radius:1rem; padding:1.25rem; }
+        .calendar-confirm-title { margin:0; font-family:var(--font-serif); color:#B91C1C; font-size:1.3rem; font-weight:700; }
+        .calendar-confirm-text { margin:0.5rem 0 0; color:var(--gsis-text-muted); font-size:0.92rem; }
+        .calendar-confirm-actions { display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1rem; }
+        .calendar-btn { display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; border-radius:0.75rem; padding:0.72rem 1rem; font-weight:700; border:1px solid transparent; cursor:pointer; }
+        .calendar-btn-cancel { background:#fff; color:var(--gsis-text); border-color:var(--gsis-border); }
+        .calendar-btn-danger { background:#DC2626; color:#fff; }
+    </style>
 @endsection
 
 @section('content')
@@ -244,12 +256,16 @@
 
                     <div class="calendar-form-field">
                         <label id="calendar-year-label">Academic Year</label>
+                        @php
+                            $selectedAcademicYearId = old('academic_year_id', optional($academicYears->last())->id);
+                            $selectedAcademicYear = $academicYears->firstWhere('id', $selectedAcademicYearId);
+                        @endphp
                         <div class="calendar-select" data-select-dropdown>
                             <input
                                 type="hidden"
                                 name="academic_year_id"
                                 id="calendar-year"
-                                value="{{ old('academic_year_id') }}"
+                                value="{{ $selectedAcademicYearId }}"
                                 data-select-input
                             >
                             <button
@@ -260,8 +276,8 @@
                                 aria-expanded="false"
                                 aria-labelledby="calendar-year-label"
                             >
-                                <span class="calendar-select-value {{ old('academic_year_id') ? '' : 'is-placeholder' }}" data-select-value data-placeholder="Select an academic year">
-                                    {{ optional($academicYears->firstWhere('id', old('academic_year_id')))->year_name ?? 'Select an academic year' }}
+                                <span class="calendar-select-value {{ $selectedAcademicYear ? '' : 'is-placeholder' }}" data-select-value data-placeholder="Select an academic year">
+                                    {{ $selectedAcademicYear->year_name ?? 'Select an academic year' }}
                                 </span>
                                 <i class="ti ti-chevron-down calendar-select-caret" aria-hidden="true"></i>
                             </button>
@@ -269,12 +285,12 @@
                                 @foreach ($academicYears as $academicYear)
                                     <button
                                         type="button"
-                                        class="calendar-select-option {{ (string) old('academic_year_id') === (string) $academicYear->id ? 'is-selected' : '' }}"
+                                        class="calendar-select-option {{ (string) $selectedAcademicYearId === (string) $academicYear->id ? 'is-selected' : '' }}"
                                         data-select-option
                                         data-value="{{ $academicYear->id }}"
                                         data-label="{{ $academicYear->year_name }}"
                                         role="option"
-                                        aria-selected="{{ (string) old('academic_year_id') === (string) $academicYear->id ? 'true' : 'false' }}"
+                                        aria-selected="{{ (string) $selectedAcademicYearId === (string) $academicYear->id ? 'true' : 'false' }}"
                                     >
                                         <span>{{ $academicYear->year_name }}</span>
                                         <i class="ti ti-check calendar-select-check" aria-hidden="true"></i>
@@ -327,6 +343,20 @@
             </div>
         </div>
 
+        <div class="calendar-confirm-modal" id="calendarDeleteConfirmModal" aria-hidden="true">
+            <div class="calendar-confirm-overlay" data-calendar-confirm-close="1"></div>
+            <div class="calendar-confirm-dialog gsis-card-shadow" role="dialog" aria-modal="true" aria-labelledby="calendarDeleteConfirmTitle">
+                <div>
+                    <h2 id="calendarDeleteConfirmTitle" class="calendar-confirm-title">Delete Selected Calendars</h2>
+                    <p id="calendarDeleteConfirmText" class="calendar-confirm-text">This cannot be undone.</p>
+                </div>
+                <div class="calendar-confirm-actions">
+                    <button type="button" class="calendar-btn calendar-btn-cancel" id="calendarDeleteCancelBtn">Cancel</button>
+                    <button type="button" class="calendar-btn calendar-btn-danger" id="calendarDeleteConfirmBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+
         <x-loading-modal
             id="calendarUploadLoadingModal"
             title="Uploading Calendar"
@@ -368,6 +398,41 @@
             checkboxes.forEach(function (cb) { cb.addEventListener('change', syncDeleteBtn); });
             syncDeleteBtn();
 
+            const confirmModal = document.getElementById('calendarDeleteConfirmModal');
+            const confirmText = document.getElementById('calendarDeleteConfirmText');
+            const confirmBtn = document.getElementById('calendarDeleteConfirmBtn');
+            const cancelConfirmBtn = document.getElementById('calendarDeleteCancelBtn');
+            let deleteConfirmed = false;
+
+            function openDeleteConfirm(message) {
+                if (!confirmModal) return;
+                if (confirmText) confirmText.textContent = message;
+                confirmModal.classList.add('is-open');
+                confirmModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeDeleteConfirm() {
+                if (!confirmModal) return;
+                confirmModal.classList.remove('is-open');
+                confirmModal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            if (cancelConfirmBtn) cancelConfirmBtn.addEventListener('click', closeDeleteConfirm);
+            if (confirmModal) {
+                confirmModal.querySelectorAll('[data-calendar-confirm-close="1"]').forEach(function (el) {
+                    el.addEventListener('click', closeDeleteConfirm);
+                });
+            }
+            if (confirmBtn && deleteForm) {
+                confirmBtn.addEventListener('click', function () {
+                    deleteConfirmed = true;
+                    closeDeleteConfirm();
+                    if (typeof deleteForm.requestSubmit === 'function') deleteForm.requestSubmit(deleteBtn);
+                    else deleteForm.submit();
+                });
+            }
+
             if (deleteForm) {
                 deleteForm.addEventListener('submit', function (e) {
                     const count = checkboxes.filter(function (cb) { return cb.checked; }).length;
@@ -375,8 +440,9 @@
                         e.preventDefault();
                         return;
                     }
-                    if (!confirm('Delete ' + count + ' selected calendar(s)? This cannot be undone.')) {
+                    if (!deleteConfirmed) {
                         e.preventDefault();
+                        openDeleteConfirm('Delete ' + count + ' selected calendar(s)? This cannot be undone.');
                         return;
                     }
                     if (modal) {

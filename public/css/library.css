@@ -83,7 +83,6 @@
     max-width: 520px;
     margin: 2rem auto;
     background-color: var(--gsis-surface);
-    border: 1px solid var(--gsis-border);
     border-radius: 1.25rem;
     padding: 3rem 2rem;
     text-align: center;

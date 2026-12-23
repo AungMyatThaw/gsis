@@ -38,6 +38,8 @@
             background: #243b82;
             color: white;
         }
+        a.library-row-link { text-decoration: none; color: inherit; cursor: pointer; }
+        a.library-row-link:hover { background: #f3f4f6; }
 
     </style>
 @endonce
@@ -68,7 +70,6 @@
                     <span class="library-col-date">
                         <x-sort-link label="Created" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('library.books', $folder)" />
                     </span>
-                    <span class="library-col-action"></span>
                 </div>
             @endif
 
@@ -100,7 +101,7 @@
                         default => strtoupper($ext ?: '-'), 
                     };
                 @endphp
-                <div class="library-row library-row--5cols">
+                <a class="library-row library-row--5cols library-row-link" href="{{ route('library.reader', [$folder, $book]) }}" aria-label="{{ $actionLabel }} {{ $book->book_name }}">
                     <span class="library-col-no">{{ ($books->firstItem() ?? 0) + $loop->index }}</span>
                     <span class="library-col-name">
                         <i class="ti {{ $icon }}" aria-hidden="true"></i>
@@ -109,19 +110,7 @@
                     <span class="library-col-type">{{ $fileTypeLabel }}</span>
                     <span class="library-col-size">{{ $formatSize($book->file_size ?? null) }}</span>
                     <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
-                    <span class="library-col-action">
-                        <x-tooltip text="{{ $actionLabel }}" position="top" style="display:inline-flex;">
-                            <a
-                                class="library-action-btn"
-                                href="{{ route('library.reader', [$folder, $book]) }}"
-                                aria-label="{{ $actionLabel }}"
-                                style="text-decoration:none; border-radius:9999px;"
-                            >
-                                <i class="ti ti-eye"></i>
-                            </a>
-                        </x-tooltip>
-                    </span>
-                </div>
+                </a>
             @empty
                 <div class="library-empty">
                     <h2>No books in this folder</h2>

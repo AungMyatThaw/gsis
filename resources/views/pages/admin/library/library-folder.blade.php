@@ -119,6 +119,8 @@
         gap: 0.75rem;
         width: 100%;
     }
+        @keyframes gradience-slide { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .gradience { background: linear-gradient(90deg, #243B82, #5B8DEF, #243B82) !important; background-size: 200% 100% !important; animation: gradience-slide 1.5s ease infinite; color: #fff !important; border-color: transparent !important; }
     </style>
 @endsection
 
@@ -155,10 +157,6 @@
             </div>
         </header>
 
-        @if (session('success'))
-            <div class="library-alert">{{ session('success') }}</div>
-        @endif
-
         <div class="library-admin-grid">
             <section class="library-panel">
                 <div class="library-panel-header">
@@ -174,22 +172,32 @@
                 </div>
 
                 <h3 class="library-section-title">Folder Name</h3>
-                <form action="{{ route('admin.library.folders.update', $folder) }}" method="POST" style="margin-bottom:1.25rem;">
-                    @csrf
-                    @method('PUT')
-                    <div class="library-form-grid">
-                        <div class="library-form-field" style="margin:0;">
-                            <label for="folder_name_{{ $folder->id }}">Rename Folder</label>
-                            <input type="text" id="folder_name_{{ $folder->id }}" name="folder_name" value="{{ old('folder_name', $folder->folder_name) }}" maxlength="250" required>
-                            @error('folder_name', 'libraryFolderUpdate')
-                                <p class="library-form-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
-                            <button type="submit" class="library-action-btn">Save Name</button>
-                        </div>
+                @php $folderRenameHasError = $errors->libraryFolderUpdate->has('folder_name'); @endphp
+                <div id="folder-rename-wrap" style="margin-bottom:1.25rem;">
+                    <div id="folder-rename-display" style="display:{{ $folderRenameHasError ? 'none' : 'flex' }}; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                        <span style="font-weight:600; color:var(--gsis-text);">{{ $folder->folder_name }}</span>
+                        <button type="button" class="library-action-btn" id="folder-rename-toggle" style="padding:0.45rem 0.85rem; font-size:0.82rem;">
+                            <i class="ti ti-pencil"></i> Rename
+                        </button>
                     </div>
-                </form>
+                    <form id="folder-rename-form" action="{{ route('admin.library.folders.update', $folder) }}" method="POST" style="display:{{ $folderRenameHasError ? 'block' : 'none' }}; margin:0;">
+                        @csrf
+                        @method('PUT')
+                        <div class="library-form-grid">
+                            <div class="library-form-field" style="margin:0;">
+                                <label for="folder_name_{{ $folder->id }}">Rename Folder</label>
+                                <input type="text" id="folder_name_{{ $folder->id }}" name="folder_name" value="{{ old('folder_name', $folder->folder_name) }}" maxlength="250" required>
+                                @error('folder_name', 'libraryFolderUpdate')
+                                    <p class="library-form-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
+                                <button type="submit" class="library-action-btn" id="save-btn">Save Name</button>
+                                <button type="button" class="library-action-btn" id="folder-rename-cancel">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
 
 
                 @if($folder->isAdvanced())
@@ -202,7 +210,7 @@
                         
                         <div class="library-form-actions" style="justify-content:space-between; align-items:center; width: 100%; margin:0 0 0.85rem;">
                             <label>Assign to Classes</label>
-                            <button type="submit" class="library-action-btn">Update Assignment</button>
+                            <button type="submit" class="library-action-btn" id="update-assign">Update Assignment</button>
                         </div>
                         <div class="library-classes">
 
@@ -364,11 +372,20 @@
                                     default => strtoupper($ext ?: '-'), 
                                 };
                             @endphp
-                            <div class="library-row library-row--5cols">
+                            <div class="library-row library-row--5cols js-book-row">
                                 <span class="library-col-no">{{ ($books->firstItem() ?? 0) + $loop->index }}</span>
                                 <span class="library-col-name">
                                     <i class="ti {{ $icon }}" aria-hidden="true"></i>
-                                    <x-tooltip :text="$book->book_name" position="top" style="display:inline-block; min-width:0; max-width:100%;"><span class="library-file-name font-medium">{{ $book->book_name }}</span></x-tooltip>
+                                    <span class="js-book-name-display" style="display:inline-flex; min-width:0; max-width:100%;">
+                                        <x-tooltip :text="$book->book_name" position="top" style="display:inline-block; min-width:0; max-width:100%;"><span class="library-file-name font-medium">{{ $book->book_name }}</span></x-tooltip>
+                                    </span>
+                                    <form class="js-book-name-edit" action="{{ route('admin.library.folders.books.update', [$folder, $book]) }}" method="POST" style="display:none; align-items:center; gap:0.5rem; flex:1; min-width:0; margin:0;">
+                                        @csrf
+                                        @method('PUT')
+                                        <input type="text" name="book_name" value="{{ $book->book_name }}" maxlength="250" required style="flex:1; min-width:0; padding:0.45rem 0.65rem; border:1px solid var(--gsis-border); border-radius:0.5rem; font:inherit; color:var(--gsis-text);">
+                                        <button type="submit" class="library-action-btn" style="padding:0.45rem 0.75rem; font-size:0.82rem; white-space:nowrap;">Save</button>
+                                        <button type="button" class="library-action-btn js-book-edit-cancel" style="padding:0.45rem 0.75rem; font-size:0.82rem; white-space:nowrap;">Cancel</button>
+                                    </form>
                                 </span>
                                 <span class="library-col-size whitespace-nowrap">
                                     {{ $fileTypeLabel }}
@@ -377,7 +394,7 @@
                                 <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
                                 <span class="library-col-action">
                                     <div style="display:flex; gap:0.5rem; align-items:center; justify-content:center; flex-wrap:wrap;">
-                                        <button type="button" class="library-action-btn js-book-edit-toggle" data-target="book-edit-{{ $book->id }}" style="padding:0.45rem 0.85rem; font-size:0.82rem;"><i class="ti ti-pencil"></i></button>
+                                        <button type="button" class="library-action-btn js-book-edit-toggle" style="padding:0.45rem 0.85rem; font-size:0.82rem;"><i class="ti ti-pencil"></i></button>
                                         <form action="{{ route('admin.library.folders.books.destroy', [$folder, $book]) }}" method="POST" class="js-book-delete-form" style="margin:0;">
                                             @csrf
                                             @method('DELETE')
@@ -385,21 +402,6 @@
                                         </form>
                                     </div>
                                 </span>
-                            </div>
-                            <div id="book-edit-{{ $book->id }}" class="js-book-edit-panel" style="display:none; padding:0.85rem 1.05rem; border-bottom:1px solid #e5e7eb; background:#fafafa;">
-                                <form action="{{ route('admin.library.folders.books.update', [$folder, $book]) }}" method="POST">
-                                    @csrf
-                                    @method('PUT')
-                                    <div class="library-form-grid">
-                                        <div class="library-form-field" style="margin:0;">
-                                            <label for="book_name_edit_{{ $book->id }}">File Name</label>
-                                            <input type="text" id="book_name_edit_{{ $book->id }}" name="book_name" value="{{ $book->book_name }}" maxlength="250" required>
-                                        </div>
-                                        <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
-                                            <button type="submit" class="library-create-submit">Save</button>
-                                        </div>
-                                    </div>
-                                </form>
                             </div>
                         @endforeach
 
@@ -412,6 +414,22 @@
                 @else
                     <p class="library-empty-inline">No books uploaded yet.</p>
                 @endif            </section>
+        </div>
+    </div>
+
+    <div class="library-modal" id="bookDeleteConfirmModal" aria-hidden="true">
+        <div class="library-modal-overlay" data-book-delete-close="1"></div>
+        <div class="library-modal-dialog gsis-card-shadow" role="dialog" aria-modal="true" aria-labelledby="bookDeleteConfirmTitle" style="max-width:32rem;">
+            <div class="library-modal-header" style="align-items:flex-start;">
+                <div>
+                    <h2 id="bookDeleteConfirmTitle" class="library-modal-title" style="margin:0; font-family:var(--font-serif); color:#B91C1C;">Delete File</h2>
+                    <p id="bookDeleteConfirmText" style="margin:0.5rem 0 0; color:var(--gsis-text-muted); font-size:0.92rem;">Delete this file? This cannot be undone.</p>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1rem;">
+                <button type="button" class="library-cancel-btn" id="bookDeleteCancelBtn">Cancel</button>
+                <button type="button" class="library-primary-btn" id="bookDeleteConfirmBtn" style="background:#DC2626;">Delete</button>
+            </div>
         </div>
     </div>
 
@@ -431,54 +449,67 @@
 @section('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.js-book-edit-toggle').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            const panel = document.getElementById(btn.dataset.target);
-            if (!panel) return;
-            const isOpen = panel.style.display !== 'none';
-            panel.style.display = isOpen ? 'none' : 'block';
-            btn.innerHTML = isOpen
-                ? '<i class="ti ti-pencil"></i>'
-                : '<i class="ti ti-x"></i>';
-            btn.setAttribute('title', isOpen ? 'Rename' : 'Cancel');
-            btn.setAttribute('aria-label', isOpen ? 'Rename' : 'Cancel');
+    const updateAssignBtn = document.getElementById('update-assign');
+    document.querySelectorAll('.library-class-option input[type="checkbox"]').forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () {
+            if (updateAssignBtn) updateAssignBtn.classList.add('gradience');
         });
     });
 
-    document.querySelectorAll('input[type="file"]').forEach(input => {
-        input.addEventListener('change', function () {
-            const display = document.getElementById(
-                'selected_file_' + this.id.replace('book_file_', '')
-            );
-
-            if (display) {
-                display.textContent = this.files.length
-                    ? this.files[0].name
-                    : 'No file selected';
+    const renameInput = document.getElementById('folder_name_{{ $folder->id }}');
+    const saveBtn = document.getElementById('save-btn');
+    if (renameInput && saveBtn) {
+        renameInput.addEventListener('input', function () {
+            saveBtn.classList.add('gradience');
+        });
+    }
+    const folderRenameToggle = document.getElementById('folder-rename-toggle');
+    const folderRenameCancel = document.getElementById('folder-rename-cancel');
+    const folderRenameDisplay = document.getElementById('folder-rename-display');
+    const folderRenameForm = document.getElementById('folder-rename-form');
+    function openFolderRename() {
+        if (folderRenameDisplay) folderRenameDisplay.style.display = 'none';
+        if (folderRenameForm) folderRenameForm.style.display = 'block';
+        if (renameInput) { renameInput.focus(); renameInput.select(); }
+    }
+    function closeFolderRename() {
+        if (folderRenameForm) folderRenameForm.style.display = 'none';
+        if (folderRenameDisplay) folderRenameDisplay.style.display = 'flex';
+    }
+    if (folderRenameToggle) folderRenameToggle.addEventListener('click', openFolderRename);
+    if (folderRenameCancel) folderRenameCancel.addEventListener('click', closeFolderRename);
+    document.querySelectorAll('.js-book-edit-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const row = btn.closest('.js-book-row');
+            if (!row) return;
+            const display = row.querySelector('.js-book-name-display');
+            const form = row.querySelector('.js-book-name-edit');
+            if (!display || !form) return;
+            const isOpen = form.style.display !== 'none';
+            form.style.display = isOpen ? 'none' : 'inline-flex';
+            display.style.display = isOpen ? 'inline-flex' : 'none';
+            btn.innerHTML = isOpen ? '<i class="ti ti-pencil"></i>' : '<i class="ti ti-x"></i>';
+            if (!isOpen) {
+                const input = form.querySelector('input[name="book_name"]');
+                if (input) { input.focus(); input.select(); }
             }
         });
     });
 
-    const modal = document.getElementById('libraryUploadLoadingModal');
-    const modalText = document.getElementById('libraryUploadLoadingModalText');
-
-    const deleteModal = document.getElementById('folderDeleteLoadingModal');
-    const deleteModalText = document.getElementById('folderDeleteLoadingModalText');
-
-    function showUploadModal(text) {
-        modalText.textContent = text || 'Please wait while your file is being uploaded. Large files may take a few minutes.';
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function hideUploadModal() {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    }
-
+    document.querySelectorAll('.js-book-edit-cancel').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const row = btn.closest('.js-book-row');
+            if (!row) return;
+            const display = row.querySelector('.js-book-name-display');
+            const form = row.querySelector('.js-book-name-edit');
+            const toggle = row.querySelector('.js-book-edit-toggle');
+            if (form) form.style.display = 'none';
+            if (display) display.style.display = 'inline-flex';
+            if (toggle) toggle.innerHTML = '<i class="ti ti-pencil"></i>';
+        });
+    });
     function showDeleteModal(text) {
+        if (!deleteModal) return;
         deleteModalText.textContent = text || 'Please wait while the file is being deleted.';
         deleteModal.classList.add('is-open');
         deleteModal.setAttribute('aria-hidden', 'false');
@@ -486,20 +517,62 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function hideDeleteModal() {
+        if (!deleteModal) return;
         deleteModal.classList.remove('is-open');
         deleteModal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
     }
 
+    const bookDeleteConfirmModal = document.getElementById('bookDeleteConfirmModal');
+    const bookDeleteConfirmText = document.getElementById('bookDeleteConfirmText');
+    const bookDeleteConfirmBtn = document.getElementById('bookDeleteConfirmBtn');
+    const bookDeleteCancelBtn = document.getElementById('bookDeleteCancelBtn');
+    let pendingDeleteBookForm = null;
+
+    function openBookDeleteConfirm(form, name) {
+        pendingDeleteBookForm = form;
+        if (bookDeleteConfirmText) {
+            bookDeleteConfirmText.textContent = name
+                ? 'Delete "' + name + '"? This cannot be undone.'
+                : 'Delete this file? This cannot be undone.';
+        }
+        if (!bookDeleteConfirmModal) return;
+        bookDeleteConfirmModal.classList.add('is-open');
+        bookDeleteConfirmModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookDeleteConfirm() {
+        pendingDeleteBookForm = null;
+        if (!bookDeleteConfirmModal) return;
+        bookDeleteConfirmModal.classList.remove('is-open');
+        bookDeleteConfirmModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    if (bookDeleteCancelBtn) bookDeleteCancelBtn.addEventListener('click', closeBookDeleteConfirm);
+    if (bookDeleteConfirmModal) {
+        bookDeleteConfirmModal.querySelectorAll('[data-book-delete-close="1"]').forEach(function (el) {
+            el.addEventListener('click', closeBookDeleteConfirm);
+        });
+    }
+    if (bookDeleteConfirmBtn) {
+        bookDeleteConfirmBtn.addEventListener('click', function () {
+            if (!pendingDeleteBookForm) return;
+            const form = pendingDeleteBookForm;
+            pendingDeleteBookForm = null;
+            closeBookDeleteConfirm();
+            showDeleteModal('Please wait while the file is being deleted.');
+            form.submit();
+        });
+    }
+
     document.querySelectorAll('.js-book-delete-form').forEach(function (form) {
         form.addEventListener('submit', function (e) {
-            if (!confirm('Delete this file? This cannot be undone.')) {
-                e.preventDefault();
-                return;
-            }
-            if (deleteModal) {
-                showDeleteModal('Please wait while the file is being deleted.');
-            }
+            e.preventDefault();
+            const row = form.closest('.library-row');
+            const nameEl = row ? row.querySelector('.library-file-name') : null;
+            openBookDeleteConfirm(form, nameEl ? nameEl.textContent.trim() : '');
         });
     });
 

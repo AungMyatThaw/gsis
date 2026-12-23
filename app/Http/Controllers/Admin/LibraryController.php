@@ -133,6 +133,7 @@ class LibraryController extends Controller
         return redirect()
             ->route('admin.library.index', ['type' => $type])
             ->with('success', 'Folder and its books were deleted successfully.');
+
     }
 
     public function assignClasses(Request $request, LibraryFolder $folder): RedirectResponse

@@ -50,9 +50,7 @@
             </div>
         </div>
 
-        @if (session('success'))
-            <div class="library-alert">{{ session('success') }}</div>
-        @endif
+
         @if ($errors->libraryFolderDelete->any())
             <div class="library-alert" style="border-color:#FECACA; background:#FEF2F2; color:#B91C1C;">
                 {{ $errors->libraryFolderDelete->first() }}
