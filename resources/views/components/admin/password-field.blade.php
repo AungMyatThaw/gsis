@@ -8,7 +8,7 @@
 ])
 
 <div class="app-field password-field-wrapper">
-    <label for="{{ $id }}">Password <span class="alert-pw-text">{{ $label }}</span></label>
+    <label for="{{ $id }}">Password <span class="app-required" aria-hidden="true">*</span> <span class="alert-pw-text">{{ $label }}</span></label>
     <div class="app-password-input">
         <input type="password" id="{{ $id }}" name="{{ $name }}"
             value="{{ $errors->hasBag($bag) ? old($name) : '' }}" placeholder="{{ $placeholder }}"

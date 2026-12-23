@@ -5,6 +5,7 @@
 @section('styles')
     <link href="{{ asset('css/admin/admin-dashboard.css') }}" rel="stylesheet">
     <link href="{{ asset('css/admin/modal.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/select.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -49,25 +50,25 @@
                     <x-slot:toolbar>
                         <div class="dash-filter-form">
                             <div class="dash-filters">
-                                <select name="current_year_id" class="dash-select" data-live-filter="year"
-                                    aria-label="Filter by academic year">
-                                    <option value="">All Academic Years</option>
-                                    @foreach ($academicYears as $year)
-                                        <option value="{{ $year->id }}" @selected(request('current_year_id') == $year->id)>
-                                            {{ $year->year_name }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                                <x-select
+                                    name="current_year_id"
+                                    variant="filter"
+                                    :options="$academicYears->pluck('year_name', 'id')"
+                                    :selected="request('current_year_id')"
+                                    placeholder="All Academic Years"
+                                    aria-label="Filter by academic year"
+                                    data-live-filter="year"
+                                />
 
-                                <select name="current_class_id" class="dash-select" data-live-filter="class"
-                                    aria-label="Filter by class">
-                                    <option value="">All Classes</option>
-                                    @foreach ($classes as $class)
-                                        <option value="{{ $class->id }}" @selected(request('current_class_id') == $class->id)>
-                                            {{ $class->grade }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                                <x-select
+                                    name="current_class_id"
+                                    variant="filter"
+                                    :options="$classes->pluck('grade', 'id')"
+                                    :selected="request('current_class_id')"
+                                    placeholder="All Classes"
+                                    aria-label="Filter by class"
+                                    data-live-filter="class"
+                                />
                             </div>
                             <div class="dash-toolbar-end">
                                 <button type="button" class="dash-clear" data-filter-clear hidden>
@@ -194,36 +195,19 @@
                         <div class="yg-col yg-col--new">
                             <span class="yg-col-label">New</span>
 
-                            <div class="app-field yg-field--new">
-                                <label>Academic Year</label>
-                                <select name="academic_year_id" form="assign-form" id="bulk-new-year">
-                                    <option value="">— Keep current —</option>
-                                    @foreach ($academicYears as $year)
-                                        <option value="{{ $year->id }}">{{ $year->year_name }}</option>
-                                    @endforeach
-                                </select>
-                                @error('academic_year_id', 'bulk_assign')
-                                    <p class="app-error">{{ $message }}</p>
-                                @enderror
-                            </div>
+                            <x-select name="academic_year_id" form="assign-form" id="bulk-new-year"
+                                label="Academic Year" field-class="yg-field--new" placeholder="— Keep current —"
+                                :options="$academicYears->pluck('year_name', 'id')" bag="bulk_assign" />
 
-                            <div class="app-field yg-field--new">
-                                <label>Class / Grade</label>
-                                <select name="class_id" form="assign-form" id="bulk-new-class">
-                                    <option value="">— Keep current —</option>
-                                    @foreach ($classes as $class)
-                                        <option value="{{ $class->id }}">{{ $class->grade }}</option>
-                                    @endforeach
-                                </select>
-                                <p class="yg-warning" id="bulk-grade-warning" role="alert" hidden>
-                                    The selected students are in different classes, so the
-                                    class/grade can't be changed. You can still change the
-                                    academic year.
-                                </p>
-                                @error('class_id', 'bulk_assign')
-                                    <p class="app-error">{{ $message }}</p>
-                                @enderror
-                            </div>
+                            <x-select name="class_id" form="assign-form" id="bulk-new-class" label="Class / Grade"
+                                field-class="yg-field--new" placeholder="— Keep current —"
+                                :options="$classes->pluck('grade', 'id')" bag="bulk_assign" />
+
+                            <p class="yg-warning" id="bulk-grade-warning" role="alert" hidden>
+                                The selected students are in different classes, so the
+                                class/grade can't be changed. You can still change the
+                                academic year.
+                            </p>
                         </div>
                     </div>
 
@@ -254,4 +238,5 @@
     <script src="{{ asset('js/admin/bulk-assign.js') }}" defer></script>
     <script src="{{ asset('js/admin/table-sort.js') }}" defer></script>
     <script src="{{ asset('js/admin/table-pagination.js') }}" defer></script>
+    <script src="{{ asset('js/admin/custom-select.js') }}" defer></script>
 @endsection

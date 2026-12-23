@@ -8,7 +8,7 @@
         :maxlength="15" :digits="true" />
 
     <div class="app-field password-field-wrapper">
-        <label for="student-add-password">Password <span class="alert-pw-text">(Minimum 6 characters!)</span></label>
+        <label for="student-add-password">Password <span class="app-required" aria-hidden="true">*</span> <span class="alert-pw-text">(Minimum 6 characters!)</span></label>
         <div class="app-password-input">
             <input type="password" id="student-add-password" name="password"
                 value="{{ $errors->hasBag('add_student') ? old('password') : '' }}" placeholder="••••••••"
@@ -27,53 +27,18 @@
         :max="today()->subDay()->format('Y-m-d')" />
     {{-- <x-admin.field name="address" label="Address" id="student-add-address" bag="add_student"
         placeholder="e.g. 123 Street, City" :maxlength="500" /> --}}
-    <div class="app-field">
-        <label for="student-add-address">Township / Address</label>
-        <select name="address" id="student-add-address" class="township-searchable" required>
-            <option value="">Select township</option>
-            @if ($errors->hasBag('add_student') && old('address') && !$townships->contains(old('address')))
-                <option value="{{ old('address') }}" selected>{{ old('address') }}</option>
-            @endif
-            @foreach ($townships as $township)
-                <option value="{{ $township }}" @selected($errors->hasBag('add_student') && old('address') === $township)>
-                    {{ $township }}
-                </option>
-            @endforeach
-        </select>
-        @error('address', 'add_student')
-            <p class="app-error">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-select name="address" id="student-add-address" label="Township / Address" placeholder="Select township"
+        :options="$townships" bag="add_student" searchable required>
+        @if ($errors->hasBag('add_student') && old('address') && !$townships->contains(old('address')))
+            <option value="{{ old('address') }}" selected>{{ old('address') }}</option>
+        @endif
+    </x-select>
 
-    <div class="app-field">
-        <label>Academic Year</label>
-        <select name="academic_year_id" id="student-add-year" required>
-            <option value="">Select year</option>
-            @foreach ($academicYears as $year)
-                <option value="{{ $year->id }}" @selected($errors->hasBag('add_student') && old('academic_year_id') == $year->id)>
-                    {{ $year->year_name }}
-                </option>
-            @endforeach
-        </select>
-        @error('academic_year_id', 'add_student')
-            <p class="app-error">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-select name="academic_year_id" id="student-add-year" label="Academic Year" placeholder="Select year"
+        :options="$academicYears->pluck('year_name', 'id')" bag="add_student" required />
 
-    <div class="app-field">
-        <label>Class / Grade</label>
-        <select name="class_id" id="student-add-class" required>
-            <option value="">Select class</option>
-            @foreach ($classes as $class)
-                <option value="{{ $class->id }}" @selected($errors->hasBag('add_student') && old('class_id') == $class->id)>
-                    {{ $class->grade }}
-                </option>
-            @endforeach
-        </select>
-        @error('class_id', 'add_student')
-            <p class="app-error">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-select name="class_id" id="student-add-class" label="Class / Grade" placeholder="Select class"
+        :options="$classes->pluck('grade', 'id')" bag="add_student" required />
 </x-admin.form-modal>
 
 {{-- Edit Student (details only — no class / year) --}}
@@ -85,7 +50,7 @@
     <x-admin.field name="phone" label="Phone" id="student-edit-phone" bag="edit_student"
         placeholder="e.g. 09123456789" :maxlength="15" :digits="true" />
     <div class="app-field password-field-wrapper">
-        <label for="student-edit-password">Password <span class="alert-pw-text">(Minimum 6 characters!)</span></label>
+        <label for="student-edit-password">Password <span class="app-required" aria-hidden="true">*</span> <span class="alert-pw-text">(Minimum 6 characters!)</span></label>
         <div class="app-password-input">
             <input type="password" id="student-edit-password" name="password"
                 value="{{ $errors->hasBag('edit_student') ? old('password') : '' }}" placeholder="••••••••"
@@ -103,23 +68,12 @@
         :max="today()->subDay()->format('Y-m-d')" />
     {{-- <x-admin.field name="address" label="Address" id="student-edit-address" bag="edit_student" placeholder="e.g. Insein"
         :maxlength="500" /> --}}
-    <div class="app-field">
-        <label for="student-edit-address">Township / Address</label>
-        <select name="address" id="student-edit-address" class="township-searchable" required>
-            <option value="">Select township</option>
-            @if ($errors->hasBag('edit_student') && old('address') && !$townships->contains(old('address')))
-                <option value="{{ old('address') }}" selected>{{ old('address') }}</option>
-            @endif
-            @foreach ($townships as $township)
-                <option value="{{ $township }}" @selected($errors->hasBag('edit_student') && old('address') === $township)>
-                    {{ $township }}
-                </option>
-            @endforeach
-        </select>
-        @error('address', 'edit_student')
-            <p class="app-error">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-select name="address" id="student-edit-address" label="Township / Address" placeholder="Select township"
+        :options="$townships" bag="edit_student" searchable required>
+        @if ($errors->hasBag('edit_student') && old('address') && !$townships->contains(old('address')))
+            <option value="{{ old('address') }}" selected>{{ old('address') }}</option>
+        @endif
+    </x-select>
 
 </x-admin.form-modal>
 
@@ -159,35 +113,13 @@
         <div class="yg-col yg-col--new">
             <span class="yg-col-label">New</span>
 
-            <div class="app-field yg-field--new">
-                <label>Academic Year</label>
-                <select name="academic_year_id" id="student-yg-new-year">
-                    <option value="">— Keep current —</option>
-                    @foreach ($academicYears as $year)
-                        <option value="{{ $year->id }}" @selected($errors->hasBag('student_enrollment') && old('academic_year_id') == $year->id)>
-                            {{ $year->year_name }}
-                        </option>
-                    @endforeach
-                </select>
-                @error('academic_year_id', 'student_enrollment')
-                    <p class="app-error">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-select name="academic_year_id" id="student-yg-new-year" label="Academic Year"
+                field-class="yg-field--new" placeholder="— Keep current —" :options="$academicYears->pluck('year_name', 'id')"
+                bag="student_enrollment" />
 
-            <div class="app-field yg-field--new">
-                <label>Class / Grade</label>
-                <select name="class_id" id="student-yg-new-class">
-                    <option value="">— Keep current —</option>
-                    @foreach ($classes as $class)
-                        <option value="{{ $class->id }}" @selected($errors->hasBag('student_enrollment') && old('class_id') == $class->id)>
-                            {{ $class->grade }}
-                        </option>
-                    @endforeach
-                </select>
-                @error('class_id', 'student_enrollment')
-                    <p class="app-error">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-select name="class_id" id="student-yg-new-class" label="Class / Grade" field-class="yg-field--new"
+                placeholder="— Keep current —" :options="$classes->pluck('grade', 'id')"
+                bag="student_enrollment" />
         </div>
     </div>
 </x-admin.form-modal>

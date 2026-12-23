@@ -183,6 +183,9 @@ function updateBulkAssignModal() {
         const id = parseInt(option.value, 10);
         option.disabled = mixedClasses || (currentId > 0 && id < currentId);
     });
+
+    // Let the custom dropdown refresh its label and disabled options
+    newClassSelect.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
 // Before the modal opens, fill current values from selection

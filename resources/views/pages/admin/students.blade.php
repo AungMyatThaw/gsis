@@ -5,7 +5,8 @@
 @section('styles')
     <link href="{{ asset('css/admin/admin-dashboard.css') }}" rel="stylesheet">
     <link href="{{ asset('css/admin/modal.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/admin/township-dropdown.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/select.css') }}" rel="stylesheet">
+
 @endsection
 
 @section('content')
@@ -51,7 +52,7 @@
 
                         {{-- Left: filters --}}
                         <div class="dash-filters">
-                            <select name="academic_year_id" class="dash-select" data-live-filter="year"
+                            {{-- <select name="academic_year_id" class="dash-select" data-live-filter="year"
                                 aria-label="Filter by academic year">
                                 <option value="">All Academic Years</option>
                                 @foreach ($academicYears as $year)
@@ -59,9 +60,9 @@
                                         {{ $year->year_name }}
                                     </option>
                                 @endforeach
-                            </select>
+                            </select> --}}
 
-                            <select name="class_id" class="dash-select" data-live-filter="class"
+                            {{-- <select name="class_id" class="dash-select" data-live-filter="class"
                                 aria-label="Filter by class">
                                 <option value="">All Classes</option>
                                 @foreach ($classes as $class)
@@ -69,7 +70,14 @@
                                         {{ $class->grade }}
                                     </option>
                                 @endforeach
-                            </select>
+                            </select> --}}
+
+                            <x-select name="academic_year_id" variant="filter" :options="$academicYears->pluck('year_name', 'id')" :selected="request('academic_year_id')"
+                                placeholder="All Academic Years" aria-label="Filter by academic year"
+                                data-live-filter="year" />
+
+                            <x-select name="class_id" variant="filter" :options="$classes->pluck('grade', 'id')" :selected="request('class_id')"
+                                placeholder="All Classes" aria-label="Filter by class" data-live-filter="class" />
                         </div>
 
                         {{-- Middle: search --}}
@@ -245,5 +253,5 @@
     <script src="{{ asset('js/admin/auto-submit.js') }}" defer></script>
     <script src="{{ asset('js/admin/table-sort.js') }}" defer></script>
     <script src="{{ asset('js/admin/table-pagination.js') }}" defer></script>
-    <script src="{{ asset('js/admin/township-dropdown.js') }}" defer></script>
+    <script src="{{ asset('js/admin/custom-select.js') }}" defer></script>
 @endsection

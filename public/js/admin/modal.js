@@ -69,6 +69,11 @@ document.querySelectorAll("[data-modal-open]").forEach(function (button) {
                 field.value =
                     value === null || value === undefined ? "" : value;
 
+                // Custom dropdown component reads from the native select
+                if (field.tagName === "SELECT") {
+                    field.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+
                 // TomSelect-enhanced selects (e.g. township) keep their own
                 // state, so sync them too or they show the previous value.
                 if (field.tomselect) {

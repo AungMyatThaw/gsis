@@ -70,6 +70,8 @@ if (clearBtn) {
     clearBtn.addEventListener("click", function () {
         controls.forEach(function (control) {
             control.value = "";
+            // Let custom dropdown components refresh their visible label
+            control.dispatchEvent(new Event("change", { bubbles: true }));
         });
         applyFilter();
     });

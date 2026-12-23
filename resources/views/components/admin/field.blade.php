@@ -1,7 +1,7 @@
 @props(['name', 'label', 'id', 'bag', 'type' => 'text', 'placeholder' => '', 'maxlength' => 255, 'digits' => false, 'max' => null])
 
 <div class="app-field">
-    <label for="{{ $id }}">{{ $label }}</label>
+    <label for="{{ $id }}">{{ $label }} <span class="app-required" aria-hidden="true">*</span></label>
     <input type="{{ $digits ? 'tel' : $type }}" id="{{ $id }}" name="{{ $name }}"
         value="{{ $type !== 'password' && $errors->hasBag($bag) ? old($name) : '' }}" placeholder="{{ $placeholder }}"
         maxlength="{{ $maxlength }}"

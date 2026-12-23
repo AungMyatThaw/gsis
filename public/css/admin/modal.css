@@ -60,6 +60,12 @@ body:has(dialog[open]) {
     color: var(--gsis-primary);
 }
 
+.app-required {
+    margin-left: 0.1rem;
+    color: var(--gsis-accent);
+    font-weight: 700;
+}
+
 .app-field input,
 .app-field textarea {
     width: 100%;
@@ -327,11 +333,13 @@ body:has(dialog[open]) {
     color: var(--gsis-accent);
 }
 
-.yg-col .app-field {
+.yg-col .app-field,
+.yg-col .gsis-field {
     gap: 0.3rem;
 }
 
-.yg-col .app-field label {
+.yg-col .app-field label,
+.yg-col .gsis-field-label {
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -357,47 +365,21 @@ body:has(dialog[open]) {
     overflow-wrap: anywhere;
 }
 
-/* Only the NEW year/grade dropdowns get a border */
-.yg-field--new select {
-    width: 100%;
-    padding: 0.65rem 2.2rem 0.65rem 0.8rem;
-    border: 1px solid var(--gsis-border);
+/* Compact NEW year/grade dropdowns */
+.yg-field--new .gsis-dropdown-trigger {
+    height: 2.5rem;
+    padding: 0 2.2rem 0 0.8rem;
     border-radius: 0.7rem;
-    background-color: #ffffff;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.8rem center;
-    background-size: 0.7rem;
-    appearance: none;
-    -webkit-appearance: none;
-    font-family: var(--font-sans);
     font-size: 0.935rem;
-    color: var(--gsis-text);
-    cursor: pointer;
-    transition:
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
 }
 
-.yg-field--new select:hover {
-    border-color: #cbd5e1;
+.yg-field--new .gsis-dropdown-trigger .gsis-select-chevron {
+    right: 0.75rem;
 }
 
-.yg-field--new select:focus {
-    outline: none;
-    border-color: var(--gsis-accent);
-    box-shadow: 0 0 0 3px rgba(232, 93, 69, 0.15);
-}
-
-.yg-col .app-error {
+.yg-col .app-error,
+.yg-col .gsis-field-error {
     font-size: 0.78rem;
-}
-
-.yg-field--new select:disabled {
-    background-color: #f1f5f9;
-    color: var(--gsis-text-muted);
-    opacity: 0.75;
-    cursor: not-allowed;
 }
 
 .yg-warning {
