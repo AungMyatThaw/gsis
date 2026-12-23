@@ -57,73 +57,49 @@
             <h1 class="library-title">{{ $folder->folder_name }}</h1>
             <p class="library-subtitle">Verified as {{ $studentName }}. You can read assigned books below.</p>
         </header>
-
-        <div id="library-table" class="library-list gsis-card-shadow">
-            @if ($books->isNotEmpty())
-                <div class="library-row library-row-head library-row--5cols" aria-hidden="true">
-                    <span class="library-col-no">No.</span>
-                    <span class="library-col-name">
-                        <x-sort-link label="File name" sort-key="book_name" :sort="$sort" :direction="$direction" :href-base="route('library.books', $folder)" />
-                    </span>
-                    <span class="library-col-type">File Type</span>
-                    <span class="library-col-size">Size</span>
-                    <span class="library-col-date">
-                        <x-sort-link label="Created" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('library.books', $folder)" />
-                    </span>
-                </div>
-            @endif
-
-            @forelse ($books as $book)
-                @php
-                    $ext = strtolower((string) ($book->file_type ?: pathinfo((string) $book->book_path, PATHINFO_EXTENSION)));
-                    $icon = match ($ext) {
-                        'pdf' => 'ti-file-type-pdf',
-                        'doc', 'docx' => 'ti-file-type-docx',
-                        'ppt', 'pptx' => 'ti-file-type-ppt',
-                        'xls', 'xlsx', 'csv' => 'ti-file-type-xls',
-                        'jpg', 'jpeg', 'png', 'gif', 'webp' => 'ti-photo',
-                        'txt' => 'ti-file-text',
-                        default => 'ti-file',
-                    };
-                    $actionLabel = $ext === 'pdf' ? 'Read Book' : (in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true) ? 'View Image' : 'Open File');
-
-                    $fileTypeLabel = match ($ext) {
-                        'pdf' => 'PDF Document',
-                        'doc' => 'Word Document',
-                        'docx' => 'Word Document',
-                        'xls' => 'Excel Spreadsheet',
-                        'xlsx' => 'Excel Spreadsheet',
-                        'ppt' => 'Powerpoint Presentation',
-                        'pptx' => 'Powerpoint Presentation',
-                        'jpg', 'jpeg', 'png', 'gif', 'webp' => 'Image',
-                        'txt' => 'Text File',
-                        'csv' => 'CSV File',
-                        default => strtoupper($ext ?: '-'), 
-                    };
-                @endphp
-                <a class="library-row library-row--5cols library-row-link" href="{{ route('library.reader', [$folder, $book]) }}" aria-label="{{ $actionLabel }} {{ $book->book_name }}">
-                    <span class="library-col-no">{{ ($books->firstItem() ?? 0) + $loop->index }}</span>
-                    <span class="library-col-name">
-                        <i class="ti {{ $icon }}" aria-hidden="true"></i>
-                        <x-tooltip :text="$book->book_name" position="top" style="display:inline-block; min-width:0; max-width:100%;"><span class="library-file-name">{{ $book->book_name }}</span></x-tooltip>
-                    </span>
-                    <span class="library-col-type">{{ $fileTypeLabel }}</span>
-                    <span class="library-col-size">{{ $formatSize($book->file_size ?? null) }}</span>
-                    <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
-                </a>
-            @empty
-                <div class="library-empty">
-                    <h2>No books in this folder</h2>
-                    <p>Please check back later.</p>
-                </div>
-            @endforelse
-
-            @if ($books->hasPages())
-                <div class="library-pagination">
-                    {{ $books->links() }}
-                </div>
-            @endif
-        </div>
+        @include('pages.partials.library-books-table')
     </div>
 </main>
+@endsection
+@section('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    async function swapLibraryTable(url, push) {
+        const table = document.getElementById('library-table');
+        if (!table) return;
+        table.style.opacity = '0.6';
+        try {
+            const res = await fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' },
+                credentials: 'same-origin'
+            });
+            if (!res.ok) throw new Error('Request failed');
+            const html = await res.text();
+            const wrap = document.createElement('div');
+            wrap.innerHTML = html.trim();
+            const next = wrap.querySelector('#library-table') || wrap.firstElementChild;
+            if (!next) throw new Error('Invalid response');
+            table.replaceWith(next);
+            if (push) window.history.pushState({ libraryTable: true }, '', url);
+        } catch (e) {
+            window.location.href = url;
+        } finally {
+            const t = document.getElementById('library-table');
+            if (t) t.style.opacity = '';
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        const link = e.target.closest('#library-table .library-sort-link, #library-table .library-pagination a');
+        if (!link) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        swapLibraryTable(link.href, true);
+    });
+
+    window.addEventListener('popstate', function () {
+        swapLibraryTable(window.location.href, false);
+    });
+});
+</script>
 @endsection

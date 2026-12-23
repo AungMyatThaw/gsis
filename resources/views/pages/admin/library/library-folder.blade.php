@@ -331,90 +331,8 @@
                         {{ $errors->libraryBookUpdate->first() }}
                     </div>
                 @endif
-                @if ($books->isNotEmpty())
-                    <div id="library-table" class="library-list gsis-card-shadow" style="max-width:none;">
-                        <div class="library-row library-row-head library-row--5cols" aria-hidden="true">
-                            <span class="library-col-no">No.</span>
-                            <span class="library-col-name">
-                                <x-sort-link label="Book Name" sort-key="book_name" :sort="$sort" :direction="$direction" :href-base="route('admin.library.folders.show', $folder)" />
-                            </span>
-                            <span class="library-col-type">File Type</span>
-                            <span class="library-col-size">File Size</span>
-                            <span class="library-col-date">
-                                <x-sort-link label="Created At" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('admin.library.folders.show', $folder)" />
-                            </span>
-                            <span class="library-col-action">Action</span>
-                        </div>
-
-                        @foreach ($books as $book)
-                            @php
-                                $ext = strtolower((string) ($book->file_type ?: pathinfo((string) $book->book_path, PATHINFO_EXTENSION)));
-                                $icon = match ($ext) {
-                                    'pdf' => 'ti-file-type-pdf',
-                                    'doc', 'docx' => 'ti-file-type-docx',
-                                    'ppt', 'pptx' => 'ti-file-type-ppt',
-                                    'xls', 'xlsx', 'csv' => 'ti-file-type-xls',
-                                    'jpg', 'jpeg', 'png', 'gif', 'webp' => 'ti-photo',
-                                    'txt' => 'ti-file-text',
-                                    default => 'ti-file',
-                                };
-
-                                $fileTypeLabel = match ($ext) {
-                                    'pdf' => 'PDF Document',
-                                    'doc' => 'Word Document',
-                                    'docx' => 'Word Document',
-                                    'xls' => 'Excel Spreadsheet',
-                                    'xlsx' => 'Excel Spreadsheet',
-                                    'ppt' => 'Powerpoint Presentation',
-                                    'pptx' => 'Powerpoint Presentation',
-                                    'jpg', 'jpeg', 'png', 'gif', 'webp' => 'Image',
-                                    'txt' => 'Text File',
-                                    'csv' => 'CSV File',
-                                    default => strtoupper($ext ?: '-'), 
-                                };
-                            @endphp
-                            <div class="library-row library-row--5cols js-book-row">
-                                <span class="library-col-no">{{ ($books->firstItem() ?? 0) + $loop->index }}</span>
-                                <span class="library-col-name">
-                                    <i class="ti {{ $icon }}" aria-hidden="true"></i>
-                                    <span class="js-book-name-display" style="display:inline-flex; min-width:0; max-width:100%;">
-                                        <x-tooltip :text="$book->book_name" position="top" style="display:inline-block; min-width:0; max-width:100%;"><span class="library-file-name font-medium">{{ $book->book_name }}</span></x-tooltip>
-                                    </span>
-                                    <form class="js-book-name-edit" action="{{ route('admin.library.folders.books.update', [$folder, $book]) }}" method="POST" style="display:none; align-items:center; gap:0.5rem; flex:1; min-width:0; margin:0;">
-                                        @csrf
-                                        @method('PUT')
-                                        <input type="text" name="book_name" value="{{ $book->book_name }}" maxlength="250" required style="flex:1; min-width:0; padding:0.15rem 0.35rem; border:1px solid var(--gsis-border); border-radius:0.5rem; font:inherit; color:var(--gsis-text);">
-                                        <button type="submit" class="library-action-btn" style="padding:0.45rem 0.85rem; font-size:0.75rem; white-space:nowrap;">Save</button>
-                                        <button type="button" class="library-action-btn js-book-edit-cancel" style="padding:0.45rem 0.85rem; font-size:0.75rem; white-space:nowrap;">Cancel</button>
-                                    </form>
-                                </span>
-                                <span class="library-col-size whitespace-nowrap">
-                                    {{ $fileTypeLabel }}
-                                </span>
-                                <span class="library-col-size">{{ $formatSize($book->file_size ?? null) }}</span>
-                                <span class="library-col-date">{{ optional($book->created_at)->format('M d, Y') ?? '-' }}</span>
-                                <span class="library-col-action">
-                                    <div style="display:flex; gap:0.5rem; align-items:center; justify-content:center; flex-wrap:wrap;">
-                                        <button type="button" class="library-action-btn js-book-edit-toggle" style="padding:0.45rem 0.85rem; font-size:0.82rem;"><i class="ti ti-pencil"></i></button>
-                                        <form action="{{ route('admin.library.folders.books.destroy', [$folder, $book]) }}" method="POST" class="js-book-delete-form" style="margin:0;">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="library-action-btn library-delete-btn" style="padding:0.45rem 0.85rem; font-size:0.82rem; border-color:#FCA5A5; color:#DC2626;"><i class="ti ti-trash"></i></button>
-                                        </form>
-                                    </div>
-                                </span>
-                            </div>
-                        @endforeach
-
-                        @if ($books->hasPages())
-                            <div class="library-pagination">
-                                {{ $books->links() }}
-                            </div>
-                        @endif
-                    </div>
-                @else
-                    <p class="library-empty-inline">No books uploaded yet.</p>
-                @endif            </section>
+                @include('pages.admin.library.partials.books-table')
+            </section>
         </div>
     </div>
 
@@ -479,39 +397,56 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if (folderRenameToggle) folderRenameToggle.addEventListener('click', openFolderRename);
     if (folderRenameCancel) folderRenameCancel.addEventListener('click', closeFolderRename);
-    document.querySelectorAll('.js-book-edit-toggle').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            const row = btn.closest('.js-book-row');
-            if (!row) return;
-            const display = row.querySelector('.js-book-name-display');
-            const form = row.querySelector('.js-book-name-edit');
-            if (!display || !form) return;
-            const isOpen = form.style.display !== 'none';
-            form.style.display = isOpen ? 'none' : 'inline-flex';
-            display.style.display = isOpen ? 'inline-flex' : 'none';
-            btn.innerHTML = isOpen ? '<i class="ti ti-pencil"></i>' : '<i class="ti ti-x"></i>';
-            if (!isOpen) {
-                const input = form.querySelector('input[name="book_name"]');
-                if (input) { input.focus(); input.select(); }
-            }
-        });
-    });
+    function setBookRowEditMode(row, editing) {
+        const display = row.querySelector('.js-book-name-display');
+        const form = row.querySelector('.js-book-name-edit');
+        const toggle = row.querySelector('.js-book-edit-toggle');
+        const deleteBtn = row.querySelector('.js-book-delete-btn');
+        if (display) display.style.display = editing ? 'none' : 'inline-flex';
+        if (form) form.style.display = editing ? 'inline-flex' : 'none';
+        if (toggle) toggle.innerHTML = editing ? '<i class="ti ti-check"></i>' : '<i class="ti ti-pencil"></i>';
+        if (deleteBtn) {
+            deleteBtn.innerHTML = editing ? '<i class="ti ti-x"></i>' : '<i class="ti ti-trash"></i>';
+            deleteBtn.classList.toggle('is-cancel-edit', editing);
+        }
+        if (editing && form) {
+            const input = form.querySelector('input[name="book_name"]');
+            if (input) { input.focus(); input.select(); }
+        }
+    }
 
-    document.querySelectorAll('.js-book-edit-cancel').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            const row = btn.closest('.js-book-row');
+    document.addEventListener('click', function (e) {
+        const toggle = e.target.closest('.js-book-edit-toggle');
+        if (toggle) {
+            const row = toggle.closest('.js-book-row');
             if (!row) return;
-            const display = row.querySelector('.js-book-name-display');
             const form = row.querySelector('.js-book-name-edit');
-            const toggle = row.querySelector('.js-book-edit-toggle');
-            if (form) form.style.display = 'none';
-            if (display) display.style.display = 'inline-flex';
-            if (toggle) toggle.innerHTML = '<i class="ti ti-pencil"></i>';
-        });
+            if (!form) return;
+            const isEditing = form.style.display !== 'none';
+            if (isEditing) {
+                if (typeof form.requestSubmit === 'function') form.requestSubmit();
+                else form.submit();
+                return;
+            }
+            setBookRowEditMode(row, true);
+            return;
+        }
+
+        const deleteBtn = e.target.closest('.js-book-delete-btn');
+        if (deleteBtn) {
+            const row = deleteBtn.closest('.js-book-row');
+            if (!row) return;
+            const form = row.querySelector('.js-book-name-edit');
+            const isEditing = form && form.style.display !== 'none';
+            if (isEditing) {
+                e.preventDefault();
+                setBookRowEditMode(row, false);
+            }
+        }
     });
     function showDeleteModal(text) {
         if (!deleteModal) return;
-        deleteModalText.textContent = text || 'Please wait while the file is being deleted.';
+        if (deleteModalText) deleteModalText.textContent = text || 'Please wait while the file is being deleted.';
         deleteModal.classList.add('is-open');
         deleteModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
@@ -568,13 +503,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    document.querySelectorAll('.js-book-delete-form').forEach(function (form) {
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            const row = form.closest('.library-row');
-            const nameEl = row ? row.querySelector('.library-file-name') : null;
-            openBookDeleteConfirm(form, nameEl ? nameEl.textContent.trim() : '');
-        });
+        document.addEventListener('submit', function (e) {
+        const form = e.target.closest('.js-book-delete-form');
+        if (!form) return;
+        e.preventDefault();
+        const row = form.closest('.library-row');
+        const nameEl = row ? row.querySelector('.library-file-name') : null;
+        openBookDeleteConfirm(form, nameEl ? nameEl.textContent.trim() : '');
     });
 
     document.querySelectorAll('.library-chunk-upload-form').forEach(function (form) {
@@ -594,7 +529,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!file || !bookName) return;
 
             const extension = (file.name.split('.').pop() || '').toLowerCase();
-            const blockedExtensions = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'phps', 'cgi', 'pl', 'asp', 'aspx', 'jsp', 'exe', 'sh', 'bat', 'cmd', 'com'];
+            const blockedExtensions = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'phps', 'cgi', 'pl', 'asp', 'aspx', 'jsp', 'exe', 'sh', 'bat', 'cmd', 'com', 'xls', 'xlsx', 'xlsm', 'xlsb', 'csv'];
 
             if (!extension || blockedExtensions.includes(extension)) {
                 statusEl.style.display = 'block';
@@ -665,6 +600,42 @@ document.addEventListener('DOMContentLoaded', function () {
                 statusEl.textContent = err.message || 'Large upload failed. Please try again.';
             }
         });
+    });
+    async function swapLibraryTable(url, push) {
+        const table = document.getElementById('library-table');
+        if (!table) return;
+        table.style.opacity = '0.6';
+        try {
+            const res = await fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' },
+                credentials: 'same-origin'
+            });
+            if (!res.ok) throw new Error('Request failed');
+            const html = await res.text();
+            const wrap = document.createElement('div');
+            wrap.innerHTML = html.trim();
+            const next = wrap.querySelector('#library-table') || wrap.firstElementChild;
+            if (!next) throw new Error('Invalid response');
+            table.replaceWith(next);
+            if (push) window.history.pushState({ libraryTable: true }, '', url);
+        } catch (e) {
+            window.location.href = url;
+        } finally {
+            const t = document.getElementById('library-table');
+            if (t) t.style.opacity = '';
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        const link = e.target.closest('#library-table .library-sort-link, #library-table .library-pagination a');
+        if (!link) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        swapLibraryTable(link.href, true);
+    });
+
+    window.addEventListener('popstate', function () {
+        swapLibraryTable(window.location.href, false);
     });
 });
 </script>

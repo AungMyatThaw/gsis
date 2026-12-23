@@ -57,60 +57,7 @@
             </div>
         @endif
 
-        <div id="library-table" class="library-list gsis-card-shadow" style="margin-top:1.25rem;">
-            @if ($folders->isNotEmpty())
-                <div class="library-row library-row-head library-row--5cols" aria-hidden="true">
-                    <span class="library-col-no">No.</span>
-                    <span class="library-col-name">
-                        <x-sort-link label="Folder" sort-key="folder_name" :sort="$sort" :direction="$direction" :href-base="route('admin.library.index', ['type' => $activeType ?? 'advanced'])" />
-                    </span>
-                    <span class="library-col-size">Books</span>
-                    <span class="library-col-size">Classes</span>
-                    <span class="library-col-date">
-                        <x-sort-link label="Created" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="route('admin.library.index', ['type' => $activeType ?? 'advanced'])" />
-                    </span>
-                    <span class="library-col-action"></span>
-                </div>
-            @endif
-
-            @forelse ($folders as $folder)
-                <div class="library-row library-row--5cols">
-                    <span class="library-col-no">{{ ($folders->firstItem() ?? 0) + $loop->index }}</span>
-                    <span class="library-col-name">
-                        <i class="ti ti-folder" aria-hidden="true"></i>
-                        <x-tooltip :text="$folder->folder_name" position="top" style="display:inline-block; min-width:0; max-width:100%;">
-                            <span class="library-file-name">{{ $folder->folder_name }}</span>
-                        </x-tooltip>
-                    </span>
-                    <span class="library-col-size">{{ $folder->books_count }} {{ \Illuminate\Support\Str::plural('book', $folder->books_count) }}</span>
-                    <span class="library-col-size">{{ $folder->classes_count }} {{ \Illuminate\Support\Str::plural('class', $folder->classes_count) }}</span>
-                    <span class="library-col-date">{{ optional($folder->created_at)->format('M d, Y') ?? '-' }}</span>
-                    <span class="library-col-action">
-                        <div style="display:flex; gap:0.5rem; justify-content:center; align-items:center; flex-wrap:wrap;">
-                            <a class="library-action-btn" href="{{ route('admin.library.folders.show', $folder) }}" style="text-decoration:none;" title="Manage"><i class="ti ti-settings"></i></a>
-                            <button
-                                type="button"
-                                class="library-action-btn library-action-btn--danger js-folder-delete-btn"
-                                data-folder-name="{{ $folder->folder_name }}"
-                                data-delete-url="{{ route('admin.library.folders.destroy', $folder) }}"
-                                title="Delete folder"
-                            ><i class="ti ti-trash"></i></button>
-                        </div>
-                    </span>
-                </div>
-            @empty
-                <div class="library-empty">
-                    <h2>No folders yet</h2>
-                    <p>Create your first library folder to get started.</p>
-                </div>
-            @endforelse
-
-            @if ($folders->hasPages())
-                <div class="library-pagination">
-                    {{ $folders->links() }}
-                </div>
-            @endif
-        </div>
+        @include('pages.admin.library.partials.folders-table')
     </div>
 
     <x-loading-modal id="folderDeleteLoadingModal" title="Deleting Folder" text="Please wait while the folder and its books are being deleted." />
@@ -180,10 +127,10 @@ document.addEventListener('DOMContentLoaded', function () {
         document.body.style.overflow = '';
     }
 
-    document.querySelectorAll('.js-folder-delete-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            openModal(btn.dataset.folderName, btn.dataset.deleteUrl);
-        });
+    document.addEventListener('click', function (e) {
+        const btn = e.target.closest('.js-folder-delete-btn');
+        if (!btn) return;
+        openModal(btn.dataset.folderName, btn.dataset.deleteUrl);
     });
 
     input.addEventListener('input', function () {
@@ -214,6 +161,43 @@ document.addEventListener('DOMContentLoaded', function () {
     closeBtn.addEventListener('click', closeModal);
     cancelBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+    async function swapLibraryTable(url, push) {
+        const table = document.getElementById('library-table');
+        if (!table) return;
+        table.style.opacity = '0.6';
+        try {
+            const res = await fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' },
+                credentials: 'same-origin'
+            });
+            if (!res.ok) throw new Error('Request failed');
+            const html = await res.text();
+            const wrap = document.createElement('div');
+            wrap.innerHTML = html.trim();
+            const next = wrap.querySelector('#library-table') || wrap.firstElementChild;
+            if (!next) throw new Error('Invalid response');
+            table.replaceWith(next);
+            if (push) window.history.pushState({ libraryTable: true }, '', url);
+        } catch (e) {
+            window.location.href = url;
+        } finally {
+            const t = document.getElementById('library-table');
+            if (t) t.style.opacity = '';
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        const link = e.target.closest('#library-table .library-sort-link, #library-table .library-pagination a');
+        if (!link) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        swapLibraryTable(link.href, true);
+    });
+
+    window.addEventListener('popstate', function () {
+        swapLibraryTable(window.location.href, false);
+    });
 });
 </script>
 @endsection

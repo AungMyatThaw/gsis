@@ -35,12 +35,18 @@ class LibraryController extends Controller
             ->paginate(5)
             ->withQueryString()->fragment('library-table');
 
-        return view('pages.admin.library.library', [
+        $viewData = [
             'folders' => $folders,
             'sort' => $sort,
             'direction' => $direction,
             'activeType' => $type,
-        ]);
+        ];
+
+        if ($request->ajax()) {
+            return view('pages.admin.library.partials.folders-table', $viewData);
+        }
+
+        return view('pages.admin.library.library', $viewData);
     }
 
     public function createFolder(): View
@@ -77,13 +83,19 @@ class LibraryController extends Controller
             ->paginate(5)
             ->withQueryString()->fragment('library-table');
 
-        return view('pages.admin.library.library-folder', [
+        $viewData = [
             'folder' => $folder,
             'classes' => $classes,
             'books' => $books,
             'sort' => $sort,
             'direction' => $direction,
-        ]);
+        ];
+
+        if ($request->ajax()) {
+            return view('pages.admin.library.partials.books-table', $viewData);
+        }
+
+        return view('pages.admin.library.library-folder', $viewData);
     }
 
     public function updateFolder(Request $request, LibraryFolder $folder): RedirectResponse
@@ -234,7 +246,7 @@ class LibraryController extends Controller
 
         $file = $request->file('book');
         $extension = strtolower((string) ($file->getClientOriginalExtension() ?: $file->guessExtension() ?: 'bin'));
-        $blockedExtensions = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'phps', 'cgi', 'pl', 'asp', 'aspx', 'jsp'];
+        $blockedExtensions = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'phps', 'cgi', 'pl', 'asp', 'aspx', 'jsp', 'xls', 'xlsx', 'xlsm', 'xlsb', 'csv'];
 
         if (in_array($extension, $blockedExtensions, true)) {
             throw ValidationException::withMessages([
@@ -321,7 +333,7 @@ class LibraryController extends Controller
 
         $originalName = (string) $validated['original_name'];
         $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-        $blockedExtensions = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'phps', 'cgi', 'pl', 'asp', 'aspx', 'jsp', 'exe', 'sh', 'bat', 'cmd', 'com'];
+        $blockedExtensions = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'phps', 'cgi', 'pl', 'asp', 'aspx', 'jsp', 'exe', 'sh', 'bat', 'cmd', 'com', 'xls', 'xlsx', 'xlsm', 'xlsb', 'csv'];
 
         if ($extension === '' || in_array($extension, $blockedExtensions, true)) {
             $this->cleanupChunkDir($tempDir);

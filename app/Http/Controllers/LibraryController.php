@@ -30,13 +30,19 @@ class LibraryController extends Controller
             ->withQueryString()
             ->fragment('library-table');
 
-        return view('pages.library', [
+        $viewData = [
             'folders' => $folders,
             'sort' => $sort,
             'direction' => $direction,
             'activeType' => LibraryFolder::TYPE_FREE,
             'advancedStudent' => null,
-        ]);
+        ];
+
+        if ($request->ajax()) {
+            return view('pages.partials.library-folders-table', $viewData);
+        }
+
+        return view('pages.library', $viewData);
     }
 
     public function advanced(Request $request): View
@@ -68,13 +74,19 @@ class LibraryController extends Controller
             }
         }
 
-        return view('pages.library', [
+        $viewData = [
             'folders' => $folders,
             'sort' => $sort,
             'direction' => $direction,
             'activeType' => LibraryFolder::TYPE_ADVANCED,
             'advancedStudent' => $studentName,
-        ]);
+        ];
+
+        if ($request->ajax()) {
+            return view('pages.partials.library-folders-table', $viewData);
+        }
+
+        return view('pages.library', $viewData);
     }
 
     public function advancedAccess(Request $request): JsonResponse
@@ -136,14 +148,20 @@ class LibraryController extends Controller
             ? 'Guest'
             : (string) ($this->advancedAccessData($request)['student_name'] ?? 'Student');
 
-        return view('pages.library-books', [
+        $viewData = [
             'folder' => $folder,
             'books' => $books,
             'studentName' => $studentName,
             'sort' => $sort,
             'direction' => $direction,
             'activeType' => $folder->access_type,
-        ]);
+        ];
+
+        if ($request->ajax()) {
+            return view('pages.partials.library-books-table', $viewData);
+        }
+
+        return view('pages.library-books', $viewData);
     }
 
     public function reader(Request $request, LibraryFolder $folder, LibraryBook $book): View|RedirectResponse

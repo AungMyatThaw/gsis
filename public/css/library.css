@@ -19,7 +19,6 @@
 /* Header */
 .library-header {
     text-align: left;
-    max-width: 680px;
     margin: 0 0 3.25rem;
 }
 
@@ -755,7 +754,10 @@
 .library-col-no { width: 56px; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
 .library-col-name { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
 .library-col-name i { font-size: 1.4rem; color: #dc2626; flex-shrink: 0; }
-.library-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.library-col-name .js-book-name-display,
+.library-col-name .tooltip { min-width: 0; max-width: 100%; }
+.library-col-name .tooltip { display: block !important; }
+.library-file-name { display: block; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .library-col-size { white-space: nowrap; }
 .library-col-action { text-align: center; }
 
@@ -793,6 +795,16 @@
 
 #library-table { scroll-margin-top: 1rem; }
 
+/* Wider wrapping tooltip for long folder/book names */
+.tooltip[data-tip]:before {
+    max-width: 32rem;
+    width: max-content;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
 .library-empty { padding: 2rem; text-align: center; }
 
 /* Prevent grid/flex children from causing horizontal overflow */
@@ -808,7 +820,7 @@
 .library-form-field { min-width: 0; }
 .library-form-field input,
 .library-form-field select,
-.library-form-field textarea { max-width: 100%; }
+.library-form-field textarea { max-width: 100%; 
     font-weight: 400;
 } */
 

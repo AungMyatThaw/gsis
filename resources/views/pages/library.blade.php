@@ -114,43 +114,7 @@
                 </div>
             @endif
 
-            <div id="library-table" class="library-list gsis-card-shadow">
-                @if ($folders->isNotEmpty())
-                    <div class="library-row library-row-head library-row--clickable-cols" aria-hidden="true">
-                        <span class="library-col-no">No.</span>
-                        <span class="library-col-name">
-                            <x-sort-link label="Folder" sort-key="folder_name" :sort="$sort" :direction="$direction" :href-base="$activeType === 'advanced' ? route('library.advanced') : route('library.index')" />
-                        </span>
-                        <span class="library-col-size">Books</span>
-                        <span class="library-col-date">
-                            <x-sort-link label="Created" sort-key="created_at" :sort="$sort" :direction="$direction" :href-base="$activeType === 'advanced' ? route('library.advanced') : route('library.index')" />
-                        </span>
-                    </div>
-                @endif
-
-                @forelse ($folders as $folder)
-                    <a class="library-row library-row--clickable-cols library-row-link" href="{{ route('library.books', $folder) }}" aria-label="Open folder {{ $folder->folder_name }}">
-                        <span class="library-col-no">{{ ($folders->firstItem() ?? 0) + $loop->index }}</span>
-                        <span class="library-col-name">
-                            <i class="ti ti-folder" aria-hidden="true"></i>
-                            <x-tooltip :text="$folder->folder_name" position="top" style="display:inline-block; min-width:0; max-width:100%;"><span class="library-file-name">{{ $folder->folder_name }}</span></x-tooltip>
-                        </span>
-                        <span class="library-col-size">{{ $folder->books_count }} {{ \Illuminate\Support\Str::plural('book', $folder->books_count) }}</span>
-                        <span class="library-col-date">{{ optional($folder->created_at)->format('M d, Y') ?? '-' }}</span>
-                    </a>
-                @empty
-                    <div class="library-empty">
-                        <h2>{{ $activeType === 'advanced' ? 'No advanced folders assigned' : 'No free resource folders' }}</h2>
-                        <p>{{ $activeType === 'advanced' ? 'There are no advanced folders assigned to this account yet.' : 'Free resources will appear here.' }}</p>
-                    </div>
-                @endforelse
-
-                @if ($folders->hasPages())
-                    <div class="library-pagination">
-                        {{ $folders->links() }}
-                    </div>
-                @endif
-            </div>
+            @include('pages.partials.library-folders-table')
         @endif
     </div>
 </main>
@@ -184,4 +148,44 @@ document.getElementById('libraryAdvancedAccessForm').addEventListener('submit', 
 });
 </script>
 @endif
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    async function swapLibraryTable(url, push) {
+        const table = document.getElementById('library-table');
+        if (!table) return;
+        table.style.opacity = '0.6';
+        try {
+            const res = await fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' },
+                credentials: 'same-origin'
+            });
+            if (!res.ok) throw new Error('Request failed');
+            const html = await res.text();
+            const wrap = document.createElement('div');
+            wrap.innerHTML = html.trim();
+            const next = wrap.querySelector('#library-table') || wrap.firstElementChild;
+            if (!next) throw new Error('Invalid response');
+            table.replaceWith(next);
+            if (push) window.history.pushState({ libraryTable: true }, '', url);
+        } catch (e) {
+            window.location.href = url;
+        } finally {
+            const t = document.getElementById('library-table');
+            if (t) t.style.opacity = '';
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        const link = e.target.closest('#library-table .library-sort-link, #library-table .library-pagination a');
+        if (!link) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        swapLibraryTable(link.href, true);
+    });
+
+    window.addEventListener('popstate', function () {
+        swapLibraryTable(window.location.href, false);
+    });
+});
+</script>
 @endsection
