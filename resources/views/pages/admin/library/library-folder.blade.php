@@ -176,8 +176,9 @@
                 <div id="folder-rename-wrap" style="margin-bottom:1.25rem;">
                     <div id="folder-rename-display" style="display:{{ $folderRenameHasError ? 'none' : 'flex' }}; align-items:center; gap:0.75rem; flex-wrap:wrap;">
                         <span style="font-weight:600; color:var(--gsis-text);">{{ $folder->folder_name }}</span>
-                        <button type="button" class="library-action-btn" id="folder-rename-toggle" style="padding:0.45rem 0.85rem; font-size:0.82rem;">
-                            <i class="ti ti-pencil"></i> Rename
+                        <button type="button" class="library-action-btn" id="folder-rename-toggle" style="padding:0.45rem 0.85rem; font-size:0.82rem; gap: 0.5rem;">
+                            <i class="ti ti-pencil"></i> 
+                            <span>Rename</span>
                         </button>
                     </div>
                     <form id="folder-rename-form" action="{{ route('admin.library.folders.update', $folder) }}" method="POST" style="display:{{ $folderRenameHasError ? 'block' : 'none' }}; margin:0;">
@@ -382,9 +383,9 @@
                                     <form class="js-book-name-edit" action="{{ route('admin.library.folders.books.update', [$folder, $book]) }}" method="POST" style="display:none; align-items:center; gap:0.5rem; flex:1; min-width:0; margin:0;">
                                         @csrf
                                         @method('PUT')
-                                        <input type="text" name="book_name" value="{{ $book->book_name }}" maxlength="250" required style="flex:1; min-width:0; padding:0.45rem 0.65rem; border:1px solid var(--gsis-border); border-radius:0.5rem; font:inherit; color:var(--gsis-text);">
-                                        <button type="submit" class="library-action-btn" style="padding:0.45rem 0.75rem; font-size:0.82rem; white-space:nowrap;">Save</button>
-                                        <button type="button" class="library-action-btn js-book-edit-cancel" style="padding:0.45rem 0.75rem; font-size:0.82rem; white-space:nowrap;">Cancel</button>
+                                        <input type="text" name="book_name" value="{{ $book->book_name }}" maxlength="250" required style="flex:1; min-width:0; padding:0.15rem 0.35rem; border:1px solid var(--gsis-border); border-radius:0.5rem; font:inherit; color:var(--gsis-text);">
+                                        <button type="submit" class="library-action-btn" style="padding:0.45rem 0.85rem; font-size:0.75rem; white-space:nowrap;">Save</button>
+                                        <button type="button" class="library-action-btn js-book-edit-cancel" style="padding:0.45rem 0.85rem; font-size:0.75rem; white-space:nowrap;">Cancel</button>
                                     </form>
                                 </span>
                                 <span class="library-col-size whitespace-nowrap">
