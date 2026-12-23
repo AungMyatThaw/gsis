@@ -1,6 +1,6 @@
 @php
     // TODO: when login is ready, use the real role: auth()->user()->role
-    $role = auth()->user()?->role ?? 'super_admin';
+    // $role = auth()->user()?->role ?? 'super_admin';
 
     $tabs = [
         [

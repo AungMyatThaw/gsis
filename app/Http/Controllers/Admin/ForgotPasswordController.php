@@ -125,7 +125,7 @@ class ForgotPasswordController extends Controller
         }
 
         $user->update([
-            'password' => $validated['password'],
+            'password' => Hash::make($validated['password']),
         ]);
 
         DB::table('password_reset_tokens')
