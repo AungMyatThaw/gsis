@@ -205,7 +205,7 @@
                 <hr class="library-divider">
 
                 <h3 class="library-section-title">Class Assignment</h3>
-                <form action="{{ route('admin.library.folders.assign', $folder) }}" method="POST">
+                <form id="folder-assign-form" action="{{ route('admin.library.folders.assign', $folder) }}" method="POST">
                     @csrf
                     <div class="library-form-field">
                         
@@ -215,7 +215,8 @@
                         </div>
                         <div class="library-classes">
 
-                            {{-- Row 1: Preschool to Primary-6 --}}
+    
+                        {{-- Row 1: Preschool to Primary-6 --}}
                             <div class="library-class-group">
                                 @foreach ($classes->whereIn('grade', [
                                     'Preschool',
@@ -336,18 +337,18 @@
         </div>
     </div>
 
-    <div class="library-modal" id="bookDeleteConfirmModal" aria-hidden="true">
-        <div class="library-modal-overlay" data-book-delete-close="1"></div>
-        <div class="library-modal-dialog gsis-card-shadow" role="dialog" aria-modal="true" aria-labelledby="bookDeleteConfirmTitle" style="max-width:32rem;">
-            <div class="library-modal-header" style="align-items:flex-start;">
-                <div>
-                    <h2 id="bookDeleteConfirmTitle" class="library-modal-title" style="margin:0; font-family:var(--font-serif); color:#B91C1C;">Delete File</h2>
-                    <p id="bookDeleteConfirmText" style="margin:0.5rem 0 0; color:var(--gsis-text-muted); font-size:0.92rem;">Delete this file? This cannot be undone.</p>
-                </div>
+    <div class="loading-modal" id="bookDeleteConfirmModal" aria-hidden="true">
+        <div class="library-create-dialog" style="max-width:32rem;">
+            <div class="library-modal-header">
+                <h3 class="library-modal-title" id="bookDeleteConfirmTitle" style="color:#B91C1C;">Delete File</h3>
+                <button type="button" class="library-modal-close" id="bookDeleteCancelBtn" aria-label="Close">
+                    <i class="ti ti-x" aria-hidden="true"></i>
+                </button>
             </div>
-            <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1rem;">
-                <button type="button" class="library-cancel-btn" id="bookDeleteCancelBtn">Cancel</button>
-                <button type="button" class="library-primary-btn" id="bookDeleteConfirmBtn" style="background:#DC2626;">Delete</button>
+            <p id="bookDeleteConfirmText" style="margin:0.5rem; color:var(--gsis-text-muted); font-size:0.92rem;">Delete this file? This cannot be undone.</p>
+            <div class="library-form-actions" style="margin:1rem;">
+                <button type="button" class="library-create-cancel" id="bookDeleteCancelBtn2" data-book-delete-close="1">Cancel</button>
+                <button type="button" class="library-create-submit" id="bookDeleteConfirmBtn" style="background:#DC2626; border-color:#DC2626;">Delete</button>
             </div>
         </div>
     </div>
@@ -415,7 +416,72 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    document.addEventListener('click', function (e) {
+    // Folder rename AJAX
+    if (folderRenameForm) {
+        folderRenameForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const saveBtnEl = document.getElementById('save-btn');
+            if (saveBtnEl) saveBtnEl.disabled = true;
+            try {
+                const fd = new FormData(folderRenameForm);
+                const res = await fetch(folderRenameForm.action, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
+                    body: fd,
+                    credentials: 'same-origin'
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.ok) {
+                    const msg = (data.errors && (data.errors.folder_name || []).join(' ')) || data.message || 'Rename failed.';
+                    throw new Error(msg);
+                }
+                const name = data.folder_name;
+                const displayName = document.querySelector('#folder-rename-display span');
+                if (displayName) displayName.textContent = name;
+                const title = document.querySelector('.library-title');
+                if (title) title.textContent = name;
+                const breadcrumbLast = document.querySelector('.library-breadcrumb span:last-child');
+                if (breadcrumbLast) breadcrumbLast.textContent = name;
+                closeFolderRename();
+            } catch (err) {
+                window.alert(err.message || 'Rename failed.');
+            } finally {
+                if (saveBtnEl) saveBtnEl.disabled = false;
+            }
+        });
+    }
+
+    // Class assignment AJAX
+    const assignForm = document.getElementById('folder-assign-form');
+    if (assignForm) {
+        assignForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = assignForm.querySelector('button[type="submit"]');
+            if (btn) { btn.disabled = true; btn.dataset.originalText = btn.textContent; btn.textContent = 'Saving...'; }
+            try {
+                const fd = new FormData(assignForm);
+                const res = await fetch(assignForm.action, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
+                    body: fd,
+                    credentials: 'same-origin'
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.ok) throw new Error(data.message || 'Update failed.');
+                if (btn) { btn.textContent = 'Saved'; setTimeout(() => { btn.textContent = btn.dataset.originalText || 'Update Assignment'; btn.disabled = false; }, 900); }
+            } catch (err) {
+                window.alert(err.message || 'Update failed.');
+                if (btn) { btn.textContent = btn.dataset.originalText || 'Update Assignment'; btn.disabled = false; }
+            }
+        });
+    }
+    async function refreshBooksTable() {
+        const url = new URL(window.location.href);
+        url.hash = '';
+        await swapLibraryTable(url.toString(), false);
+    }
+
+    document.addEventListener('click', async function (e) {
         const toggle = e.target.closest('.js-book-edit-toggle');
         if (toggle) {
             const row = toggle.closest('.js-book-row');
@@ -424,8 +490,30 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!form) return;
             const isEditing = form.style.display !== 'none';
             if (isEditing) {
-                if (typeof form.requestSubmit === 'function') form.requestSubmit();
-                else form.submit();
+                const input = form.querySelector('input[name="book_name"]');
+                if (!input || !form.reportValidity()) return;
+                toggle.disabled = true;
+                try {
+                    const fd = new FormData(form);
+                    const res = await fetch(form.action, {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
+                        body: fd,
+                        credentials: 'same-origin'
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) throw new Error(data.message || 'Rename failed.');
+                    const nameEl = row.querySelector('.library-file-name');
+                    if (nameEl) nameEl.textContent = data.book_name || input.value.trim();
+                    const display = row.querySelector('.js-book-name-display');
+                    const tip = display ? display.querySelector('[data-tip]') : null;
+                    if (tip) tip.setAttribute('data-tip', data.book_name || input.value.trim());
+                    setBookRowEditMode(row, false);
+                } catch (err) {
+                    window.alert(err.message || 'Rename failed.');
+                } finally {
+                    toggle.disabled = false;
+                }
                 return;
             }
             setBookRowEditMode(row, true);
@@ -444,6 +532,24 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     });
+    const uploadModal = document.getElementById('libraryUploadLoadingModal');
+    const modalText = document.getElementById('libraryUploadLoadingModalText');
+    function showUploadModal(text) {
+        if (!uploadModal) return;
+        if (modalText) modalText.textContent = text || 'Please wait while your file is being uploaded.';
+        uploadModal.classList.add('is-open');
+        uploadModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+    function hideUploadModal() {
+        if (!uploadModal) return;
+        uploadModal.classList.remove('is-open');
+        uploadModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    const deleteModal = document.getElementById('folderDeleteLoadingModal');
+    const deleteModalText = document.getElementById('folderDeleteLoadingModalText');
     function showDeleteModal(text) {
         if (!deleteModal) return;
         if (deleteModalText) deleteModalText.textContent = text || 'Please wait while the file is being deleted.';
@@ -493,13 +599,28 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
     if (bookDeleteConfirmBtn) {
-        bookDeleteConfirmBtn.addEventListener('click', function () {
+        bookDeleteConfirmBtn.addEventListener('click', async function () {
             if (!pendingDeleteBookForm) return;
             const form = pendingDeleteBookForm;
             pendingDeleteBookForm = null;
             closeBookDeleteConfirm();
             showDeleteModal('Please wait while the file is being deleted.');
-            form.submit();
+            try {
+                const fd = new FormData(form);
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
+                    body: fd,
+                    credentials: 'same-origin'
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.ok) throw new Error(data.message || 'Delete failed.');
+                hideDeleteModal();
+                await refreshBooksTable();
+            } catch (err) {
+                hideDeleteModal();
+                window.alert(err.message || 'Delete failed.');
+            }
         });
     }
 
@@ -538,7 +659,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            const chunkSize = 5 * 1024 * 1024;
+            const chunkSize = 10 * 1024 * 1024;
             const totalChunks = Math.ceil(file.size / chunkSize);
             const uploadId = 'up_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
 
@@ -583,10 +704,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     statusEl.textContent = msg;
 
                     if (data.completed) {
-                        modalText.textContent = 'Upload complete. Refreshing...';
+                        modalText.textContent = 'Upload complete. Updating list...';
                         statusEl.style.color = '#166534';
-                        statusEl.textContent = 'Upload complete. Refreshing...';
-                        window.location.reload();
+                        statusEl.textContent = 'Upload complete.';
+                        hideUploadModal();
+                        form.reset();
+                        await refreshBooksTable();
+                        submitBtn.disabled = false;
                         return;
                     }
                 }

@@ -139,9 +139,9 @@ document.addEventListener('DOMContentLoaded', function () {
         errorEl.style.display = input.value.length > 0 && !matches ? 'block' : 'none';
     });
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
         if (input.value !== expectedName) {
-            e.preventDefault();
             errorEl.style.display = 'block';
             submitBtn.disabled = true;
             return;
@@ -156,6 +156,34 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         submitBtn.disabled = true;
         submitBtn.textContent = 'Deleting...';
+
+        try {
+            const fd = new FormData(form);
+            const res = await fetch(form.action, {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
+                body: fd,
+                credentials: 'same-origin'
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) throw new Error(data.message || 'Delete failed.');
+            if (loadingModal) {
+                loadingModal.classList.remove('is-open');
+                loadingModal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+            await swapLibraryTable(window.location.href, false);
+        } catch (err) {
+            if (loadingModal) {
+                loadingModal.classList.remove('is-open');
+                loadingModal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+            window.alert(err.message || 'Delete failed.');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Delete Folder';
+        }
     });
 
     closeBtn.addEventListener('click', closeModal);

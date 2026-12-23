@@ -46,7 +46,7 @@
     .reader-page-jump input {
         width: 90px;
         min-width: 0;
-        padding: 0.55rem;
+        padding: 0.45rem;
         border: 1px solid var(--gsis-border);
         border-radius: 0.5rem;
         font-family: var(--font-sans);

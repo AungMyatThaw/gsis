@@ -342,6 +342,10 @@ class CalendarController extends Controller
             $calendar->delete();
         }
 
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['ok' => true, 'count' => $calendars->count()]);
+        }
+
         return redirect()->back()->with('success', count($calendars).' calendar(s) deleted successfully.');
     }
 
@@ -424,6 +428,10 @@ class CalendarController extends Controller
         $message = 'Calendar uploaded successfully.';
         if (! $imagePath) {
             $message .= ' PDF saved, but JPEG preview could not be generated on this server.';
+        }
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['ok' => true, 'message' => $message]);
         }
 
         return redirect()->route('admin.calendar')->with('success', $message);

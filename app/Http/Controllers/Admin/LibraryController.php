@@ -98,26 +98,37 @@ class LibraryController extends Controller
         return view('pages.admin.library.library-folder', $viewData);
     }
 
-    public function updateFolder(Request $request, LibraryFolder $folder): RedirectResponse
+    public function updateFolder(Request $request, LibraryFolder $folder): RedirectResponse|JsonResponse
     {
         $validated = $request->validateWithBag('libraryFolderUpdate', [
             'folder_name' => ['required', 'string', 'max:250', Rule::unique('library_folder', 'folder_name')->ignore($folder->id)],
         ]);
 
+        $name = trim($validated['folder_name']);
         $folder->update([
-            'folder_name' => trim($validated['folder_name']),
+            'folder_name' => $name,
         ]);
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['ok' => true, 'folder_name' => $name]);
+        }
 
         return redirect()->route('admin.library.folders.show', $folder)->with('success', 'Library folder updated successfully.');
     }
 
-    public function destroyFolder(Request $request, LibraryFolder $folder): RedirectResponse
+    public function destroyFolder(Request $request, LibraryFolder $folder): RedirectResponse|JsonResponse
     {
         $validated = $request->validateWithBag('libraryFolderDelete', [
             'confirm_folder_name' => ['required', 'string'],
         ]);
 
         if ($validated['confirm_folder_name'] !== $folder->folder_name) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => 'Folder name does not match. Type the exact folder name to confirm deletion.',
+                ], 422);
+            }
             throw ValidationException::withMessages([
                 'confirm_folder_name' => 'Folder name does not match. Type the exact folder name to confirm deletion.',
             ])->errorBag('libraryFolderDelete');
@@ -142,15 +153,22 @@ class LibraryController extends Controller
         }
         $folder->delete();
 
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['ok' => true]);
+        }
+
         return redirect()
             ->route('admin.library.index', ['type' => $type])
             ->with('success', 'Folder and its books were deleted successfully.');
 
     }
 
-    public function assignClasses(Request $request, LibraryFolder $folder): RedirectResponse
+    public function assignClasses(Request $request, LibraryFolder $folder): RedirectResponse|JsonResponse
     {
         if ($folder->isFree()) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json(['ok' => false, 'message' => 'Free resource folders do not require class assignments.'], 422);
+            }
             return redirect()->route('admin.library.folders.show', $folder)->with('success', 'Free resource folders do not require class assignments.');
         }
 
@@ -159,7 +177,12 @@ class LibraryController extends Controller
             'class_ids.*' => ['integer', 'exists:classes,id'],
         ]);
 
-        $folder->classes()->sync($validated['class_ids'] ?? []);
+        $ids = $validated['class_ids'] ?? [];
+        $folder->classes()->sync($ids);
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['ok' => true, 'count' => count($ids)]);
+        }
 
         return redirect()->route('admin.library.folders.show', $folder)->with('success', 'Folder class assignments updated successfully.');
     }
@@ -402,7 +425,7 @@ class LibraryController extends Controller
         ]);
     }
 
-    public function updateBook(Request $request, LibraryFolder $folder, LibraryBook $book): RedirectResponse
+    public function updateBook(Request $request, LibraryFolder $folder, LibraryBook $book): RedirectResponse|JsonResponse
     {
         $this->ensureBookBelongsToFolder($folder, $book);
 
@@ -410,16 +433,21 @@ class LibraryController extends Controller
             'book_name' => ['required', 'string', 'max:250'],
         ]);
 
+        $name = trim((string) $validated['book_name']);
         $book->update([
-            'book_name' => trim((string) $validated['book_name']),
+            'book_name' => $name,
         ]);
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['ok' => true, 'book_name' => $name]);
+        }
 
         return redirect()
             ->route('admin.library.folders.show', $folder)
             ->with('success', 'File renamed successfully.');
     }
 
-    public function destroyBook(LibraryFolder $folder, LibraryBook $book): RedirectResponse
+    public function destroyBook(Request $request, LibraryFolder $folder, LibraryBook $book): RedirectResponse|JsonResponse
     {
         $this->ensureBookBelongsToFolder($folder, $book);
 
@@ -428,6 +456,10 @@ class LibraryController extends Controller
 
         if ($path && Storage::disk('local')->exists($path)) {
             Storage::disk('local')->delete($path);
+        }
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['ok' => true]);
         }
 
         return redirect()

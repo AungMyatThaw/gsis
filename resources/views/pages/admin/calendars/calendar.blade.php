@@ -424,37 +424,65 @@
                     el.addEventListener('click', closeDeleteConfirm);
                 });
             }
+            async function submitCalendarDelete() {
+                const selected = checkboxes.filter(function (cb) { return cb.checked; });
+                if (selected.length === 0) return;
+                if (modal) {
+                    const title = modal.querySelector('.library-modal-title');
+                    const text = modal.querySelector('p');
+                    if (title) title.textContent = 'Deleting Calendars';
+                    if (text) text.textContent = 'Please wait while selected calendars are being deleted.';
+                    modal.classList.add('is-open');
+                    modal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                }
+                if (deleteBtn) deleteBtn.disabled = true;
+                try {
+                    const fd = new FormData(deleteForm);
+                    const res = await fetch(deleteForm.action, {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
+                        body: fd,
+                        credentials: 'same-origin'
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) throw new Error(data.message || 'Delete failed.');
+                    selected.forEach(function (cb) {
+                        const card = cb.closest('.calendar-card');
+                        if (card) card.remove();
+                    });
+                    syncDeleteBtn();
+                } catch (err) {
+                    window.alert(err.message || 'Delete failed.');
+                } finally {
+                    if (modal) {
+                        modal.classList.remove('is-open');
+                        modal.setAttribute('aria-hidden', 'true');
+                    }
+                    document.body.style.overflow = '';
+                    if (deleteBtn) deleteBtn.disabled = false;
+                    deleteConfirmed = false;
+                }
+            }
+
             if (confirmBtn && deleteForm) {
                 confirmBtn.addEventListener('click', function () {
                     deleteConfirmed = true;
                     closeDeleteConfirm();
-                    if (typeof deleteForm.requestSubmit === 'function') deleteForm.requestSubmit(deleteBtn);
-                    else deleteForm.submit();
+                    submitCalendarDelete();
                 });
             }
 
             if (deleteForm) {
                 deleteForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
                     const count = checkboxes.filter(function (cb) { return cb.checked; }).length;
-                    if (count === 0) {
-                        e.preventDefault();
-                        return;
-                    }
+                    if (count === 0) return;
                     if (!deleteConfirmed) {
-                        e.preventDefault();
                         openDeleteConfirm('Delete ' + count + ' selected calendar(s)? This cannot be undone.');
                         return;
                     }
-                    if (modal) {
-                        const title = modal.querySelector('.library-modal-title');
-                        const text = modal.querySelector('p');
-                        if (title) title.textContent = 'Deleting Calendars';
-                        if (text) text.textContent = 'Please wait while selected calendars are being deleted.';
-                        modal.classList.add('is-open');
-                        modal.setAttribute('aria-hidden', 'false');
-                        document.body.style.overflow = 'hidden';
-                    }
-                    if (deleteBtn) deleteBtn.disabled = true;
+                    submitCalendarDelete();
                 });
             }
         });
