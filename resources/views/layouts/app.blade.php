@@ -10,6 +10,8 @@
     <link href="{{ asset('css/home.css') }}" rel="stylesheet">
     <link href="{{ asset('css/alert.css') }}" rel="stylesheet">
     <link href="{{ asset('css/nav&footer.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/loader.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/pagination.css') }}" rel="stylesheet">
     <link rel="icon" type="image/jpeg" href="{{ asset('images/home/gsisLogo.jpeg') }}">
 
 
@@ -73,6 +75,7 @@
 
 <body class="min-h-screen flex flex-col font-sans">
 
+    <x-loader />
     <x-alert />
 
     <!-- ===== Header & Navbar ===== -->
@@ -181,10 +184,11 @@
         </div>
     </footer>
 
-    <x-scroll-to-top />
+    <x-admin-fab />
 
     <script src="{{ asset('js/alert.js') }}" defer></script>
     <script src="{{ asset('js/nav.js') }}" defer></script>
+    <script src="{{ asset('js/loader.js') }}" defer></script>
     @yield('scripts')
 
 </body>

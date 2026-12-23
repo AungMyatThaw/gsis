@@ -8,6 +8,10 @@
 
 @section('content')
 
+@php
+    $isAdmin = auth()->check() && in_array(auth()->user()->role, ['super_admin', 'page_admin'], true);
+@endphp
+
 <main class="gsis-gallery-page gsis-bg-gradient">
     <div class="gallery-container">
 
@@ -25,10 +29,19 @@
             </p>
         </header>
 
+        @if ($isAdmin)
+            <div class="gallery-admin-toolbar">
+                <button type="button" class="btn-gallery-add" data-gallery-create-open>
+                    <i class="ti ti-plus" aria-hidden="true"></i>
+                    <span>Add Gallery</span>
+                </button>
+            </div>
+        @endif
+
         {{-- Gallery grid --}}
         <div class="gallery-grid">
 
-            @foreach ($images as $image)
+            @forelse ($images as $image)
 
                 <x-gallery-card :image="$image">
 
@@ -40,55 +53,62 @@
                         {{ $image['date'] }}
                     </p>
 
+                    @if ($isAdmin)
+                        <x-slot:actions>
+                            <div class="gallery-card-actions">
+                                <button
+                                    type="button"
+                                    class="btn-gallery-delete"
+                                    data-gallery-delete-open
+                                    data-album-title="{{ $image['title'] }}"
+                                    data-delete-url="{{ route('admin.gallery.destroy', $image['id']) }}"
+                                >
+                                    <i class="ti ti-trash" aria-hidden="true"></i>
+                                    <span>Delete</span>
+                                </button>
+                            </div>
+                        </x-slot:actions>
+                    @endif
+
                 </x-gallery-card>
 
-            @endforeach
+            @empty
+                <p class="gallery-empty">No gallery albums yet.</p>
+            @endforelse
 
         </div>
 
-        {{-- Pagination UI (shown only when there is more than one page) --}}
-        @php
-            $hasMorePages = $images instanceof \Illuminate\Pagination\AbstractPaginator
-                ? $images->hasPages()
-                : count($images) > 9;
-        @endphp
-
-        @if ($hasMorePages)
-            <div class="gallery-pagination">
-
-                <div class="join">
-
-                    <button class="join-item btn btn-outline" disabled>
-                        &laquo;
-                    </button>
-
-                    <button class="join-item btn btn-primary">
-                        1
-                    </button>
-
-                    <button class="join-item btn btn-outline">
-                        2
-                    </button>
-
-                    <button class="join-item btn btn-outline">
-                        3
-                    </button>
-
-                    <button class="join-item btn btn-outline">
-                        ...
-                    </button>
-
-                    <button class="join-item btn btn-outline">
-                        &raquo;
-                    </button>
-
-                </div>
-
-            </div>
-        @endif
+        <x-pagination :paginator="$images" />
 
     </div>
 </main>
+
+    @if ($isAdmin)
+        <x-admin.gallery.create />
+        <x-admin.gallery.delete />
+
+        <dialog id="gallery-mode-confirm-modal" class="gallery-modal gallery-modal--confirm">
+            <div class="gallery-modal-box gallery-modal-box--sm">
+                <div class="gallery-modal-header">
+                    <h2 class="gallery-modal-title">Switch Upload Mode</h2>
+                    <button type="button" class="gallery-modal-close" data-mode-confirm-cancel aria-label="Close modal">
+                        <i class="ti ti-x" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="gallery-modal-body">
+                    <p class="gallery-delete-text">
+                        Are you sure you want to switch to Single Image mode? All uploaded photos except the first image will be removed.
+                    </p>
+                </div>
+
+                <div class="gallery-modal-actions">
+                    <button type="button" class="btn-gallery-cancel" data-mode-confirm-cancel>Cancel</button>
+                    <button type="button" class="btn-gallery-danger" data-mode-confirm-accept>Switch Mode</button>
+                </div>
+            </div>
+        </dialog>
+    @endif
 
     {{-- Lightbox --}}
     <div id="lightbox"
@@ -135,4 +155,7 @@
 
 @section('scripts')
     <script src="{{ asset('js/gallery.js') }}"></script>
+    @if ($isAdmin)
+        <script src="{{ asset('js/admin/gallery.js') }}" defer></script>
+    @endif
 @endsection
