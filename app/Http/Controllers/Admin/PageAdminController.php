@@ -98,19 +98,41 @@ class PageAdminController extends Controller
                 'digits_between:7,15',
                 Rule::unique('users', 'phone')->ignore($pageAdmin->id),
             ],
-            'password' => ['required', 'string', 'min:6', 'max:100'],
+            // 'password' => ['required', 'string', 'min:6', 'max:100'],
         ], $this->messages());
 
         $pageAdmin->update([
             'name' => $request->name,
             'email' => null,
             'phone' => $request->phone,
-            'password' => $request->password, // plain text as requested
+            // 'password' => $request->password, // plain text as requested
         ]);
 
         return redirect()
             ->route('admin.page-admins.index')
             ->with('success', 'Page admin updated.');
+    }
+
+    /**
+     * Reset Password for page admin
+     */
+
+    public function resetPassword(Request $request, User $pageAdmin)
+    {
+        $request->validateWithBag('reset_page_admin', [
+            'user_id'  => ['required', 'exists:users,id'],
+            'password' => ['required', 'string', 'min:6', 'max:100'],
+        ]);
+
+        $pageAdmin = User::findOrFail($request->user_id);
+
+        abort_unless($pageAdmin->role === 'page_admin', 404);
+
+        $pageAdmin->update([
+            'password' => $request->password, // cast hashes automatically
+        ]);
+
+        return back()->with('success', 'Password reset successfully.');
     }
 
     /**

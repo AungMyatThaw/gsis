@@ -439,6 +439,17 @@
     border-color: #b42318;
     color: #ffffff;
 }
+/* Reset password button: normal look */
+.icon-btn--reset {
+    color: var(--gsis-primary); /* icon color */
+}
+
+/* Reset password button: when the mouse is over it */
+.icon-btn--reset:hover {
+    background-color: var(--gsis-primary); /* fill the circle */
+    border-color: var(--gsis-primary); /* edge same color */
+    color: #ffffff; /* icon turns white */
+}
 
 /* ---------- Table password column ---------- */
 .dash-col-password {

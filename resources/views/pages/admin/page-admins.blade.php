@@ -15,8 +15,7 @@
 
             <x-admin.nav-tabs />
 
-            <x-admin.table-card title="Page Admins" :subtitle="$pageAdmins->count() . ' account(s)'"
-                table-class="accounts-table accounts-table--page">
+            <x-admin.table-card title="Page Admins" :subtitle="$pageAdmins->count() . ' account(s)'" table-class="accounts-table accounts-table--page">
                 <x-slot:actions>
                     <button type="button" class="btn-dash-add" data-modal-open="page-admin-add-modal">
                         <i class="fa-solid fa-plus" aria-hidden="true"></i>
@@ -28,7 +27,7 @@
                     <col class="ac-no">
                     <col class="ac-name">
                     <col class="ac-phone">
-                    <col class="ac-password">
+                    {{-- <col class="ac-password"> --}}
                     <col class="ac-actions">
                 </colgroup>
 
@@ -37,7 +36,7 @@
                         <th class="dash-col-no">No.</th>
                         <th>Name</th>
                         <th>Phone</th>
-                        <th>Password</th>
+                        {{-- <th>Password</th> --}}
                         <th class="dash-col-actions">Actions</th>
                     </tr>
                 </thead>
@@ -53,13 +52,13 @@
 
                             <td class="dash-nowrap">{{ $pageAdmin->phone }}</td>
 
-                            <td class="dash-col-password">
+                            {{-- <td class="dash-col-password">
                                 <span class="pw-text" data-expand>••••••••</span>
                                 <button type="button" class="btn-toggle-pw" data-password="{{ $pageAdmin->password }}"
                                     title="Show/Hide password" aria-label="Toggle password visibility">
                                     <i class="fa-solid fa-eye" aria-hidden="true"></i>
                                 </button>
-                            </td>
+                            </td> --}}
 
                             <td class="dash-col-actions">
                                 <div class="dash-actions">
@@ -68,8 +67,11 @@
                                             'user_id' => $pageAdmin->id,
                                             'name' => $pageAdmin->name,
                                             'phone' => $pageAdmin->phone,
-                                            'password' => $pageAdmin->password,
+                                            // 'password' => $pageAdmin->password,
                                         ]" />
+
+                                    <x-admin.icon-btn variant="reset" modal="page-admin-reset-password-modal"
+                                        :action="route('admin.page-admins.reset-password')" :fill="['user_id' => $pageAdmin->id]" />
 
                                     <x-admin.icon-btn variant="delete" modal="page-admin-delete-modal" :action="route('admin.page-admins.destroy', $pageAdmin)"
                                         :text="$pageAdmin->name" />
@@ -95,6 +97,7 @@
 
     <x-admin.page-admin.modal />
     <x-admin.confirm-delete-modal id="page-admin-delete-modal" title="Delete Page Admin" />
+    <x-admin.page-admin.reset-password-modal />
 @endsection
 
 @section('scripts')
@@ -102,4 +105,14 @@
     <script src="{{ asset('js/admin/student-enrollment.js') }}" defer></script>
     <script src="{{ asset('js/admin/expand.js') }}" defer></script>
     <script src="{{ asset('js/admin/table-pagination.js') }}" defer></script>
+    <script>
+        document.querySelectorAll('[data-modal-open="page-admin-reset-password-modal"]').forEach((btn) => {
+            btn.addEventListener('click', function() {
+                const idInput = document.getElementById('reset-user-id');
+                if (idInput) {
+                    idInput.value = this.dataset.userId;
+                }
+            });
+        });
+    </script>
 @endsection

@@ -13,6 +13,7 @@
         'edit' => ['fa-pencil', 'Edit'],
         'delete' => ['fa-trash-can', 'Delete'],
         'assign' => ['fa-user-pen', 'Assign'],
+        'reset' => ['fa-key', 'Reset Password'], // new: a key icon
     ];
     [$icon, $label] = $icons[$variant];
 @endphp

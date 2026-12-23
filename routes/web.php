@@ -113,11 +113,18 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::patch('students/{student}/enrollment', [StudentController::class, 'updateEnrollment'])
         ->name('students.enrollment');
 
-    Route::resource('super-admins', SuperAdminController::class)
-        ->only(['index', 'store', 'update']);
+    // Middleware for Super Admin Route 
+    Route::middleware('role:super_admin')->group(function () {
+        Route::resource('super-admins', SuperAdminController::class)
+            ->only(['index', 'store', 'update']);
 
-    Route::resource('page-admins', PageAdminController::class)
-        ->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('page-admins', PageAdminController::class)
+            ->only(['index', 'store', 'update', 'destroy']);
+
+        Route::post('page-admins/reset-password', [PageAdminController::class, 'resetPassword'])
+            ->name('page-admins.reset-password');
+    });
+
 
     Route::get('home', [AdminHomeController::class, 'index'])->name('home.index');
 
