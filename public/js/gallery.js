@@ -1,8 +1,8 @@
+/* ================================
+   1. DOM Elements
+   ================================ */
+const images = document.querySelectorAll('.image-container[data-lightbox="true"] img');
 
-// Get all gallery images
-const images = document.querySelectorAll('.image-container img');
-
-// Get lightbox elements
 const lightbox = document.getElementById('lightbox');
 const lightImg = document.getElementById('lightbox-img');
 const counter = document.getElementById('lightbox-counter');
@@ -11,29 +11,25 @@ const closeBtn = document.getElementById('lightbox-close');
 const prevBtn = document.getElementById('lightbox-prev');
 const nextBtn = document.getElementById('lightbox-next');
 
-// Current image index
+/* ================================
+   2. Lightbox State & Functions
+   ================================ */
 let current = 0;
 
-
-// Show selected image
 function show(index) {
-
-    if (images.length === 0) return;
+    if (images.length === 0 || !lightImg || !counter) return;
 
     // Wrap around at both ends
     current = (index + images.length) % images.length;
 
-    // Update image
+    // Update image and counter
     lightImg.src = images[current].src;
     lightImg.alt = images[current].alt;
-
-    // Update image counter
     counter.textContent = `${current + 1} / ${images.length}`;
 }
 
-
-// Open lightbox
 function openLightbox(index) {
+    if (!lightbox) return;
 
     show(index);
 
@@ -44,9 +40,8 @@ function openLightbox(index) {
     document.body.style.overflow = 'hidden';
 }
 
-
-// Close lightbox
 function closeLightbox() {
+    if (!lightbox) return;
 
     lightbox.classList.add('hidden');
     lightbox.classList.remove('flex');
@@ -55,47 +50,47 @@ function closeLightbox() {
     document.body.style.overflow = '';
 }
 
-
-// Click gallery images
+/* ================================
+   3. Gallery Image Click Handlers
+   ================================ */
 images.forEach((img, index) => {
-
     img.addEventListener('click', () => {
+        if (img.closest('.is-select-mode')) {
+            return;
+        }
         openLightbox(index);
     });
-
 });
 
+/* ================================
+   4. Lightbox Controls & Keyboard Navigation
+   ================================ */
+if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+        show(current - 1);
+    });
+}
 
-// Previous image
-prevBtn.addEventListener('click', () => {
-    show(current - 1);
-});
+if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+        show(current + 1);
+    });
+}
 
+if (closeBtn) {
+    closeBtn.addEventListener('click', closeLightbox);
+}
 
-// Next image
-nextBtn.addEventListener('click', () => {
-    show(current + 1);
-});
+if (lightbox) {
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+}
 
-
-// Close button
-closeBtn.addEventListener('click', closeLightbox);
-
-
-// Click outside image to close
-lightbox.addEventListener('click', (event) => {
-
-    if (event.target === lightbox) {
-        closeLightbox();
-    }
-
-});
-
-
-// Keyboard navigation
 document.addEventListener('keydown', (event) => {
-
-    if (lightbox.classList.contains('hidden')) return;
+    if (!lightbox || lightbox.classList.contains('hidden')) return;
 
     if (event.key === 'ArrowLeft') {
         show(current - 1);
@@ -108,5 +103,4 @@ document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
         closeLightbox();
     }
-
 });

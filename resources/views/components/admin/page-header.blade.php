@@ -2,7 +2,7 @@
 
 <header class="dash-header">
     <nav class="dash-breadcrumb" aria-label="Breadcrumb">
-        <a href="{{ route('home') }}">Home</a>
+        <a href="{{ route('admin.home.index') }}">Home</a>
         <span aria-hidden="true">&gt;</span>
         @if ($second_title !== null)
             <a href="{{ route('admin.students.index') }}">{{ $title }}</a>

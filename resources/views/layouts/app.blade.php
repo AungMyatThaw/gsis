@@ -11,6 +11,8 @@
     <link href="{{ asset('css/home.css') }}" rel="stylesheet">
     <link href="{{ asset('css/alert.css') }}" rel="stylesheet">
     <link href="{{ asset('css/nav&footer.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/loader.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/pagination.css') }}" rel="stylesheet">
     <link rel="icon" type="image/jpeg" href="{{ asset('images/home/gsisLogo.jpeg') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -21,9 +23,12 @@
     @yield('styles')
 </head>
 @php
+    $isAdminUser = auth()->check() && in_array(auth()->user()->role, ['super_admin', 'page_admin'], true);
+    $homeUrl = $isAdminUser ? route('admin.home.index') : route('home');
+
     // Menu data: edit here, and both desktop and mobile menus update.
     $menu = [
-        ['label' => 'Home', 'url' => route('home')],
+        ['label' => 'Home', 'url' => $homeUrl],
         ['label' => 'About Us', 'url' => route('about')],
         [
             'label' => 'Receptions',
@@ -49,7 +54,7 @@
                 ['label' => 'Principal Message', 'url' => route('programs.principal-message', 'secondary')],
             ],
         ],
-        ['label' => 'Gallery', 'url' => route('gallery')],
+        ['label' => 'Gallery', 'url' => $isAdminUser ? route('admin.gallery.index') : route('gallery')],
         [
             'label' => 'Information',
             'children' => [
@@ -57,7 +62,7 @@
                 ['label' => 'Registration Form', 'url' => route('register')],
                 ['label' => 'News', 'url' => route('news')],
                 ['label' => 'Academic Calendar', 'url' => route('calendar.filter')],
-                ['label' => 'FAQ', 'url' => route('faqs')],
+                ['label' => 'FAQ', 'url' => $isAdminUser ? route('admin.faqs.index') : route('faqs')],
             ],
         ],
     ];
@@ -77,6 +82,7 @@
 
 <body class="min-h-screen flex flex-col font-sans">
 
+    <x-loader />
     <x-alert />
 
     <!-- ===== Header & Navbar ===== -->
@@ -85,7 +91,7 @@
 
             <!-- Logo + School name -->
             <div class="flex-1 min-w-0">
-                <a href="{{ route('home') }}" class="flex items-center gap-3">
+                <a href="{{ $homeUrl }}" class="flex items-center gap-3">
                     <img src="{{ asset('images/home/gsisLogo.jpeg') }}" alt="GSIS Logo"
                         class="w-9 h-9 rounded-md object-cover shrink-0">
 
@@ -185,12 +191,13 @@
         </div>
     </footer>
 
-    <x-scroll-to-top />
+    <x-admin-fab />
 
 
     <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.0/dist/js/tom-select.complete.min.js"></script>
     <script src="{{ asset('js/alert.js') }}" defer></script>
     <script src="{{ asset('js/nav.js') }}" defer></script>
+    <script src="{{ asset('js/loader.js') }}" defer></script>
     @yield('scripts')
 
 </body>

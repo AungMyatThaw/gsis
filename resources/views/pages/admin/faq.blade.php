@@ -15,7 +15,7 @@
             <div class="faq-top">
                 <header class="faq-header">
                     <nav class="faq-breadcrumb" aria-label="Breadcrumb">
-                        <a href="{{ route('home') }}">Home</a>
+                        <a href="{{ route('admin.home.index') }}">Home</a>
                         <span aria-hidden="true">&gt;</span>
                         <span>Manage FAQ</span>
                     </nav>
