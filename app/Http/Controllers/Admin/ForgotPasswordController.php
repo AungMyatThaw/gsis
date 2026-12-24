@@ -23,7 +23,7 @@ class ForgotPasswordController extends Controller
     public function show(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->route('home');
+            return redirect()->route('admin.home.index');
         }
 
         return view('pages.admin.forgot-password');

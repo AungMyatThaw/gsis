@@ -151,7 +151,7 @@
     <div class="library-container">
         <header class="library-header">
             <nav class="library-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Home</a>
+                <a href="{{ route('admin.home.index') }}">Home</a>
                 <span aria-hidden="true">&gt;</span>
                 <a href="{{ route('admin.library.index', ['type' => $folder->access_type]) }}">Admin Library</a>
                 <span aria-hidden="true">&gt;</span>

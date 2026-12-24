@@ -24,7 +24,7 @@
 
         <header class="calendar-header">
             <nav class="calendar-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Home</a>
+                <a href="{{ route('admin.home.index') }}">Home</a>
                 <span aria-hidden="true">&gt;</span>
                 <span>Academic Calendars</span>
             </nav>

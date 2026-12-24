@@ -22,7 +22,7 @@
     <div class="library-container">
         <header class="library-header">
             <nav class="library-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Home</a>
+                <a href="{{ route('admin.home.index') }}">Home</a>
                 <span aria-hidden="true">&gt;</span>
                 <span>Admin Library</span>
             </nav>
