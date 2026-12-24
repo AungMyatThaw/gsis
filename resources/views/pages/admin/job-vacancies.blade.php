@@ -35,18 +35,25 @@
 
             <div class="job-vacancies-grid">
                 @forelse ($jobVacancies as $jobVacancy)
-                    <x-job-vacancy-card :jobVacancy="$jobVacancy">
+                    <x-job-vacancy-card :jobVacancy="$jobVacancy" :showUpdater="true">
                         <x-slot:actions>
-                            <x-admin.icon-btn variant="edit" modal="job-vacancy-edit-modal" :action="route('admin.job-vacancies.update', $jobVacancy)"
-                                :fill="[
-                                    'job_vacancy_id' => $jobVacancy->id,
-                                    'title' => $jobVacancy->title,
-                                    'published_at' => $jobVacancy->published_at?->toDateString(),
-                                    'description' => $jobVacancy->description,
-                                ]" />
+                            <div class="job-vacancy-card-admin-actions">
+                                <x-admin.icon-btn variant="edit" modal="job-vacancy-edit-modal" :action="route('admin.job-vacancies.update', $jobVacancy)"
+                                    :fill="[
+                                        'job_vacancy_id' => $jobVacancy->id,
+                                        'title' => $jobVacancy->title,
+                                        'published_at' => $jobVacancy->published_at?->toDateString(),
+                                        'description' => $jobVacancy->description,
+                                    ]" />
 
-                            <x-admin.icon-btn variant="delete" modal="job-vacancy-delete-modal" :action="route('admin.job-vacancies.destroy', $jobVacancy)"
-                                :text="$jobVacancy->title" />
+                                <x-admin.icon-btn variant="delete" modal="job-vacancy-delete-modal" :action="route('admin.job-vacancies.destroy', $jobVacancy)"
+                                    :text="$jobVacancy->title" />
+                            </div>
+
+                            <a href="{{ route('job-vacancies.show', $jobVacancy) }}" class="job-vacancy-btn-details">
+                                <span>View Details</span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
                         </x-slot:actions>
                     </x-job-vacancy-card>
                 @empty

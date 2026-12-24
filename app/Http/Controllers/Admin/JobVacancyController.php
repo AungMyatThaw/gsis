@@ -15,6 +15,7 @@ class JobVacancyController extends Controller
     public function index()
     {
         $jobVacancies = JobVacancy::query()
+            ->with(['creator', 'updater'])
             ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->paginate(9);
