@@ -1,18 +1,52 @@
 <?php
 
 use App\Http\Controllers\Admin\CalendarController as AdminCalendarController;
-use App\Http\Controllers\Admin\FaqController as AdminFaqController;
+
 use App\Http\Controllers\Admin\LibraryController as AdminLibraryController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\ProgramController;
-use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('pages.index');
-})->name('home');
+use App\Http\Controllers\Admin\AcademicYearController;
+
+use App\Http\Controllers\Admin\ClassPageController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
+use App\Http\Controllers\Admin\HomeCarouselController;
+use App\Http\Controllers\Admin\HomeController as AdminHomeController;
+use App\Http\Controllers\Admin\PageAdminController;
+use App\Http\Controllers\Admin\SchoolClassController;
+use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\SuperAdminController;
+
+
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\ForgotPasswordController;
+use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
+
+use App\Http\Controllers\HomeController;
+
+// get township api
+// Route::get('/api/townships', function () {
+//     $json = Storage::get('data/all-townships.json');
+//     $data = json_decode($json, true);
+
+//     $townships = collect($data)
+//         ->pluck('name.en')
+//         ->filter()
+//         ->unique()
+//         ->sort()
+//         ->values();
+
+//     return response()->json($townships);
+// })->name('api.townships');
+
+// Route::get('/', function () {
+//     return view('pages.index');
+// })->name('home');
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/about', function () {
     return view('pages.about');
@@ -25,6 +59,9 @@ Route::get('/gallery', function () {
 Route::get('/gallery', [GalleryController::class, 'index'])
     ->name('gallery');
 
+Route::get('/gallery/{slug}', [GalleryController::class, 'show'])
+    ->name('gallery.show');
+
 Route::get('/register', function () {
     return view('pages.register');
 })->name('register');
@@ -36,6 +73,10 @@ Route::get('/contact', function () {
 Route::get('/news', function () {
     return view('pages.news');
 })->name('news');
+
+Route::get('/news/details', function () {
+    return view('pages.news-details');
+})->name('news.details');
 
 Route::get('/calendar/{type?}/{year?}', [CalendarController::class, 'filter'])
     ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')
@@ -68,10 +109,18 @@ Route::get('/library/folders/{folder}/books/{book}/pages/{page}', [LibraryContro
     ->whereNumber('page')
     ->name('library.page');
 
-Route::prefix('admin')->name('admin.')->group(function () {
-
-    // Admin Faq
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    // faq
     Route::resource('faqs', AdminFaqController::class)->except(['show', 'create', 'edit']);
+    // class
+    Route::get('classes', [ClassPageController::class, 'index'])->name('classes.index');
+
+    Route::resource('classes', SchoolClassController::class)
+        ->only(['store', 'update', 'destroy'])
+        ->parameters(['classes' => 'school_class']);
+    //academic years
+    Route::resource('academic-years', AcademicYearController::class)
+    ->only(['store', 'destroy']);
 
     // Admin Calendar
     Route::get('/calendar/{type?}/{year?}', [AdminCalendarController::class, 'filterAdmin'])
@@ -83,6 +132,41 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('calendar.store');
     Route::delete('/calendar', [AdminCalendarController::class, 'destroy'])
         ->name('calendar.destroy');
+
+    // students
+    Route::get('students/bulk-assign', [StudentController::class, 'bulkAssign'])->name('students.bulk-assign');
+    Route::patch('students/bulk-assign', [StudentController::class, 'bulkAssignUpdate'])->name('students.bulk-assign.update');
+
+    Route::resource('students', StudentController::class)
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->parameters(['students' => 'student']);
+
+    Route::patch('students/{student}/enrollment', [StudentController::class, 'updateEnrollment'])
+        ->name('students.enrollment');
+
+    // super admin
+    Route::resource('super-admins', SuperAdminController::class)
+        ->only(['index', 'store', 'update']);
+    // page admin
+    Route::resource('page-admins', PageAdminController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
+    // home
+    Route::get('home', [AdminHomeController::class, 'index'])->name('home.index');
+    
+    Route::resource('home-carousel', HomeCarouselController::class)
+        ->only(['store', 'update', 'destroy'])
+        ->parameters(['home-carousel' => 'home_carousel_photo']);
+    //gallery
+    Route::get('/gallery', [AdminGalleryController::class, 'index'])->name('gallery.index');
+    Route::get('/gallery/{slug}', [AdminGalleryController::class, 'show'])->name('gallery.show');
+    Route::post('/gallery', [AdminGalleryController::class, 'store'])->name('gallery.store');
+    Route::put('/gallery/{album}', [AdminGalleryController::class, 'update'])->name('gallery.update');
+    Route::delete('/gallery/{album}', [AdminGalleryController::class, 'destroy'])->name('gallery.destroy');
+    Route::post('/gallery/{album}/photos', [AdminGalleryController::class, 'storePhotos'])->name('gallery.photos.store');
+    Route::patch('/gallery/{album}/photos/{gallery}/cover', [AdminGalleryController::class, 'setCoverPhoto'])->name('gallery.photos.cover');
+    Route::delete('/gallery/{album}/photos', [AdminGalleryController::class, 'destroyPhotos'])->name('gallery.photos.bulk-destroy');
+    Route::delete('/gallery/{album}/photos/{gallery}', [AdminGalleryController::class, 'destroyPhoto'])->name('gallery.photos.destroy');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Admin Library
     Route::get('/library', [AdminLibraryController::class, 'index'])->name('library.index');
@@ -97,3 +181,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/library/folders/{folder}/books/{book}', [AdminLibraryController::class, 'updateBook'])->name('library.folders.books.update');
     Route::delete('/library/folders/{folder}/books/{book}', [AdminLibraryController::class, 'destroyBook'])->name('library.folders.books.destroy');
 });
+
+Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.login');
+Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.store');
+
+Route::get('/admin/forgot-password', [ForgotPasswordController::class, 'show'])->name('admin.forgot-password');
+Route::post('/admin/forgot-password/send-otp', [ForgotPasswordController::class, 'sendOtp'])->name('admin.forgot-password.send-otp');
+Route::post('/admin/forgot-password/verify-otp', [ForgotPasswordController::class, 'verifyOtp'])->name('admin.forgot-password.verify-otp');
+Route::post('/admin/forgot-password/reset', [ForgotPasswordController::class, 'resetPassword'])->name('admin.forgot-password.reset');

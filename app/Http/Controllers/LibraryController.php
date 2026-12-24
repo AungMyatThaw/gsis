@@ -39,7 +39,7 @@ class LibraryController extends Controller
         ];
 
         if ($request->ajax()) {
-            return view('pages.partials.library-folders-table', $viewData);
+            return view('components.library.folders-table', $viewData);
         }
 
         return view('pages.library', $viewData);
@@ -83,7 +83,7 @@ class LibraryController extends Controller
         ];
 
         if ($request->ajax()) {
-            return view('pages.partials.library-folders-table', $viewData);
+            return view('components.library.folders-table', $viewData);
         }
 
         return view('pages.library', $viewData);
@@ -158,7 +158,7 @@ class LibraryController extends Controller
         ];
 
         if ($request->ajax()) {
-            return view('pages.partials.library-books-table', $viewData);
+            return view('components.library.books-table', $viewData);
         }
 
         return view('pages.library-books', $viewData);

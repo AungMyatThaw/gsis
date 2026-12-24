@@ -6,7 +6,7 @@
     <link href="{{ asset('css/library.css') }}" rel="stylesheet">
     <style>
         .library-tabs { display:flex; gap:0.75rem;  flex-wrap:wrap; margin: 0 auto 1.5rem; }
-        .library-tab { display:inline-flex; align-items:center; gap:0.5rem; padding:0.5rem 0.75rem; border-radius:9999px; border:1px solid var(--gsis-border); background:#fff; color:var(--gsis-text); text-decoration:none; font-weight:600; font-size:0.92rem; }
+        .library-tab { display:inline-flex; align-items:center; gap:0.5rem; padding:0.5rem 0.75rem; border-radius:0.65rem; border:1px solid var(--gsis-border); background:#fff; color:var(--gsis-text); text-decoration:none; font-weight:600; font-size:0.92rem; }
         .library-tab.is-active { background:var(--gsis-primary); color:#fff; border-color:var(--gsis-primary); }
         .library-access-card { max-width:520px; margin:0 auto; background:#fff; border:1px solid var(--gsis-border); border-radius:1rem; padding:1.5rem; box-shadow:0 10px 24px rgba(17,24,39,.06); }
         .library-access-card h2 { margin:0 0 0.35rem; font-family:var(--font-serif); color:var(--gsis-primary); font-size:1.35rem; }
@@ -87,7 +87,7 @@
             <div class="library-access-card">
                 <h2>Student Login</h2>
                 <p>Login once to view Advanced folders assigned to you.</p>
-                <form id="libraryAdvancedAccessForm" class="library-create-form">
+                <form id="libraryAdvancedAccessForm" class="library-create-form" data-access-url="{{ route('library.advanced.access') }}">
                     @csrf
                     <div class="library-form-field">
                         <label for="library_student_name">Student Name</label>
@@ -114,7 +114,7 @@
                 </div>
             @endif
 
-            @include('pages.partials.library-folders-table')
+            @include('components.library.folders-table')
         @endif
     </div>
 </main>
@@ -122,70 +122,7 @@
 
 @section('scripts')
 @if ($activeType === 'advanced' && !$advancedStudent)
-<script>
-document.getElementById('libraryAdvancedAccessForm').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const errorEl = document.getElementById('libraryAccessError');
-    errorEl.style.display = 'none';
-    const formData = new FormData(this);
-    try {
-        const res = await fetch(@json(route('library.advanced.access')), {
-            method: 'POST',
-            headers: { 'X-CSRF-TOKEN': formData.get('_token'), 'Accept': 'application/json' },
-            body: formData
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-            errorEl.textContent = data.message || 'Access denied.';
-            errorEl.style.display = 'block';
-            return;
-        }
-        window.location.href = data.redirect;
-    } catch (err) {
-        errorEl.textContent = 'Unable to verify access. Please try again.';
-        errorEl.style.display = 'block';
-    }
-});
-</script>
+<script src="{{ asset('js/library-access.js') }}" defer></script>
 @endif
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    async function swapLibraryTable(url, push) {
-        const table = document.getElementById('library-table');
-        if (!table) return;
-        table.style.opacity = '0.6';
-        try {
-            const res = await fetch(url, {
-                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' },
-                credentials: 'same-origin'
-            });
-            if (!res.ok) throw new Error('Request failed');
-            const html = await res.text();
-            const wrap = document.createElement('div');
-            wrap.innerHTML = html.trim();
-            const next = wrap.querySelector('#library-table') || wrap.firstElementChild;
-            if (!next) throw new Error('Invalid response');
-            table.replaceWith(next);
-            if (push) window.history.pushState({ libraryTable: true }, '', url);
-        } catch (e) {
-            window.location.href = url;
-        } finally {
-            const t = document.getElementById('library-table');
-            if (t) t.style.opacity = '';
-        }
-    }
-
-    document.addEventListener('click', function (e) {
-        const link = e.target.closest('#library-table .library-sort-link, #library-table .library-pagination a');
-        if (!link) return;
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        swapLibraryTable(link.href, true);
-    });
-
-    window.addEventListener('popstate', function () {
-        swapLibraryTable(window.location.href, false);
-    });
-});
-</script>
+<script src="{{ asset('js/library-table.js') }}" defer></script>
 @endsection

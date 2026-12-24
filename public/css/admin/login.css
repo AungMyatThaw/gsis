@@ -1,0 +1,190 @@
+/* ================================
+   1. Neumorphism Variables & Page
+   ================================ */
+:root {
+    --neu-bg: #EBECF0;
+    --neu-shadow-light: #FFFFFF;
+    --neu-shadow-dark: #BABECC;
+    --neu-text: #374151;
+    --neu-muted: #6B7280;
+}
+
+.neu-login-page {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--neu-bg);
+    font-family: var(--font-sans, 'Be Vietnam Pro', system-ui, sans-serif);
+    color: var(--neu-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+/* ================================
+   2. Form Card Container
+   ================================ */
+.neu-login-wrapper {
+    width: 100%;
+    max-width: 400px;
+}
+
+.neu-login-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    padding: 2.25rem 2rem;
+    border-radius: 1.75rem;
+    background-color: var(--neu-bg);
+    box-shadow: -8px -8px 20px var(--neu-shadow-light), 8px 8px 20px var(--neu-shadow-dark);
+    box-sizing: border-box;
+}
+
+/* ================================
+   3. Rounded Rectangle Logo
+   ================================ */
+.neu-logo-box {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 1.25rem;
+    padding: 0.45rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--neu-bg);
+    box-shadow: -6px -6px 14px var(--neu-shadow-light), 6px 6px 14px var(--neu-shadow-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.neu-logo-box img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0.9rem;
+    object-fit: cover;
+    display: block;
+}
+
+/* ================================
+   4. Neumorphic Inputs
+   ================================ */
+.neu-field {
+    width: 100%;
+    position: relative;
+}
+
+.neu-input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    border-radius: 0.65rem;
+    padding: 0.95rem 1.35rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--neu-text);
+    background-color: var(--neu-bg);
+    box-shadow: inset 2px 2px 5px var(--neu-shadow-dark), inset -5px -5px 10px var(--neu-shadow-light);
+    transition: box-shadow 0.2s ease;
+    box-sizing: border-box;
+    appearance: none;
+}
+
+.neu-input::placeholder {
+    color: var(--neu-muted);
+}
+
+.neu-input:focus {
+    box-shadow: inset 1px 1px 2px var(--neu-shadow-dark), inset -1px -1px 2px var(--neu-shadow-light);
+}
+
+.neu-input-password {
+    padding-right: 3rem;
+}
+
+.neu-eye-btn {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--neu-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: color 0.2s ease;
+}
+
+.neu-eye-btn:hover {
+    color: var(--gsis-primary, #243B82);
+}
+
+/* ================================
+   5. Neumorphic Login Button
+   ================================ */
+.neu-login-btn {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    border-radius: 0.65rem;
+    padding: 0.95rem 1.5rem;
+    margin-top: 0.25rem;
+    background-color: var(--neu-bg);
+    color: var(--gsis-primary, #243B82);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: -5px -5px 20px var(--neu-shadow-light), 5px 5px 20px var(--neu-shadow-dark);
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.neu-login-btn:hover {
+    box-shadow: -2px -2px 5px var(--neu-shadow-light), 2px 2px 5px var(--neu-shadow-dark);
+}
+
+.neu-login-btn:active {
+    box-shadow: inset 1px 1px 2px var(--neu-shadow-dark), inset -1px -1px 2px var(--neu-shadow-light);
+}
+
+/* ================================
+   6. Error & Forgot Password
+   ================================ */
+.neu-error-msg {
+    width: 100%;
+    margin: -0.5rem 0 -0.25rem;
+    padding: 0 0.75rem;
+    font-size: 0.85rem;
+    color: var(--gsis-accent, #E85D45);
+    text-align: center;
+    min-height: 1.15rem;
+}
+
+.neu-error-msg:empty {
+    display: none;
+}
+
+.neu-forgot-wrap {
+    margin-top: 0.25rem;
+    text-align: center;
+}
+
+.neu-forgot-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--neu-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.neu-forgot-link:hover {
+    color: var(--gsis-primary, #243B82);
+}

@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Enrollment extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = ['student_id', 'academic_year_id', 'class_id'];
 
     public function student(): BelongsTo
@@ -14,13 +16,13 @@ class Enrollment extends Model
         return $this->belongsTo(Student::class);
     }
 
-    public function schoolClass(): BelongsTo
-    {
-        return $this->belongsTo(SchoolClass::class, 'class_id');
-    }
-
     public function academicYear(): BelongsTo
     {
         return $this->belongsTo(AcademicYear::class);
+    }
+
+    public function schoolClass(): BelongsTo
+    {
+        return $this->belongsTo(SchoolClass::class, 'class_id');
     }
 }

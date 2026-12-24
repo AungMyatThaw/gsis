@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AcademicCalendar extends Model
 {
+    protected $table = 'academic_calendars';
+
+    const UPDATED_AT = null;
+
     protected $fillable = [
         'category_id',
         'academic_year_id',

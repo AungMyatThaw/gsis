@@ -7,19 +7,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class SchoolClass extends Model
 {
-    public $timestamps = false;
-
     protected $table = 'classes';
+
+    public $timestamps = false;
 
     protected $fillable = ['grade'];
 
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class, 'class_id');
-    }
-
-    public function libraryAssignments(): HasMany
-    {
-        return $this->hasMany(LibraryAssignment::class, 'class_id');
     }
 }

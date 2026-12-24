@@ -43,7 +43,7 @@ class LibraryController extends Controller
         ];
 
         if ($request->ajax()) {
-            return view('pages.admin.library.partials.folders-table', $viewData);
+            return view('components.admin.library.folders-table', $viewData);
         }
 
         return view('pages.admin.library.library', $viewData);
@@ -92,7 +92,7 @@ class LibraryController extends Controller
         ];
 
         if ($request->ajax()) {
-            return view('pages.admin.library.partials.books-table', $viewData);
+            return view('components.admin.library.books-table', $viewData);
         }
 
         return view('pages.admin.library.library-folder', $viewData);

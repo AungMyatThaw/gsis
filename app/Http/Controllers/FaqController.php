@@ -9,7 +9,7 @@ class FaqController extends Controller
 {
     public function index()
     {
-        $faqs = Faq::all();
+        $faqs = Faq::get();
         return view('pages.faq', compact('faqs'));
     }
 }

@@ -1,0 +1,416 @@
+.app-modal {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1.25rem;
+    width: min(92vw, 560px);
+    max-height: 90vh;
+    overflow: auto;
+    background-color: var(--gsis-surface);
+    color: var(--gsis-text);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.app-modal::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+}
+
+/* Prevent page "shake" when a dialog/form opens and the scrollbar disappears.
+   scrollbar-gutter: stable reserves the scrollbar width so the viewport
+   width stays constant and content doesn't jump left/right. */
+html {
+    scrollbar-gutter: stable;
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.app-modal-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem;
+}
+
+.app-modal-title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    margin: 0;
+}
+
+.app-modal-text {
+    margin: 0;
+    font-size: 0.935rem;
+    line-height: 1.6;
+    color: var(--gsis-text-muted);
+}
+
+.app-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.app-field label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gsis-primary);
+}
+
+.app-required {
+    margin-left: 0.1rem;
+    color: var(--gsis-accent);
+    font-weight: 700;
+}
+
+.app-field input,
+.app-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.935rem;
+    color: var(--gsis-text);
+}
+
+.app-field input:focus,
+.app-field textarea:focus {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 1px;
+}
+
+.app-field textarea {
+    resize: vertical;
+}
+
+.app-error {
+    margin: 0;
+    font-size: 0.825rem;
+    color: #b42318;
+}
+
+.app-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+
+.btn-modal-cancel,
+.btn-modal-save,
+.btn-modal-danger {
+    padding: 0.6rem 1.4rem;
+    border-radius: 0.65rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.btn-modal-cancel {
+    background: transparent;
+    border: 1.5px solid var(--gsis-border);
+    color: var(--gsis-text);
+}
+
+.btn-modal-cancel:hover {
+    background-color: var(--gsis-bg);
+}
+
+.btn-modal-save {
+    background-color: var(--gsis-accent);
+    border: 1.5px solid var(--gsis-accent);
+    color: #ffffff;
+}
+
+.btn-modal-save:hover {
+    background-color: var(--gsis-accent-hover);
+    border-color: var(--gsis-accent-hover);
+}
+
+.btn-modal-danger {
+    background-color: #b42318;
+    border: 1.5px solid #b42318;
+    color: #ffffff;
+}
+
+.btn-modal-danger:hover {
+    background-color: #8e1b12;
+    border-color: #8e1b12;
+}
+
+/* ---------- Notice modal: X close button ---------- */
+.app-modal-box--with-close {
+    position: relative;
+}
+
+.app-modal-box--with-close .app-modal-title {
+    padding-right: 2.5rem;
+}
+
+.app-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 0.65rem;
+    background: transparent;
+    color: var(--gsis-text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.app-modal-close:hover {
+    background-color: var(--gsis-bg);
+    color: var(--gsis-text);
+}
+
+/* ---------- Form password toggle ---------- */
+.app-password-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.app-password-input input {
+    padding-right: 2.6rem;
+}
+
+.app-password-input .btn-toggle-pw {
+    position: absolute;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--gsis-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-password-input .btn-toggle-pw:hover {
+    color: var(--gsis-primary);
+}
+
+/* ---------- Year/Grade comparison modal ---------- */
+#student-year-grade-modal,
+#bulk-assign-modal {
+    width: min(94vw, 700px);
+}
+
+#student-year-grade-modal .app-modal-box,
+#bulk-assign-modal .app-modal-box {
+    gap: 1.15rem;
+}
+
+#student-year-grade-modal .app-modal-actions,
+#bulk-assign-modal .app-modal-actions {
+    padding-top: 0.25rem;
+}
+
+.yg-name {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.9rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2fa 100%);
+}
+
+.yg-name label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gsis-text-muted);
+}
+
+.yg-name .yg-display {
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+    text-align: right;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.yg-compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.85rem;
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+}
+
+.yg-arrow {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    flex: 0 0 auto;
+    border-radius: 0.65rem;
+    border: 1px solid var(--gsis-border);
+    background: #ffffff;
+    color: var(--gsis-accent);
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+
+.yg-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.95rem;
+    background-color: #f8fafc;
+}
+
+.yg-col--current {
+    opacity: 1;
+}
+
+.yg-col--new {
+    background-color: #ffffff;
+    border-color: rgba(232, 93, 69, 0.35);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.yg-col-label {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.28rem 0.65rem;
+    border-radius: 0.65rem;
+    background-color: #e9edf7;
+    color: var(--gsis-primary);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.yg-col-label::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 0.65rem;
+    background-color: currentColor;
+    opacity: 0.75;
+}
+
+.yg-col--new .yg-col-label {
+    background-color: rgba(232, 93, 69, 0.12);
+    color: var(--gsis-accent);
+}
+
+.yg-col .app-field,
+.yg-col .gsis-field {
+    gap: 0.3rem;
+}
+
+.yg-col .app-field label,
+.yg-col .gsis-field-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gsis-text-muted);
+}
+
+.yg-field--current label {
+    color: var(--gsis-text-muted);
+}
+
+.yg-col .yg-display {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.7rem;
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.935rem;
+    font-weight: 600;
+    color: var(--gsis-text);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+/* Compact NEW year/grade dropdowns */
+.yg-field--new .gsis-dropdown-trigger {
+    height: 2.5rem;
+    padding: 0 2.2rem 0 0.8rem;
+    border-radius: 0.7rem;
+    font-size: 0.935rem;
+}
+
+.yg-field--new .gsis-dropdown-trigger .gsis-select-chevron {
+    right: 0.75rem;
+}
+
+.yg-col .app-error,
+.yg-col .gsis-field-error {
+    font-size: 0.78rem;
+}
+
+.yg-warning {
+    margin: 0;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid rgba(180, 35, 24, 0.25);
+    border-radius: 0.6rem;
+    background-color: rgba(180, 35, 24, 0.06);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #b42318;
+}
+
+@media (max-width: 560px) {
+    .yg-compare {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .yg-arrow {
+        justify-self: center;
+        transform: rotate(90deg);
+    }
+
+    .yg-name {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+
+    .yg-name .yg-display {
+        text-align: left;
+    }
+}

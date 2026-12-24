@@ -360,7 +360,7 @@ class CalendarController extends Controller
             ])->errorBag('calendar');
         }
 
-        $folders = ['all', 'primary', 'secondary', 'preIGCSE'];
+        $folders = ['all', 'primary', 'secondary', 'reception'];
 
         $validated = $request->validateWithBag('calendar', [
             'category_id' => ['required', 'integer', Rule::exists('calendar_categories', 'id')->whereIn('slug', $folders)],

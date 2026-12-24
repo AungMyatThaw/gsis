@@ -28,7 +28,6 @@
                 <span aria-hidden="true">&gt;</span>
                 <span>Academic Calendars</span>
             </nav>
-
             <h1 class="calendar-title">Academic Calendars</h1>
             <p class="calendar-subtitle">
                 Explore term dates, school holidays, and key academic events at Global Stars International School.
@@ -342,149 +341,13 @@
                 </form>
             </div>
         </div>
-
-        <div class="calendar-confirm-modal" id="calendarDeleteConfirmModal" aria-hidden="true">
-            <div class="calendar-confirm-overlay" data-calendar-confirm-close="1"></div>
-            <div class="calendar-confirm-dialog gsis-card-shadow" role="dialog" aria-modal="true" aria-labelledby="calendarDeleteConfirmTitle">
-                <div>
-                    <h2 id="calendarDeleteConfirmTitle" class="calendar-confirm-title">Delete Selected Calendars</h2>
-                    <p id="calendarDeleteConfirmText" class="calendar-confirm-text">This cannot be undone.</p>
-                </div>
-                <div class="calendar-confirm-actions">
-                    <button type="button" class="calendar-btn calendar-btn-cancel" id="calendarDeleteCancelBtn">Cancel</button>
-                    <button type="button" class="calendar-btn calendar-btn-danger" id="calendarDeleteConfirmBtn">Delete</button>
-                </div>
-            </div>
-        </div>
-
-        <x-loading-modal
-            id="calendarUploadLoadingModal"
-            title="Uploading Calendar"
-            text="Please wait while the calendar is being uploaded and processed."
-        />
+        @include('components.admin.calendar.delete-modal')
     </div>
 </main>
 @endsection
 
 @section('scripts')
     <script src="{{ asset('js/calendar.js') }}" defer></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const form = document.getElementById('calendarUploadForm');
-            const modal = document.getElementById('calendarUploadLoadingModal');
-            const submitBtn = document.getElementById('calendarUploadSubmitBtn');
-            if (form && modal && submitBtn) {
-                form.addEventListener('submit', function () {
-                    if (!form.checkValidity()) return;
-                    modal.classList.add('is-open');
-                    modal.setAttribute('aria-hidden', 'false');
-                    document.body.style.overflow = 'hidden';
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = 'Uploading...';
-                });
-            }
-
-            const deleteForm = document.getElementById('calendarDeleteForm');
-            const deleteBtn = document.getElementById('calendarDeleteBtn');
-            const checkboxes = Array.from(document.querySelectorAll('.js-calendar-select'));
-
-            function syncDeleteBtn() {
-                if (!deleteBtn) return;
-                const count = checkboxes.filter(function (cb) { return cb.checked; }).length;
-                deleteBtn.disabled = count === 0;
-                deleteBtn.querySelector('span').textContent = count > 0 ? ('Delete Selected (' + count + ')') : 'Delete Selected';
-            }
-
-            checkboxes.forEach(function (cb) { cb.addEventListener('change', syncDeleteBtn); });
-            syncDeleteBtn();
-
-            const confirmModal = document.getElementById('calendarDeleteConfirmModal');
-            const confirmText = document.getElementById('calendarDeleteConfirmText');
-            const confirmBtn = document.getElementById('calendarDeleteConfirmBtn');
-            const cancelConfirmBtn = document.getElementById('calendarDeleteCancelBtn');
-            let deleteConfirmed = false;
-
-            function openDeleteConfirm(message) {
-                if (!confirmModal) return;
-                if (confirmText) confirmText.textContent = message;
-                confirmModal.classList.add('is-open');
-                confirmModal.setAttribute('aria-hidden', 'false');
-                document.body.style.overflow = 'hidden';
-            }
-            function closeDeleteConfirm() {
-                if (!confirmModal) return;
-                confirmModal.classList.remove('is-open');
-                confirmModal.setAttribute('aria-hidden', 'true');
-                document.body.style.overflow = '';
-            }
-
-            if (cancelConfirmBtn) cancelConfirmBtn.addEventListener('click', closeDeleteConfirm);
-            if (confirmModal) {
-                confirmModal.querySelectorAll('[data-calendar-confirm-close="1"]').forEach(function (el) {
-                    el.addEventListener('click', closeDeleteConfirm);
-                });
-            }
-            async function submitCalendarDelete() {
-                const selected = checkboxes.filter(function (cb) { return cb.checked; });
-                if (selected.length === 0) return;
-                if (modal) {
-                    const title = modal.querySelector('.library-modal-title');
-                    const text = modal.querySelector('p');
-                    if (title) title.textContent = 'Deleting Calendars';
-                    if (text) text.textContent = 'Please wait while selected calendars are being deleted.';
-                    modal.classList.add('is-open');
-                    modal.setAttribute('aria-hidden', 'false');
-                    document.body.style.overflow = 'hidden';
-                }
-                if (deleteBtn) deleteBtn.disabled = true;
-                try {
-                    const fd = new FormData(deleteForm);
-                    const res = await fetch(deleteForm.action, {
-                        method: 'POST',
-                        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
-                        body: fd,
-                        credentials: 'same-origin'
-                    });
-                    const data = await res.json().catch(() => ({}));
-                    if (!res.ok || !data.ok) throw new Error(data.message || 'Delete failed.');
-                    selected.forEach(function (cb) {
-                        const card = cb.closest('.calendar-card');
-                        if (card) card.remove();
-                    });
-                    syncDeleteBtn();
-                } catch (err) {
-                    window.alert(err.message || 'Delete failed.');
-                } finally {
-                    if (modal) {
-                        modal.classList.remove('is-open');
-                        modal.setAttribute('aria-hidden', 'true');
-                    }
-                    document.body.style.overflow = '';
-                    if (deleteBtn) deleteBtn.disabled = false;
-                    deleteConfirmed = false;
-                }
-            }
-
-            if (confirmBtn && deleteForm) {
-                confirmBtn.addEventListener('click', function () {
-                    deleteConfirmed = true;
-                    closeDeleteConfirm();
-                    submitCalendarDelete();
-                });
-            }
-
-            if (deleteForm) {
-                deleteForm.addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    const count = checkboxes.filter(function (cb) { return cb.checked; }).length;
-                    if (count === 0) return;
-                    if (!deleteConfirmed) {
-                        openDeleteConfirm('Delete ' + count + ' selected calendar(s)? This cannot be undone.');
-                        return;
-                    }
-                    submitCalendarDelete();
-                });
-            }
-        });
-    </script>
+    <script src="{{ asset('js/admin/calendar-upload.js') }}" defer></script>
+    <script src="{{ asset('js/admin/calendar-delete.js') }}" defer></script>
 @endsection

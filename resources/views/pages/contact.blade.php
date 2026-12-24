@@ -12,7 +12,7 @@
 
         <header class="contact-header">
             <nav class="contact-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Home</a>
+                <a href="{{ (auth()->check() && in_array(auth()->user()->role, ['super_admin', 'page_admin'], true)) ? route('admin.home.index') : route('home') }}">Home</a>
                 <span aria-hidden="true">&gt;</span>
                 <span>Contact Us</span>
             </nav>

@@ -14,7 +14,7 @@
         .library-panel-title { font-family: var(--font-serif); font-size:1.35rem; font-weight:700; color:var(--gsis-primary); margin:0; }
         .library-panel-sub { margin:0.3rem 0 0; color:var(--gsis-text-muted); font-size:0.9rem; }
         .library-folder-meta { display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem; align-items: center; justify-content: center; }
-        .library-pill { display:inline-flex; align-items:center; gap:0.35rem; padding:0.3rem 0.8rem; border-radius:9999px; background:#EEF2FA; color:var(--gsis-primary); font-size:0.78rem; font-weight:600; }
+        .library-pill { display:inline-flex; align-items:center; gap:0.35rem; padding:0.3rem 0.8rem; border-radius:0.65rem; background:#EEF2FA; color:var(--gsis-primary); font-size:0.78rem; font-weight:600; }
         .library-pill.accent { background: rgba(232,93,69,0.12); color: var(--gsis-accent); }
         .library-divider { border:0; border-top:1px solid var(--gsis-border); margin:1.25rem 0; }
         .library-section-title { font-size:0.95rem; font-weight:700; color:var(--gsis-primary); margin:0 0 0.85rem; }
@@ -23,7 +23,8 @@
         .library-form-grid > *, .library-upload-grid > * { min-width: 0; }
         @media (max-width: 768px) { .library-form-grid, .library-upload-grid { grid-template-columns: 1fr; } }
         .library-classes { display:flex; flex-wrap:wrap; gap:0.65rem 1rem; }
-        .library-class-option { display:inline-flex; align-items:center; gap:0.55rem; padding:0.55rem 0.85rem; border:1px solid var(--gsis-border); border-radius:0.75rem; background:#fff; color:var(--gsis-text); font-size:0.88rem; font-weight:500; cursor:pointer; }
+        .library-class-option { display:inline-flex; align-items:center; gap:0.55rem; padding:0.55rem 0.85rem; border:1px solid var(--gsis-border); border-radius:0.75rem; background:#fff; color:var(--gsis-text); font-size:0.88rem; font-weight:500; cursor:pointer; max-width:100%; min-width:0; }
+        .library-class-option span { min-width:0; overflow-wrap:anywhere; }
         .library-class-option input { width:1rem; height:1rem; accent-color: var(--gsis-primary); }
         .library-books { list-style:none; margin:0; padding:0; display:grid; gap:0.6rem; }
         .library-book-item {
@@ -121,6 +122,16 @@
     }
         @keyframes gradience-slide { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
         .gradience { background: linear-gradient(90deg, #243B82, #5B8DEF, #243B82) !important; background-size: 200% 100% !important; animation: gradience-slide 1.5s ease infinite; color: #fff !important; border-color: transparent !important; }
+        .class-label-short { display:none; }
+        @media (max-width: 768px) {
+            .class-label-full { display:none; }
+            .class-label-short { display:inline; }
+            .library-class-group { flex-wrap: wrap; }
+            .library-class-group .library-class-option { flex: 0 0 calc(25% - 0.75rem); justify-content:center; }
+        }
+        @media (max-width: 420px) {
+            .library-class-group .library-class-option { flex: 0 0 calc(33.333% - 0.75rem); }
+        }
     </style>
 @endsection
 
@@ -148,7 +159,7 @@
             </nav>
             <h1 class="library-title">{{ $folder->folder_name }}</h1>
             <p class="library-subtitle">Manage this folder's name, class assignments, and uploaded books.</p>
-            <div class="library-folder-meta">
+            <div class="library-folder-meta" style="justify-content:flex-start;">
                 <span class="library-pill"><i class="ti {{ $folder->isFree() ? 'ti-book' : 'ti-lock' }}" aria-hidden="true"></i>{{ $folder->isFree() ? 'Free Resources' : 'Advanced' }}</span>
                 <span class="library-pill"><i class="ti ti-book-2" aria-hidden="true"></i>{{ $folder->books->count() }} {{ \Illuminate\Support\Str::plural('book', $folder->books->count()) }}</span>
                 @if($folder->isAdvanced())
@@ -209,9 +220,9 @@
                     @csrf
                     <div class="library-form-field">
                         
-                        <div class="library-form-actions" style="justify-content:space-between; align-items:center; width: 100%; margin:0 0 0.85rem;">
-                            <label>Assign to Classes</label>
-                            <button type="submit" class="library-action-btn" id="update-assign">Update Assignment</button>
+                        <div class="library-form-actions" style="justify-content:space-between; align-items:center; width: 100%; margin:0 0 0.85rem; flex-wrap:wrap; gap:0.75rem;">
+                            <label style="min-width:0;">Assign to Classes</label>
+                            <button type="submit" class="library-action-btn" id="update-assign" style="max-width:100%;">Update Assignment</button>
                         </div>
                         <div class="library-classes">
 
@@ -234,7 +245,15 @@
                                             value="{{ $class->id }}"
                                             {{ $folder->classes->contains('id', $class->id) ? 'checked' : '' }}
                                         >
-                                        <span>{{ $class->grade }}</span>
+                                        @php($__shortGrade = match($class->grade) {
+                                            'Preschool' => 'Pre',
+                                            'Primary-1' => 'P-1', 'Primary-2' => 'P-2', 'Primary-3' => 'P-3', 'Primary-4' => 'P-4', 'Primary-5' => 'P-5', 'Primary-6' => 'P-6',
+                                            'Secondary-1' => 'S-1', 'Secondary-2' => 'S-2', 'Secondary-3' => 'S-3',
+                                            'IGCSE O Level' => 'O Lvl', 'Pre-IGCSE' => 'Pre-IGCSE',
+                                            default => $class->grade,
+                                        })
+                                        <span class="class-label-full">{{ $class->grade }}</span>
+                                        <span class="class-label-short">{{ $__shortGrade }}</span>
                                     </label>
                                 @endforeach
                             </div>
@@ -253,7 +272,15 @@
                                             value="{{ $class->id }}"
                                             {{ $folder->classes->contains('id', $class->id) ? 'checked' : '' }}
                                         >
-                                        <span>{{ $class->grade }}</span>
+                                        @php($__shortGrade = match($class->grade) {
+                                            'Preschool' => 'Pre',
+                                            'Primary-1' => 'P-1', 'Primary-2' => 'P-2', 'Primary-3' => 'P-3', 'Primary-4' => 'P-4', 'Primary-5' => 'P-5', 'Primary-6' => 'P-6',
+                                            'Secondary-1' => 'S-1', 'Secondary-2' => 'S-2', 'Secondary-3' => 'S-3',
+                                            'IGCSE O Level' => 'O Lvl', 'Pre-IGCSE' => 'Pre-IGCSE',
+                                            default => $class->grade,
+                                        })
+                                        <span class="class-label-full">{{ $class->grade }}</span>
+                                        <span class="class-label-short">{{ $__shortGrade }}</span>
                                     </label>
                                 @endforeach
                             </div>
@@ -271,7 +298,15 @@
                                             value="{{ $class->id }}"
                                             {{ $folder->classes->contains('id', $class->id) ? 'checked' : '' }}
                                         >
-                                        <span>{{ $class->grade }}</span>
+                                        @php($__shortGrade = match($class->grade) {
+                                            'Preschool' => 'Pre',
+                                            'Primary-1' => 'P-1', 'Primary-2' => 'P-2', 'Primary-3' => 'P-3', 'Primary-4' => 'P-4', 'Primary-5' => 'P-5', 'Primary-6' => 'P-6',
+                                            'Secondary-1' => 'S-1', 'Secondary-2' => 'S-2', 'Secondary-3' => 'S-3',
+                                            'IGCSE O Level' => 'O Lvl', 'Pre-IGCSE' => 'Pre-IGCSE',
+                                            default => $class->grade,
+                                        })
+                                        <span class="class-label-full">{{ $class->grade }}</span>
+                                        <span class="class-label-short">{{ $__shortGrade }}</span>
                                     </label>
                                 @endforeach
                             </div>
@@ -332,7 +367,7 @@
                         {{ $errors->libraryBookUpdate->first() }}
                     </div>
                 @endif
-                @include('pages.admin.library.partials.books-table')
+                @include('components.admin.library.books-table')
             </section>
         </div>
     </div>
@@ -367,400 +402,8 @@
 @endsection
 
 @section('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const updateAssignBtn = document.getElementById('update-assign');
-    document.querySelectorAll('.library-class-option input[type="checkbox"]').forEach(function (checkbox) {
-        checkbox.addEventListener('change', function () {
-            if (updateAssignBtn) updateAssignBtn.classList.add('gradience');
-        });
-    });
-
-    const renameInput = document.getElementById('folder_name_{{ $folder->id }}');
-    const saveBtn = document.getElementById('save-btn');
-    if (renameInput && saveBtn) {
-        renameInput.addEventListener('input', function () {
-            saveBtn.classList.add('gradience');
-        });
-    }
-    const folderRenameToggle = document.getElementById('folder-rename-toggle');
-    const folderRenameCancel = document.getElementById('folder-rename-cancel');
-    const folderRenameDisplay = document.getElementById('folder-rename-display');
-    const folderRenameForm = document.getElementById('folder-rename-form');
-    function openFolderRename() {
-        if (folderRenameDisplay) folderRenameDisplay.style.display = 'none';
-        if (folderRenameForm) folderRenameForm.style.display = 'block';
-        if (renameInput) { renameInput.focus(); renameInput.select(); }
-    }
-    function closeFolderRename() {
-        if (folderRenameForm) folderRenameForm.style.display = 'none';
-        if (folderRenameDisplay) folderRenameDisplay.style.display = 'flex';
-    }
-    if (folderRenameToggle) folderRenameToggle.addEventListener('click', openFolderRename);
-    if (folderRenameCancel) folderRenameCancel.addEventListener('click', closeFolderRename);
-    function setBookRowEditMode(row, editing) {
-        const display = row.querySelector('.js-book-name-display');
-        const form = row.querySelector('.js-book-name-edit');
-        const toggle = row.querySelector('.js-book-edit-toggle');
-        const deleteBtn = row.querySelector('.js-book-delete-btn');
-        if (display) display.style.display = editing ? 'none' : 'inline-flex';
-        if (form) form.style.display = editing ? 'inline-flex' : 'none';
-        if (toggle) toggle.innerHTML = editing ? '<i class="ti ti-check"></i>' : '<i class="ti ti-pencil"></i>';
-        if (deleteBtn) {
-            deleteBtn.innerHTML = editing ? '<i class="ti ti-x"></i>' : '<i class="ti ti-trash"></i>';
-            deleteBtn.classList.toggle('is-cancel-edit', editing);
-        }
-        if (editing && form) {
-            const input = form.querySelector('input[name="book_name"]');
-            if (input) { input.focus(); input.select(); }
-        }
-    }
-
-    // Folder rename AJAX
-    if (folderRenameForm) {
-        folderRenameForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const saveBtnEl = document.getElementById('save-btn');
-            if (saveBtnEl) saveBtnEl.disabled = true;
-            try {
-                const fd = new FormData(folderRenameForm);
-                const res = await fetch(folderRenameForm.action, {
-                    method: 'POST',
-                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
-                    body: fd,
-                    credentials: 'same-origin'
-                });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok || !data.ok) {
-                    const msg = (data.errors && (data.errors.folder_name || []).join(' ')) || data.message || 'Rename failed.';
-                    throw new Error(msg);
-                }
-                const name = data.folder_name;
-                const displayName = document.querySelector('#folder-rename-display span');
-                if (displayName) displayName.textContent = name;
-                const title = document.querySelector('.library-title');
-                if (title) title.textContent = name;
-                const breadcrumbLast = document.querySelector('.library-breadcrumb span:last-child');
-                if (breadcrumbLast) breadcrumbLast.textContent = name;
-                closeFolderRename();
-            } catch (err) {
-                window.alert(err.message || 'Rename failed.');
-            } finally {
-                if (saveBtnEl) saveBtnEl.disabled = false;
-            }
-        });
-    }
-
-    // Class assignment AJAX
-    const assignForm = document.getElementById('folder-assign-form');
-    if (assignForm) {
-        assignForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const btn = assignForm.querySelector('button[type="submit"]');
-            if (btn) { btn.disabled = true; btn.dataset.originalText = btn.textContent; btn.textContent = 'Saving...'; }
-            try {
-                const fd = new FormData(assignForm);
-                const res = await fetch(assignForm.action, {
-                    method: 'POST',
-                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
-                    body: fd,
-                    credentials: 'same-origin'
-                });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok || !data.ok) throw new Error(data.message || 'Update failed.');
-                if (btn) { btn.textContent = 'Saved'; setTimeout(() => { btn.textContent = btn.dataset.originalText || 'Update Assignment'; btn.disabled = false; }, 900); }
-            } catch (err) {
-                window.alert(err.message || 'Update failed.');
-                if (btn) { btn.textContent = btn.dataset.originalText || 'Update Assignment'; btn.disabled = false; }
-            }
-        });
-    }
-    async function refreshBooksTable() {
-        const url = new URL(window.location.href);
-        url.hash = '';
-        await swapLibraryTable(url.toString(), false);
-    }
-
-    document.addEventListener('click', async function (e) {
-        const toggle = e.target.closest('.js-book-edit-toggle');
-        if (toggle) {
-            const row = toggle.closest('.js-book-row');
-            if (!row) return;
-            const form = row.querySelector('.js-book-name-edit');
-            if (!form) return;
-            const isEditing = form.style.display !== 'none';
-            if (isEditing) {
-                const input = form.querySelector('input[name="book_name"]');
-                if (!input || !form.reportValidity()) return;
-                toggle.disabled = true;
-                try {
-                    const fd = new FormData(form);
-                    const res = await fetch(form.action, {
-                        method: 'POST',
-                        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
-                        body: fd,
-                        credentials: 'same-origin'
-                    });
-                    const data = await res.json().catch(() => ({}));
-                    if (!res.ok || !data.ok) throw new Error(data.message || 'Rename failed.');
-                    const nameEl = row.querySelector('.library-file-name');
-                    if (nameEl) nameEl.textContent = data.book_name || input.value.trim();
-                    const display = row.querySelector('.js-book-name-display');
-                    const tip = display ? display.querySelector('[data-tip]') : null;
-                    if (tip) tip.setAttribute('data-tip', data.book_name || input.value.trim());
-                    setBookRowEditMode(row, false);
-                } catch (err) {
-                    window.alert(err.message || 'Rename failed.');
-                } finally {
-                    toggle.disabled = false;
-                }
-                return;
-            }
-            setBookRowEditMode(row, true);
-            return;
-        }
-
-        const deleteBtn = e.target.closest('.js-book-delete-btn');
-        if (deleteBtn) {
-            const row = deleteBtn.closest('.js-book-row');
-            if (!row) return;
-            const form = row.querySelector('.js-book-name-edit');
-            const isEditing = form && form.style.display !== 'none';
-            if (isEditing) {
-                e.preventDefault();
-                setBookRowEditMode(row, false);
-            }
-        }
-    });
-    const uploadModal = document.getElementById('libraryUploadLoadingModal');
-    const modalText = document.getElementById('libraryUploadLoadingModalText');
-    function showUploadModal(text) {
-        if (!uploadModal) return;
-        if (modalText) modalText.textContent = text || 'Please wait while your file is being uploaded.';
-        uploadModal.classList.add('is-open');
-        uploadModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
-    function hideUploadModal() {
-        if (!uploadModal) return;
-        uploadModal.classList.remove('is-open');
-        uploadModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    }
-
-    const deleteModal = document.getElementById('folderDeleteLoadingModal');
-    const deleteModalText = document.getElementById('folderDeleteLoadingModalText');
-    function showDeleteModal(text) {
-        if (!deleteModal) return;
-        if (deleteModalText) deleteModalText.textContent = text || 'Please wait while the file is being deleted.';
-        deleteModal.classList.add('is-open');
-        deleteModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function hideDeleteModal() {
-        if (!deleteModal) return;
-        deleteModal.classList.remove('is-open');
-        deleteModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    }
-
-    const bookDeleteConfirmModal = document.getElementById('bookDeleteConfirmModal');
-    const bookDeleteConfirmText = document.getElementById('bookDeleteConfirmText');
-    const bookDeleteConfirmBtn = document.getElementById('bookDeleteConfirmBtn');
-    const bookDeleteCancelBtn = document.getElementById('bookDeleteCancelBtn');
-    let pendingDeleteBookForm = null;
-
-    function openBookDeleteConfirm(form, name) {
-        pendingDeleteBookForm = form;
-        if (bookDeleteConfirmText) {
-            bookDeleteConfirmText.textContent = name
-                ? 'Delete "' + name + '"? This cannot be undone.'
-                : 'Delete this file? This cannot be undone.';
-        }
-        if (!bookDeleteConfirmModal) return;
-        bookDeleteConfirmModal.classList.add('is-open');
-        bookDeleteConfirmModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeBookDeleteConfirm() {
-        pendingDeleteBookForm = null;
-        if (!bookDeleteConfirmModal) return;
-        bookDeleteConfirmModal.classList.remove('is-open');
-        bookDeleteConfirmModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    }
-
-    if (bookDeleteCancelBtn) bookDeleteCancelBtn.addEventListener('click', closeBookDeleteConfirm);
-    if (bookDeleteConfirmModal) {
-        bookDeleteConfirmModal.querySelectorAll('[data-book-delete-close="1"]').forEach(function (el) {
-            el.addEventListener('click', closeBookDeleteConfirm);
-        });
-    }
-    if (bookDeleteConfirmBtn) {
-        bookDeleteConfirmBtn.addEventListener('click', async function () {
-            if (!pendingDeleteBookForm) return;
-            const form = pendingDeleteBookForm;
-            pendingDeleteBookForm = null;
-            closeBookDeleteConfirm();
-            showDeleteModal('Please wait while the file is being deleted.');
-            try {
-                const fd = new FormData(form);
-                const res = await fetch(form.action, {
-                    method: 'POST',
-                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRF-TOKEN': fd.get('_token') },
-                    body: fd,
-                    credentials: 'same-origin'
-                });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok || !data.ok) throw new Error(data.message || 'Delete failed.');
-                hideDeleteModal();
-                await refreshBooksTable();
-            } catch (err) {
-                hideDeleteModal();
-                window.alert(err.message || 'Delete failed.');
-            }
-        });
-    }
-
-        document.addEventListener('submit', function (e) {
-        const form = e.target.closest('.js-book-delete-form');
-        if (!form) return;
-        e.preventDefault();
-        const row = form.closest('.library-row');
-        const nameEl = row ? row.querySelector('.library-file-name') : null;
-        openBookDeleteConfirm(form, nameEl ? nameEl.textContent.trim() : '');
-    });
-
-    document.querySelectorAll('.library-chunk-upload-form').forEach(function (form) {
-        form.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            if (!form.checkValidity()) return;
-
-            const fileInput = form.querySelector('input[type="file"]');
-            const nameInput = form.querySelector('input[name="book_name"]');
-            const statusEl = form.querySelector('.library-chunk-status');
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const file = fileInput.files[0];
-            const bookName = nameInput.value.trim();
-            const chunkUrl = form.dataset.chunkUrl;
-            const csrf = form.querySelector('input[name="_token"]').value;
-
-            if (!file || !bookName) return;
-
-            const extension = (file.name.split('.').pop() || '').toLowerCase();
-            const blockedExtensions = ['php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'phps', 'cgi', 'pl', 'asp', 'aspx', 'jsp', 'exe', 'sh', 'bat', 'cmd', 'com', 'xls', 'xlsx', 'xlsm', 'xlsb', 'csv'];
-
-            if (!extension || blockedExtensions.includes(extension)) {
-                statusEl.style.display = 'block';
-                statusEl.style.color = '#DC2626';
-                statusEl.textContent = 'This file type is not allowed.';
-                return;
-            }
-
-            const chunkSize = 10 * 1024 * 1024;
-            const totalChunks = Math.ceil(file.size / chunkSize);
-            const uploadId = 'up_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
-
-            submitBtn.disabled = true;
-            statusEl.style.display = 'block';
-            statusEl.style.color = 'var(--gsis-text-muted)';
-            statusEl.textContent = 'Starting upload...';
-            showUploadModal('Uploading large file: 0% (0/' + totalChunks + ' chunks)');
-
-            try {
-                for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
-                    const start = chunkIndex * chunkSize;
-                    const end = Math.min(start + chunkSize, file.size);
-                    const chunk = file.slice(start, end);
-
-                    const fd = new FormData();
-                    fd.append('_token', csrf);
-                    fd.append('book_name', bookName);
-                    fd.append('upload_id', uploadId);
-                    fd.append('chunk_index', String(chunkIndex));
-                    fd.append('total_chunks', String(totalChunks));
-                    fd.append('original_name', file.name);
-                    fd.append('chunk', chunk, file.name + '.part');
-
-                    const res = await fetch(chunkUrl, {
-                        method: 'POST',
-                        headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
-                        body: fd,
-                        credentials: 'same-origin'
-                    });
-
-                    let data = {};
-                    try { data = await res.json(); } catch (_) {}
-
-                    if (!res.ok || !data.ok) {
-                        throw new Error(data.message || 'Upload failed at chunk ' + (chunkIndex + 1) + '.');
-                    }
-
-                    const percent = Math.round(((chunkIndex + 1) / totalChunks) * 100);
-                    const msg = 'Uploading large file: ' + percent + '% (' + (chunkIndex + 1) + '/' + totalChunks + ' chunks)';
-                    modalText.textContent = msg;
-                    statusEl.textContent = msg;
-
-                    if (data.completed) {
-                        modalText.textContent = 'Upload complete. Updating list...';
-                        statusEl.style.color = '#166534';
-                        statusEl.textContent = 'Upload complete.';
-                        hideUploadModal();
-                        form.reset();
-                        await refreshBooksTable();
-                        submitBtn.disabled = false;
-                        return;
-                    }
-                }
-
-                throw new Error('Upload did not complete. Please try again.');
-            } catch (err) {
-                hideUploadModal();
-                submitBtn.disabled = false;
-                statusEl.style.display = 'block';
-                statusEl.style.color = '#DC2626';
-                statusEl.textContent = err.message || 'Large upload failed. Please try again.';
-            }
-        });
-    });
-    async function swapLibraryTable(url, push) {
-        const table = document.getElementById('library-table');
-        if (!table) return;
-        table.style.opacity = '0.6';
-        try {
-            const res = await fetch(url, {
-                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' },
-                credentials: 'same-origin'
-            });
-            if (!res.ok) throw new Error('Request failed');
-            const html = await res.text();
-            const wrap = document.createElement('div');
-            wrap.innerHTML = html.trim();
-            const next = wrap.querySelector('#library-table') || wrap.firstElementChild;
-            if (!next) throw new Error('Invalid response');
-            table.replaceWith(next);
-            if (push) window.history.pushState({ libraryTable: true }, '', url);
-        } catch (e) {
-            window.location.href = url;
-        } finally {
-            const t = document.getElementById('library-table');
-            if (t) t.style.opacity = '';
-        }
-    }
-
-    document.addEventListener('click', function (e) {
-        const link = e.target.closest('#library-table .library-sort-link, #library-table .library-pagination a');
-        if (!link) return;
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        swapLibraryTable(link.href, true);
-    });
-
-    window.addEventListener('popstate', function () {
-        swapLibraryTable(window.location.href, false);
-    });
-});
-</script>
+<script src="{{ asset('js/admin/library-table.js') }}" defer></script>
+<script src="{{ asset('js/admin/library-folder-form.js') }}" defer></script>
+<script src="{{ asset('js/admin/library-book.js') }}" defer></script>
+<script src="{{ asset('js/admin/library-upload.js') }}" defer></script>
 @endsection

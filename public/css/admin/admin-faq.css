@@ -1,0 +1,105 @@
+/* Header row: title on the left, Add button on the right */
+.faq-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 2.75rem;
+}
+
+.faq-top .faq-header {
+    margin-bottom: 0;
+}
+
+.btn-faq-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.65rem;
+    background-color: var(--gsis-accent);
+    color: #ffffff;
+    border: 1.5px solid var(--gsis-accent);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn-faq-add:hover {
+    background-color: var(--gsis-accent-hover);
+    border-color: var(--gsis-accent-hover);
+}
+
+/* Make room for the icon buttons beside the chevron */
+/* .faq-item--admin .faq-question-text {
+    padding-right: 5.75rem;
+}
+
+.faq-item-actions {
+    position: absolute;
+    top: 1.025rem;
+    right: 4.2rem;
+    display: flex;
+    gap: 0.4rem;
+} */
+
+/* Reserve space on the right of the question row for the icon buttons */
+.faq-item--admin .faq-question {
+    padding-right: 6.85rem;
+}
+
+/* Pin the icon buttons to the top-right corner, after the chevron */
+.faq-item-actions {
+    position: absolute;
+    top: 1.025rem;
+    right: 1.35rem;
+    display: flex;
+    gap: 0.4rem;
+}
+
+.faq-icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--gsis-border);
+    background-color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.faq-icon-btn:focus-visible {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 2px;
+}
+
+.faq-icon-btn--edit {
+    color: var(--gsis-primary);
+}
+
+.faq-icon-btn--edit:hover {
+    background-color: var(--gsis-primary);
+    border-color: var(--gsis-primary);
+    color: #ffffff;
+}
+
+.faq-icon-btn--delete {
+    color: #b42318;
+}
+
+.faq-icon-btn--delete:hover {
+    background-color: #b42318;
+    border-color: #b42318;
+    color: #ffffff;
+}

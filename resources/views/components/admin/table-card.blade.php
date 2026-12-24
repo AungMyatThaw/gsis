@@ -1,0 +1,52 @@
+@props(['title', 'subtitle' => null, 'wide' => false, 'tableClass' => ''])
+
+<section class="dash-card">
+    <header class="dash-card-head">
+        <div>
+            <div class="dash-card-title-row">
+                <h2 class="dash-card-title">{{ $title }}</h2>
+
+                @isset($info)
+                    <div class="dash-info">
+                        <button type="button" class="dash-info-btn" aria-label="Information about {{ $title }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-info-circle" aria-hidden="true">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                                <path d="M12 9h.01" />
+                                <path d="M11 12h1v4h1" />
+                            </svg>
+                        </button>
+                        <div class="dash-info-tip" role="tooltip">{{ $info }}</div>
+                    </div>
+                @endisset
+            </div>
+
+            @if ($subtitle)
+                <p class="dash-card-sub">{{ $subtitle }}</p>
+            @endif
+        </div>
+
+        @isset($actions)
+            <div class="dash-card-actions">{{ $actions }}</div>
+        @endisset
+    </header>
+
+    @isset($toolbar)
+        <div class="dash-toolbar">{{ $toolbar }}</div>
+    @endisset
+
+    <div class="dash-table-wrap">
+        <table class="dash-table {{ $wide ? 'dash-table--wide' : '' }} {{ $tableClass }}">
+            {{ $slot }}
+        </table>
+    </div>
+
+    @isset($footer)
+        <div class="dash-card-footer">
+            {{ $footer }}
+        </div>
+    @endisset
+</section>

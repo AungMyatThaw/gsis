@@ -3,6 +3,7 @@
 @section('title', 'Create Library Folder')
 
 @section('styles')
+    <link href="{{ asset('css/admin/admin-dashboard.css') }}" rel="stylesheet">
     <link href="{{ asset('css/library.css') }}" rel="stylesheet">
     <style>
         .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); max-width: 720px; }
@@ -83,7 +84,7 @@
         title="Creating Folder"
         text="Please wait while the folder is being created."
     />
-</main>
+</section>
 @endsection
 
 @section('scripts')
