@@ -20,24 +20,9 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProgramController;
 use Illuminate\Support\Facades\Route;
 
-// get township api
-// Route::get('/api/townships', function () {
-//     $json = Storage::get('data/all-townships.json');
-//     $data = json_decode($json, true);
-
-//     $townships = collect($data)
-//         ->pluck('name.en')
-//         ->filter()
-//         ->unique()
-//         ->sort()
-//         ->values();
-
-//     return response()->json($townships);
-// })->name('api.townships');
-
-// Route::get('/', function () {
-//     return view('pages.index');
-// })->name('home');
+// Job Vacancies Routes Import by Ashmoon32
+use App\Http\Controllers\Admin\JobVacancyController as AdminJobVacancyController;
+use App\Http\Controllers\JobVacancyController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -91,8 +76,19 @@ Route::get('/programs/{program}/principal-message', [ProgramController::class, '
 Route::get('/faqs', [FaqController::class, 'index'])
     ->name('faqs');
 
+// Job Vacancies Public Route by Ashmoon32
+Route::get('/job-vacancies', [JobVacancyController::class, 'index'])
+    ->name('job-vacancies');
+
+Route::get('/job-vacancies/{jobVacancy}', [JobVacancyController::class, 'show'])
+    ->name('job-vacancies.show');
+
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('faqs', AdminFaqController::class)->except(['show', 'create', 'edit']);
+
+    // Job Vacancy Admin Routes by Ashmoon32
+    Route::resource('job-vacancies', AdminJobVacancyController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
 
     Route::get('classes', [ClassPageController::class, 'index'])->name('classes.index');
 

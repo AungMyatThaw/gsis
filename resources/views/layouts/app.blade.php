@@ -63,6 +63,10 @@
                 ['label' => 'News', 'url' => route('news')],
                 ['label' => 'Academic Calendar', 'url' => route('calendar.filter')],
                 ['label' => 'FAQ', 'url' => $isAdminUser ? route('admin.faqs.index') : route('faqs')],
+                [
+                    'label' => 'Job Vacancies',
+                    'url' => $isAdminUser ? route('admin.job-vacancies.index') : route('job-vacancies'),
+                ],
             ],
         ],
     ];
