@@ -132,6 +132,85 @@
         @media (max-width: 420px) {
             .library-class-group .library-class-option { flex: 0 0 calc(33.333% - 0.75rem); }
         }
+
+        .js-book-row { cursor: pointer; }
+
+        .admin-library-folder-page { padding-top: 0 !important; }
+        .admin-library-folder-page .library-header { margin-top: 0; }
+
+        .library-viewer-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(17, 24, 39, 0.7);
+            padding: 1rem;
+        }
+
+        .library-viewer-modal.is-open { display: flex; }
+
+        .library-viewer-dialog {
+            background-color: var(--gsis-surface);
+            width: 100%;
+            max-width: 1024px;
+            height: 85vh;
+            border-radius: 1rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        }
+
+        .library-viewer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.25rem;
+            border-bottom: 1px solid var(--gsis-border);
+            background-color: var(--gsis-bg);
+        }
+
+        .library-viewer-title {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gsis-primary);
+            margin: 0;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .library-viewer-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            flex-shrink: 0;
+            border-radius: 0.65rem;
+            border: 1px solid var(--gsis-border);
+            background-color: var(--gsis-surface);
+            color: var(--gsis-primary);
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .library-viewer-close:hover {
+            background-color: var(--gsis-primary);
+            color: #FFFFFF;
+        }
+
+        .library-viewer-frame {
+            width: 100%;
+            flex: 1 1 auto;
+            border: none;
+            background: #ffffff;
+        }
     </style>
 @endsection
 
@@ -147,7 +226,7 @@
 @endphp
 
 @section('content')
-<main class="gsis-library-page gsis-bg-gradient">
+<main class="gsis-library-page gsis-bg-gradient admin-library-folder-page">
     <div class="library-container">
         <header class="library-header">
             <nav class="library-breadcrumb" aria-label="Breadcrumb">
@@ -192,20 +271,20 @@
                             <span>Rename</span>
                         </button>
                     </div>
-                    <form id="folder-rename-form" action="{{ route('admin.library.folders.update', $folder) }}" method="POST" style="display:{{ $folderRenameHasError ? 'block' : 'none' }}; margin:0;">
+                    <form id="folder-rename-form" action="{{ route('admin.library.folders.update', $folder) }}" method="POST" style="display:{{ $folderRenameHasError ? 'block' : 'none' }}; margin:0;" data-no-page-loader>
                         @csrf
                         @method('PUT')
-                        <div class="library-form-grid">
-                            <div class="library-form-field" style="margin:0;">
-                                <label for="folder_name_{{ $folder->id }}">Rename Folder</label>
-                                <input type="text" id="folder_name_{{ $folder->id }}" name="folder_name" value="{{ old('folder_name', $folder->folder_name) }}" maxlength="250" required>
-                                @error('folder_name', 'libraryFolderUpdate')
-                                    <p class="library-form-error">{{ $message }}</p>
-                                @enderror
-                            </div>
-                            <div class="library-form-actions" style="margin:0; justify-content:flex-start;">
-                                <button type="submit" class="library-action-btn" id="save-btn">Save Name</button>
-                                <button type="button" class="library-action-btn" id="folder-rename-cancel">Cancel</button>
+                        <div class="library-form-field" style="margin:0;">
+                            <label for="folder_name_{{ $folder->id }}">Rename Folder</label>
+                            <div class="folder-rename-input-row">
+                                <div class="folder-rename-input-wrap">
+                                    <input type="text" id="folder_name_{{ $folder->id }}" name="folder_name" value="{{ old('folder_name', $folder->folder_name) }}" maxlength="250" required>
+                                    <p class="library-form-error" id="folder-rename-error" style="display:{{ $folderRenameHasError ? 'block' : 'none' }}; margin:0.35rem 0 0;">{{ $folderRenameHasError ? $errors->libraryFolderUpdate->first('folder_name') : '' }}</p>
+                                </div>
+                                <div class="folder-rename-actions">
+                                    <button type="submit" class="library-action-btn" id="save-btn">Save Name</button>
+                                    <button type="button" class="library-action-btn" id="folder-rename-cancel">Cancel</button>
+                                </div>
                             </div>
                         </div>
                     </form>
@@ -216,7 +295,7 @@
                 <hr class="library-divider">
 
                 <h3 class="library-section-title">Class Assignment</h3>
-                <form id="folder-assign-form" action="{{ route('admin.library.folders.assign', $folder) }}" method="POST">
+                <form id="folder-assign-form" action="{{ route('admin.library.folders.assign', $folder) }}" method="POST" data-no-page-loader>
                     @csrf
                     <div class="library-form-field">
                         
@@ -341,7 +420,7 @@
                     </x-tooltip>
                 </div>
                 <!-- <p class="library-panel-sub" style="margin-bottom:0.85rem;">Upload any supported file (small or large). Files are uploaded in chunks for reliable progress.</p> -->
-                <form class="library-chunk-upload-form" data-chunk-url="{{ route('admin.library.folders.books.chunk', $folder) }}">
+                <form class="library-chunk-upload-form" data-chunk-url="{{ route('admin.library.folders.books.chunk', $folder) }}" data-no-page-loader>
                     @csrf
                     <div class="library-upload-grid">
                         <div class="library-form-field" style="margin:0;">
@@ -372,6 +451,18 @@
         </div>
     </div>
 
+    <div id="bookViewerModal" class="library-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="bookViewerTitle" aria-hidden="true">
+        <div class="library-viewer-dialog">
+            <div class="library-viewer-header">
+                <h3 class="library-viewer-title" id="bookViewerTitle">Book Viewer</h3>
+                <button type="button" class="library-viewer-close" id="bookViewerClose" aria-label="Close book viewer">
+                    <i class="ti ti-x" aria-hidden="true"></i>
+                </button>
+            </div>
+            <iframe id="bookViewerFrame" class="library-viewer-frame" src="" title="Book Viewer"></iframe>
+        </div>
+    </div>
+
     <div class="loading-modal" id="bookDeleteConfirmModal" aria-hidden="true">
         <div class="library-create-dialog" style="max-width:32rem;">
             <div class="library-modal-header">
@@ -392,11 +483,6 @@
         id="libraryUploadLoadingModal"
         title="Uploading File"
         text="Please wait while your file is being uploaded. Large files may take a few minutes."
-    />
-    <x-loading-modal
-        id="folderDeleteLoadingModal"
-        title="Deleting a Folder"
-        text="Please wait while your folder is being deleted."
     />
 </main>
 @endsection

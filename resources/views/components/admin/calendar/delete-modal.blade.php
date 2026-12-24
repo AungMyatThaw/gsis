@@ -1,4 +1,4 @@
-﻿        <div class="calendar-confirm-modal" id="calendarDeleteConfirmModal" aria-hidden="true">
+        <div class="calendar-confirm-modal" id="calendarDeleteConfirmModal" aria-hidden="true">
             <div class="calendar-confirm-overlay" data-calendar-confirm-close="1"></div>
             <div class="calendar-confirm-dialog gsis-card-shadow" role="dialog" aria-modal="true" aria-labelledby="calendarDeleteConfirmTitle">
                 <div>

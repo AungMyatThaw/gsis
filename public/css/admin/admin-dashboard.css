@@ -84,6 +84,11 @@
     }
 }
 
+/* Single full-width table card (e.g. Academic Years page) */
+.dash-grid--single {
+    grid-template-columns: 1fr;
+}
+
 /* ---------- Card ---------- */
 .dash-card {
     background-color: var(--gsis-surface);
@@ -372,6 +377,11 @@
     justify-content: flex-start;
     gap: 0.4rem;
 }
+
+/* Single action button: center it in the Actions column. */
+/* .dash-actions:has(> :only-child) {
+    justify-content: center;
+} */
 
 .dash-badge {
     display: inline-block;

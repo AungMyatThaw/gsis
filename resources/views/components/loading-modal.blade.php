@@ -1,4 +1,4 @@
-﻿@props([
+@props([
     'id' => 'libraryLoadingModal',
     'title' => 'Please wait',
     'text' => 'Please wait while your request is being processed.',

@@ -175,11 +175,8 @@ class LibraryController extends Controller
 
         $extension = strtolower(pathinfo((string) $book->book_path, PATHINFO_EXTENSION));
         $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-        $studentName = $folder->isFree()
-            ? 'Guest'
-            : (string) ($this->advancedAccessData($request)['student_name'] ?? 'Student');
-        $studentId = $folder->isFree() ? 0 : (int) ($this->advancedAccessData($request)['student_id'] ?? 0);
-        $token = $folder->isFree() ? 'public' : (string) ($this->advancedAccessData($request)['token'] ?? 'public');
+        [$studentName, $studentId, $token] = $this->viewerIdentity($request, $folder);
+        $isPreview = $request->boolean('preview');
 
         if ($extension !== 'pdf') {
             if (in_array($extension, $imageExtensions, true)) {
@@ -191,6 +188,7 @@ class LibraryController extends Controller
                     'studentName' => $studentName,
                     'fileType' => 'image',
                     'fileUrl' => route('library.file', [$folder, $book]),
+                    'isPreview' => $isPreview,
                 ]);
             }
 
@@ -208,6 +206,7 @@ class LibraryController extends Controller
             'studentName' => $studentName,
             'fileType' => 'pdf',
             'fileUrl' => null,
+            'isPreview' => $isPreview,
         ]);
     }
 
@@ -226,8 +225,7 @@ class LibraryController extends Controller
             abort(404);
         }
 
-        $studentName = $folder->isFree() ? 'Guest' : (string) ($this->advancedAccessData($request)['student_name'] ?? 'Student');
-        $studentId = $folder->isFree() ? 0 : (int) ($this->advancedAccessData($request)['student_id'] ?? 0);
+        [$studentName, $studentId] = $this->viewerIdentity($request, $folder);
         $imagePath = $this->renderPdfPage($pdfPath, $page, $studentName, $studentId);
 
         return response()->file($imagePath, [
@@ -270,6 +268,10 @@ class LibraryController extends Controller
             return null;
         }
 
+        if ($this->isAdminUser()) {
+            return null;
+        }
+
         $access = $this->advancedAccessData($request);
         if (! $access) {
             return redirect()->route('library.advanced')->with('library_error', 'Please login to access Advanced library.');
@@ -297,6 +299,32 @@ class LibraryController extends Controller
         }
 
         return $access;
+    }
+
+    private function isAdminUser(): bool
+    {
+        $user = auth()->user();
+
+        return $user !== null && in_array($user->role, ['super_admin', 'page_admin'], true);
+    }
+
+    private function viewerIdentity(Request $request, LibraryFolder $folder): array
+    {
+        if ($this->isAdminUser()) {
+            return ['Admin Preview', (int) auth()->id(), 'admin'];
+        }
+
+        if ($folder->isFree()) {
+            return ['Guest', 0, 'public'];
+        }
+
+        $access = $this->advancedAccessData($request);
+
+        return [
+            (string) ($access['student_name'] ?? 'Student'),
+            (int) ($access['student_id'] ?? 0),
+            (string) ($access['token'] ?? 'public'),
+        ];
     }
 
     private function ensureBookBelongsToFolder(LibraryFolder $folder, LibraryBook $book): void

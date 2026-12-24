@@ -78,31 +78,5 @@
             </form>
         </section>
     </div>
-
-    <x-loading-modal
-        id="libraryCreateFolderLoadingModal"
-        title="Creating Folder"
-        text="Please wait while the folder is being created."
-    />
-</section>
-@endsection
-
-@section('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const form = document.getElementById('createLibraryFolderForm');
-    const modal = document.getElementById('libraryCreateFolderLoadingModal');
-    const submitBtn = document.getElementById('createLibraryFolderSubmit');
-    if (!form || !modal || !submitBtn) return;
-
-    form.addEventListener('submit', function () {
-        if (!form.checkValidity()) return;
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Creating...';
-    });
-});
-</script>
+</main>
 @endsection

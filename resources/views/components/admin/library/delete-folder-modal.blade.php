@@ -1,4 +1,4 @@
-﻿<x-loading-modal id="folderDeleteLoadingModal" title="Deleting Folder" text="Please wait while the folder and its books are being deleted." />
+<x-loading-modal id="folderDeleteLoadingModal" title="Deleting Folder" text="Please wait while the folder and its books are being deleted." />
 
 <div id="folderDeleteModal" class="loading-modal" aria-hidden="true">
     <div class="library-create-dialog" style="max-width:520px;">

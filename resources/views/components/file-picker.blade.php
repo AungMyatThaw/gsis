@@ -1,4 +1,4 @@
-﻿@props([
+@props([
     'id',
     'name' => 'file',
     'accept' => null,

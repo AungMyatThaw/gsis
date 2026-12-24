@@ -15,14 +15,24 @@
             const next = wrap.querySelector('#library-table') || wrap.firstElementChild;
             if (!next) throw new Error('Invalid response');
             table.replaceWith(next);
+            markAjaxLinks(next);
             if (push) window.history.pushState({ libraryTable: true }, '', url);
         } catch (e) {
+            if (typeof window.showPageLoader === 'function') window.showPageLoader();
             window.location.href = url;
         } finally {
             const t = document.getElementById('library-table');
             if (t) t.style.opacity = '';
         }
     }
+
+    function markAjaxLinks(root) {
+        if (!root) return;
+        root.querySelectorAll('#library-table .library-pagination a, #library-table .library-sort-link').forEach(function (link) {
+            link.setAttribute('data-no-page-loader', '');
+        });
+    }
+    markAjaxLinks(document);
 
     window.refreshLibraryTable = async function () {
         const url = new URL(window.location.href);

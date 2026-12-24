@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends(($isPreview ?? false) ? 'layouts.reader-frame' : 'layouts.app')
 
 @section('title', $book->book_name . ' - Reader')
 
@@ -12,6 +12,8 @@
         .library-reader-page canvas { width:100%; height:auto; display:block; border-radius:0.5rem; background:#f3f4f6; }
         .library-reader-note { font-size:0.85rem; color:var(--gsis-text-muted); margin:0; }
         .library-reader-page { user-select:none; -webkit-user-select:none; }
+        .gsis-library-page.library-reader-preview { padding-top: 0 !important; }
+        .library-reader-preview .library-header { margin-top: 0; }
 
         /* Floating page navigation */
     .reader-floating-controls {
@@ -71,19 +73,26 @@
 @endsection
 
 @section('content')
-<main class="gsis-library-page gsis-bg-gradient">
+<main class="gsis-library-page gsis-bg-gradient @if ($isPreview ?? false) library-reader-preview @endif">
     <div class="library-container library-reader-wrap">
         <header class="library-header" style="max-width:none;">
+
+            @unless ($isPreview ?? false)
             <nav class="library-breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Home</a>
                 <span aria-hidden="true">&gt;</span>
                 <a href="{{ ($folder->access_type ?? 'free') === 'advanced' ? route('library.advanced') : route('library.index') }}">Library</a>
                 <span aria-hidden="true">&gt;</span>
+
                 <a href="{{ route('library.books', $folder) }}">{{ $folder->folder_name }}</a>
                 <span aria-hidden="true">&gt;</span>
+
                 <span>{{ $book->book_name }}</span>
             </nav>
-            <h1 class="library-title">{{ $book->book_name }}</h1>
+            @endunless
+
+            <!-- <h1 class="library-title">{{ $book->book_name }}</h1> -->
+            <h3 class="text-red-500">*Reminder</h3>
             <p class="library-subtitle">
                 @if (($fileType ?? 'pdf') === 'image')
                     Protected image viewer for {{ $studentName }}.

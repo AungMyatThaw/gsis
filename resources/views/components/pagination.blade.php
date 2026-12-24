@@ -155,6 +155,9 @@
                 const targetPage = Math.max(1, Math.min(lastPage, rawValue));
                 const url = new URL(window.location.href);
                 url.searchParams.set(pageName, String(targetPage));
+                if (typeof window.showPageLoader === 'function') {
+                    window.showPageLoader();
+                }
                 window.location.href = url.toString();
             });
         }

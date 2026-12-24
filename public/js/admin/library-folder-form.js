@@ -8,8 +8,17 @@
     });
     const renameInput = document.querySelector('#folder-rename-form input[name="folder_name"]');
     const saveBtn = document.getElementById('save-btn');
+    const folderRenameError = document.getElementById('folder-rename-error');
+    function setFolderRenameError(message) {
+        if (!folderRenameError) return;
+        folderRenameError.textContent = message || '';
+        folderRenameError.style.display = message ? 'block' : 'none';
+    }
     if (renameInput && saveBtn) {
-        renameInput.addEventListener('input', function () { saveBtn.classList.add('gradience'); });
+        renameInput.addEventListener('input', function () {
+            saveBtn.classList.add('gradience');
+            setFolderRenameError('');
+        });
     }
 
     // Folder rename AJAX
@@ -19,6 +28,7 @@
     const folderRenameForm = document.getElementById('folder-rename-form');
 
     function openFolderRename() {
+        setFolderRenameError('');
         if (folderRenameDisplay) folderRenameDisplay.style.display = 'none';
         if (folderRenameForm) folderRenameForm.style.display = 'block';
         const input = folderRenameForm ? folderRenameForm.querySelector('input[name="folder_name"]') : null;
@@ -35,7 +45,11 @@
         folderRenameForm.addEventListener('submit', async function (e) {
             e.preventDefault();
             const saveBtnEl = document.getElementById('save-btn');
+            setFolderRenameError('');
             if (saveBtnEl) saveBtnEl.disabled = true;
+            if (typeof window.showLoadingModal === 'function') {
+                window.showLoadingModal('Please wait while the folder name is being updated.');
+            }
             try {
                 const fd = new FormData(folderRenameForm);
                 const res = await fetch(folderRenameForm.action, {
@@ -46,8 +60,9 @@
                 });
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok || !data.ok) {
-                    const msg = (data.errors && (data.errors.folder_name || []).join(' ')) || data.message || 'Rename failed.';
-                    throw new Error(msg);
+                    const msg = (data.errors && data.errors.folder_name && data.errors.folder_name[0]) || data.message || 'Rename failed.';
+                    setFolderRenameError(msg);
+                    return;
                 }
                 const name = data.folder_name;
                 const displayName = document.querySelector('#folder-rename-display span');
@@ -58,8 +73,11 @@
                 if (breadcrumbLast) breadcrumbLast.textContent = name;
                 closeFolderRename();
             } catch (err) {
-                window.alert(err.message || 'Rename failed.');
+                setFolderRenameError(err.message || 'Rename failed.');
             } finally {
+                if (typeof window.hideLoadingModal === 'function') {
+                    window.hideLoadingModal();
+                }
                 if (saveBtnEl) saveBtnEl.disabled = false;
             }
         });
@@ -72,6 +90,9 @@
             e.preventDefault();
             const btn = assignForm.querySelector('button[type="submit"]');
             if (btn) { btn.disabled = true; btn.dataset.originalText = btn.textContent; btn.textContent = 'Saving...'; }
+            if (typeof window.showLoadingModal === 'function') {
+                window.showLoadingModal('Please wait while class assignments are being saved.');
+            }
             try {
                 const fd = new FormData(assignForm);
                 const res = await fetch(assignForm.action, {
@@ -82,8 +103,14 @@
                 });
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok || !data.ok) throw new Error(data.message || 'Update failed.');
+                if (typeof window.hideLoadingModal === 'function') {
+                    window.hideLoadingModal();
+                }
                 if (btn) { btn.textContent = 'Saved'; setTimeout(() => { btn.textContent = btn.dataset.originalText || 'Update Assignment'; btn.disabled = false; }, 900); }
             } catch (err) {
+                if (typeof window.hideLoadingModal === 'function') {
+                    window.hideLoadingModal();
+                }
                 window.alert(err.message || 'Update failed.');
                 if (btn) { btn.textContent = btn.dataset.originalText || 'Update Assignment'; btn.disabled = false; }
             }

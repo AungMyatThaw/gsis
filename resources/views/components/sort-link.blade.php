@@ -1,4 +1,4 @@
-﻿@props([
+@props([
     'label',
     'sortKey',
     'sort' => null,
@@ -15,7 +15,7 @@
     $href = $hrefBase . $separator . 'sort=' . urlencode($sortKey) . '&direction=' . $nextDirection . ($fragment ? '#' . $fragment : '');
 @endphp
 
-<a class="library-sort-link" href="{{ $href }}">
+<a class="library-sort-link" href="{{ $href }}" data-no-page-loader>
     {{ $label }}
     <span class="library-sort-indicator">{{ $indicator }}</span>
 </a>

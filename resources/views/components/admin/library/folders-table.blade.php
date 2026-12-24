@@ -1,4 +1,4 @@
-﻿        <div id="library-table" class="library-list gsis-card-shadow" style="margin-top:1.25rem;">
+        <div id="library-table" class="library-list gsis-card-shadow" style="margin-top:1.25rem;">
             @if ($folders->isNotEmpty())
                 <div class="library-row library-row-head library-row--5cols" aria-hidden="true">
                     <span class="library-col-no">No.</span>
@@ -47,7 +47,7 @@
             @endforelse
 
             @if ($folders->hasPages())
-                <div class="library-pagination">
+                <div class="library-pagination" data-no-page-loader>
                     {{ $folders->links() }}
                 </div>
             @endif

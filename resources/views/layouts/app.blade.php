@@ -84,6 +84,11 @@
 <body class="min-h-screen flex flex-col font-sans">
 
     <x-loader />
+    <x-loading-modal
+        id="globalLoadingModal"
+        title="Please wait"
+        text="Please wait while your request is being processed."
+    />
     <x-alert />
 
     <!-- ===== Header & Navbar ===== -->
@@ -199,6 +204,9 @@
     <script src="{{ asset('js/alert.js') }}" defer></script>
     <script src="{{ asset('js/nav.js') }}" defer></script>
     <script src="{{ asset('js/loader.js') }}" defer></script>
+    @if (request()->routeIs('admin.*'))
+        <script src="{{ asset('js/admin/loading.js') }}" defer></script>
+    @endif
     @yield('scripts')
 
 </body>

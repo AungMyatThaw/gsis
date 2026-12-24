@@ -87,7 +87,7 @@
             <div class="library-access-card">
                 <h2>Student Login</h2>
                 <p>Login once to view Advanced folders assigned to you.</p>
-                <form id="libraryAdvancedAccessForm" class="library-create-form" data-access-url="{{ route('library.advanced.access') }}">
+                <form id="libraryAdvancedAccessForm" class="library-create-form" data-access-url="{{ route('library.advanced.access') }}" data-no-page-loader>
                     @csrf
                     <div class="library-form-field">
                         <label for="library_student_name">Student Name</label>

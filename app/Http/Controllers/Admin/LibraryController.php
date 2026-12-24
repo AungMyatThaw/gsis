@@ -100,8 +100,12 @@ class LibraryController extends Controller
 
     public function updateFolder(Request $request, LibraryFolder $folder): RedirectResponse|JsonResponse
     {
+        $request->merge(['folder_name' => trim((string) $request->input('folder_name'))]);
+
         $validated = $request->validateWithBag('libraryFolderUpdate', [
-            'folder_name' => ['required', 'string', 'max:250', Rule::unique('library_folder', 'folder_name')->ignore($folder->id)],
+            'folder_name' => ['required', 'string', 'max:250', Rule::unique('library_folder', 'folder_name')],
+        ], [
+            'folder_name.unique' => 'A folder with this name already exists.',
         ]);
 
         $name = trim($validated['folder_name']);
@@ -428,9 +432,18 @@ class LibraryController extends Controller
     public function updateBook(Request $request, LibraryFolder $folder, LibraryBook $book): RedirectResponse|JsonResponse
     {
         $this->ensureBookBelongsToFolder($folder, $book);
+        $request->merge(['book_name' => trim((string) $request->input('book_name'))]);
 
         $validated = $request->validateWithBag('libraryBookUpdate', [
-            'book_name' => ['required', 'string', 'max:250'],
+            'book_name' => [
+                'required',
+                'string',
+                'max:250',
+                Rule::unique('libraries', 'book_name')
+                    ->where('library_folder_id', $folder->id),
+            ],
+        ], [
+            'book_name.unique' => 'A file with this name already exists in this folder.',
         ]);
 
         $name = trim((string) $validated['book_name']);

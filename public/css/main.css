@@ -321,7 +321,7 @@ body {
 .gsis-admin-fab__main {
     width: 3.25rem;
     height: 3.25rem;
-    border-radius: 0.65rem;
+    border-radius: 9999px;
     border: 2px solid var(--gsis-accent);
     display: inline-flex;
     align-items: center;

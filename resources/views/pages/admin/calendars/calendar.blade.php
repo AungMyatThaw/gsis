@@ -104,7 +104,7 @@
 
         @else
 
-            <form id="calendarDeleteForm" action="{{ route('admin.calendar.destroy') }}" method="POST">
+            <form id="calendarDeleteForm" action="{{ route('admin.calendar.destroy') }}" method="POST" data-no-page-loader>
                 @csrf
                 @method('DELETE')
                 <div class="calendar-grid">
@@ -205,6 +205,7 @@
                     method="POST"
                     enctype="multipart/form-data"
                     class="calendar-create-form"
+                    data-no-page-loader
                 >
                     @csrf
 

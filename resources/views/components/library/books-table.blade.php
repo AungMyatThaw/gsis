@@ -1,4 +1,4 @@
-﻿@php
+@php
     if (!isset($formatSize)) {
         $formatSize = function ($bytes) {
             if (!is_numeric($bytes) || $bytes <= 0) {
@@ -70,7 +70,7 @@
             @endforelse
 
             @if ($books->hasPages())
-                <div class="library-pagination">
+                <div class="library-pagination" data-no-page-loader>
                     {{ $books->links() }}
                 </div>
             @endif
