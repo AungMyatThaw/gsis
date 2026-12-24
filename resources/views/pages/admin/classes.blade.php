@@ -15,7 +15,7 @@
 
             <x-admin.nav-tabs />
 
-            <div class="dash-grid">
+            <div class="dash-grid dash-grid--single">
 
                 {{-- Academic years --}}
                 <x-admin.table-card title="Academic Years" subtitle="Newest year first">

@@ -10,9 +10,12 @@
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('css/admin/login.css') }}" rel="stylesheet">
     <link href="{{ asset('css/admin/forgot-password.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/loader.css') }}" rel="stylesheet">
 </head>
 
 <body class="neu-login-page">
+
+    <x-loader />
 
     <main class="neu-login-wrapper">
         <div
@@ -181,6 +184,13 @@
         </div>
     </main>
 
+    <x-loading-modal
+        id="globalLoadingModal"
+        title="Please wait"
+        text="Please wait while your request is being processed."
+    />
+
+    <script src="{{ asset('js/loader.js') }}" defer></script>
     <script src="{{ asset('js/admin/forgot-password.js') }}" defer></script>
 </body>
 

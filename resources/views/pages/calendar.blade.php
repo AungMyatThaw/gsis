@@ -23,6 +23,52 @@
             </p>
         </header>
 
+        <div class="calendar-toolbar">
+            <div class="calendar-filter" data-calendar-filter>
+                <span class="calendar-filter-label">Academic Year</span>
+                <div class="calendar-filter-dropdown">
+                    <button
+                        type="button"
+                        class="calendar-filter-trigger"
+                        data-calendar-filter-trigger
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                    >
+                        <span class="calendar-filter-value">{{ $year ?? 'All Years' }}</span>
+                        <i class="ti ti-chevron-down calendar-filter-caret" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="calendar-filter-menu" data-calendar-filter-menu role="listbox" aria-label="Filter by academic year">
+                        <a
+                            href="{{ route('calendar.filter', ['type' => $type ?? 'all']) }}"
+                            class="calendar-filter-option {{ empty($year) ? 'is-selected' : '' }}"
+                            role="option"
+                            aria-selected="{{ empty($year) ? 'true' : 'false' }}"
+                        >
+                            <span>All Years</span>
+                            @if (empty($year))
+                                <i class="ti ti-check" aria-hidden="true"></i>
+                            @endif
+                        </a>
+
+                        @foreach ($academicYears as $academicYear)
+                            <a
+                                href="{{ route('calendar.filter', ['type' => $type ?? 'all', 'year' => $academicYear->year_name]) }}"
+                                class="calendar-filter-option {{ ($year ?? null) === $academicYear->year_name ? 'is-selected' : '' }}"
+                                role="option"
+                                aria-selected="{{ ($year ?? null) === $academicYear->year_name ? 'true' : 'false' }}"
+                            >
+                                <span>{{ $academicYear->year_name }}</span>
+                                @if (($year ?? null) === $academicYear->year_name)
+                                    <i class="ti ti-check" aria-hidden="true"></i>
+                                @endif
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+
         @if (collect($calendars)->flatten(1)->isEmpty())
 
             <div class="calendar-empty gsis-card-shadow">
@@ -42,9 +88,9 @@
                         <article class="calendar-card gsis-card-shadow">
                             <button
                                 type="button"
-                                onclick="openCalendar('{{ asset($calendar['fileURL']) }}', '{{ ucfirst($category) }} - {{ $calendar['year'] }}')"
+                                onclick="openCalendar('{{ asset($calendar['fileURL']) }}', @js($calendar['title'] . ' · ' . $calendar['category'] . ' · ' . $calendar['year']))"
                                 class="calendar-preview-btn"
-                                aria-label="Preview {{ ucfirst($category) }} {{ $calendar['year'] }} Calendar"
+                                aria-label="Preview {{ $calendar['title'] }} Calendar"
                             >
                                 @if (!empty($calendar['image']))
                                     <img
@@ -59,9 +105,10 @@
                                 @endif
                             </button>
 
-                            <span class="calendar-category-badge">{{  $calendar['year'] }}</span>
+                            <span class="calendar-category-badge">{{ $calendar['year'] }}</span>
 
-                            <p class="calendar-card-title">{{ ucfirst($category) }}</p>
+                            <p class="calendar-card-title">{{ $calendar['title'] }}</p>
+                            <p class="calendar-card-meta">{{ $calendar['category'] }}</p>
                         </article>
                     @endforeach
                 @endforeach

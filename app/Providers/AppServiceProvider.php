@@ -24,12 +24,6 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-home-carousel', function (User $user): bool {
 
             return in_array($user->role, ['super_admin', 'page_admin'], true);
-            // if ($user !== null) {
-            //     return in_array($user->role, ['super_admin', 'page_admin'], true);
-            // }
-
-            // // Temporary development access until login is implemented.
-            // return app()->environment('local');
         });
     }
 }

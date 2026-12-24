@@ -2,6 +2,7 @@
 @import "@tabler/icons-webfont/dist/tabler-icons.min.css";
 @import "../../node_modules/@fortawesome/fontawesome-free/css/all.min.css";
 @import "tailwindcss";
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views';
 
 @plugin "daisyui";
 
@@ -148,7 +149,7 @@ body {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: 0.9375rem;
@@ -171,7 +172,7 @@ body {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: 0.9375rem;
@@ -194,7 +195,7 @@ body {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: 0.9375rem;
@@ -288,7 +289,7 @@ body {
 .gsis-admin-fab__btn {
     width: 3rem;
     height: 3rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;

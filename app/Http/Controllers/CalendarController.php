@@ -2,72 +2,294 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AcademicCalendar;
+use App\Models\AcademicYear;
+use App\Models\CalendarCategory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class CalendarController extends Controller
 {
     public function filter(string $type = 'all', ?string $year = null)
     {
-        $data = $this->getCalendarData();
+        return view('pages.calendar', array_merge(
+            $this->buildData($type, $year),
+            [
+                'academicYears' => AcademicYear::orderBy('year_name')->get(),
+            ]
+        ));
+    }
 
-        // Filter by category
-        if ($type !== 'all') {
-            $data = isset($data[$type])
-                ? [$type => $data[$type]]
-                : abort(404);
+    // public function filterAdmin(string $type = 'all', ?string $year = null)
+    // {
+    //     return view('pages.admin.calendars.admin_calendar', array_merge(
+    //         $this->buildData($type, $year),
+    //         [
+    //             'categories' => CalendarCategory::orderBy('id')->get(),
+    //             'academicYears' => AcademicYear::orderBy('year_name')->get(),
+    //         ]
+    //     ));
+    // }
+
+    // public function store(Request $request)
+    // {
+    //     $contentLength = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
+    //     $postMax = $this->iniBytes((string) ini_get('post_max_size'));
+
+    //     if ($contentLength > 0 && $postMax > 0 && $contentLength > $postMax && empty($_POST) && empty($_FILES)) {
+    //         throw ValidationException::withMessages([
+    //             'file' => 'The file is too large for the server (limit: '.ini_get('post_max_size').').',
+    //         ])->errorBag('calendar');
+    //     }
+
+    //     $folders = ['all', 'primary', 'secondary', 'preIGCSE'];
+
+    //     $validated = $request->validateWithBag('calendar', [
+    //         'category_id' => ['required', 'integer', Rule::exists('calendar_categories', 'id')->whereIn('slug', $folders)],
+    //         'academic_year_id' => ['required', 'integer', 'exists:academic_years,id'],
+    //         'title' => ['required', 'string', 'max:250'],
+    //         'file' => [
+    //             'required',
+    //             'file',
+    //             'mimetypes:application/pdf,image/jpeg,image/png,image/gif,image/webp,image/bmp,image/x-ms-bmp,image/tiff,image/avif,image/heic,image/heif',
+    //             'max:20480',
+    //         ],
+    //     ]);
+
+    //     $uploaded = $request->file('file');
+    //     $mimeType = (string) $uploaded->getMimeType();
+    //     $isPdf = $mimeType === 'application/pdf';
+
+    //     $title = trim($validated['title']);
+
+    //     // Folder comes from the category, not the title
+    //     $folder = CalendarCategory::findOrFail($validated['category_id'])->slug;
+    //     $directory = public_path('assets/calendars/'.$folder);
+    //     File::ensureDirectoryExists($directory);
+
+    //     // File name comes from the title, minus characters that break paths or URLs
+    //     $safe = preg_replace('/[\\\\\/:*?"<>|#%!\[\]\x00-\x1F]+/u', ' ', $title);
+    //     $safe = trim(mb_strcut($safe, 0, 150), ' .') ?: 'calendar';
+
+    //     // Don't overwrite an existing file with the same title
+    //     $fileName = $safe;
+    //     $suffix = 2;
+    //     while (file_exists("{$directory}/{$fileName}.pdf") || file_exists("{$directory}/{$fileName}.jpg")) {
+    //         $fileName = $safe.'-'.$suffix++;
+    //     }
+
+    //     $pdfFile = "{$directory}/{$fileName}.pdf";
+    //     $jpgFile = "{$directory}/{$fileName}.jpg";
+    //     $relative = "assets/calendars/{$folder}/{$fileName}";
+
+    //     if ($isPdf) {
+    //         $uploaded->move($directory, "{$fileName}.pdf");
+    //         $pdfPath = "{$relative}.pdf";
+    //         $imagePath = $this->convertPdfToJpeg($pdfFile, $jpgFile) ? "{$relative}.jpg" : null;
+    //     } else {
+    //         $sourcePath = $uploaded->getRealPath();
+    //         if ($sourcePath === false || $sourcePath === '') {
+    //             throw new \RuntimeException('Unable to read uploaded image file.');
+    //         }
+
+    //         $this->saveUploadedImageAsJpeg($sourcePath, $jpgFile, $mimeType);
+    //         $this->convertJpegToPdf($jpgFile, $pdfFile);
+    //         $pdfPath = "{$relative}.pdf";
+    //         $imagePath = "{$relative}.jpg";
+    //     }
+
+    //     AcademicCalendar::create([
+    //         'category_id' => $validated['category_id'],
+    //         'academic_year_id' => $validated['academic_year_id'],
+    //         'title' => $title,
+    //         'folder' => $folder,
+    //         'pdf_path' => $pdfPath,
+    //         'image_path' => $imagePath,
+    //     ]);
+
+    //     $message = 'Calendar uploaded successfully.';
+    //     if (! $imagePath) {
+    //         $message .= ' PDF saved, but JPEG preview could not be generated on this server.';
+    //     }
+
+    //     return redirect()->route('admin.calendar')->with('success', $message);
+    // }
+
+    private function convertImageToJpegWithDotNet(string $sourcePath, string $jpegPath): bool
+    {
+        if (PHP_OS_FAMILY !== 'Windows') {
+            return false;
         }
 
-        // Filter by academic year
-        if ($year !== null) {
-            foreach ($data as $category => $calendars) {
-                $data[$category] = array_filter(
-                    $calendars,
-                    fn($calendar) => $calendar['year'] === $year
-                );
+        $powershell = $this->findExecutable('powershell') ?? $this->findExecutable('pwsh');
+        if ($powershell === null) {
+            return false;
+        }
+
+        $in = str_replace("'", "''", $sourcePath);
+        $out = str_replace("'", "''", $jpegPath);
+
+        $script = <<<'PS'
+Add-Type -AssemblyName System.Drawing
+$src = [System.Drawing.Image]::FromFile('__IN__')
+$bmp = New-Object System.Drawing.Bitmap($src.Width, $src.Height)
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.Clear([System.Drawing.Color]::White)
+$g.DrawImage($src, 0, 0, $src.Width, $src.Height)
+$codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
+$quality = [long]90
+$enc = New-Object System.Drawing.Imaging.EncoderParameters(1)
+$enc.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter([System.Drawing.Imaging.Encoder]::Quality, $quality)
+$bmp.Save('__OUT__', $codec, $enc)
+$g.Dispose()
+$bmp.Dispose()
+$src.Dispose()
+PS;
+
+        $script = str_replace(['__IN__', '__OUT__'], [$in, $out], $script);
+        $encoded = base64_encode(mb_convert_encoding($script, 'UTF-16LE', 'UTF-8'));
+        $command = escapeshellarg($powershell)
+            .' -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand '.$encoded;
+
+        @exec($command, $output, $exitCode);
+
+        return ($exitCode ?? 1) === 0 && file_exists($jpegPath) && filesize($jpegPath) > 0;
+    }
+
+    private function getJpegDimensions(string $data): array
+    {
+        $size = @getimagesizefromstring($data);
+
+        if (is_array($size) && ! empty($size[0]) && ! empty($size[1])) {
+            return [(int) $size[0], (int) $size[1]];
+        }
+
+        $length = strlen($data);
+        $offset = 2;
+
+        while ($offset + 9 < $length) {
+            if (ord($data[$offset]) !== 0xFF) {
+                $offset++;
+
+                continue;
+            }
+
+            $marker = ord($data[$offset + 1]);
+            $segmentLength = (ord($data[$offset + 2]) << 8) + ord($data[$offset + 3]);
+
+            if (in_array($marker, [0xC0, 0xC1, 0xC2], true) && $offset + 8 < $length) {
+                $height = (ord($data[$offset + 5]) << 8) + ord($data[$offset + 6]);
+                $width = (ord($data[$offset + 7]) << 8) + ord($data[$offset + 8]);
+
+                if ($width > 0 && $height > 0) {
+                    return [$width, $height];
+                }
+            }
+
+            if ($segmentLength < 2) {
+                break;
+            }
+
+            $offset += 2 + $segmentLength;
+        }
+
+        return [1000, 1414];
+    }
+
+    private function findExecutable(string $name): ?string
+    {
+        $found = trim((string) shell_exec('where '.$name.' 2>NUL'));
+        if ($found !== '') {
+            $lines = preg_split('/\r?\n/', $found);
+            $first = trim((string) ($lines[0] ?? ''));
+
+            if ($first !== '' && file_exists($first)) {
+                return $first;
             }
         }
 
-        $title = $type === 'all'
-            ? 'Academic Calendars'
-            : $type;
+        // A web server started before an install may have a stale PATH.
+        // Search the common WinGet install location as a fallback.
+        $wingetPackages = getenv('LOCALAPPDATA')
+            ? getenv('LOCALAPPDATA').'\\Microsoft\\WinGet\\Packages'
+            : null;
 
-        return view('pages.calendar', [
-            'calendars' => $data,
-            'title' => $title,
-            'type' => $type,
-            'year' => $year,
-        ]);
+        if ($wingetPackages && is_dir($wingetPackages)) {
+            $iterator = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($wingetPackages, \FilesystemIterator::SKIP_DOTS)
+            );
+
+            foreach ($iterator as $file) {
+                if (! $file->isFile()) {
+                    continue;
+                }
+
+                if (strcasecmp($file->getFilename(), $name.'.exe') === 0) {
+                    return $file->getPathname();
+                }
+            }
+        }
+
+        return null;
     }
 
-    private function getCalendarData(): array
+    private function buildData(string $type = 'all', ?string $year = null): array
     {
+        $query = AcademicCalendar::query()->with(['category', 'academicYear']);
+
+        if ($type !== 'all') {
+            $category = CalendarCategory::where('slug', $type)->first();
+
+            if (! $category) {
+                abort(404);
+            }
+
+            $query->where('category_id', $category->id);
+        }
+
+        if ($year !== null) {
+            $academicYear = AcademicYear::where('year_name', $year)->first();
+
+            if (! $academicYear) {
+                abort(404);
+            }
+
+            $query->where('academic_year_id', $academicYear->id);
+        }
+
+        $records = $query->get()
+            ->sortBy(fn (AcademicCalendar $calendar) => implode('|', [
+                $calendar->category?->name ?? '',
+                $calendar->academicYear?->year_name ?? '',
+                $calendar->title,
+            ]))
+            ->values();
+
+        $data = [];
+        foreach ($records as $record) {
+            $slug = $record->category?->slug ?: Str::slug($record->category?->name ?? 'calendar');
+
+            $data[$slug][] = [
+                'id' => $record->id,
+                'filename' => $record->title,
+                'title' => $record->title,
+                'category' => $record->category?->name ?? ucfirst($slug),
+                'fileURL' => $record->pdf_path ?: $record->image_path,
+                'image' => $record->image_path,
+                'year' => $record->academicYear?->year_name ?? '',
+            ];
+        }
+
         return [
-            'reception' => [
-                [
-                    'filename' => 'GSIS AC 2026-2027 (Reception Years).pdf',
-                    'fileURL' => 'assets/calendars/Reception Years/GSIS AC 2026-2027 (Reception Years).pdf',
-                    'image' => 'assets/calendars/Reception Years/GSIS AC 2026-2027 (Reception Years).png',
-                    'year' => '2026-2027',
-                ],
-            ],
-
-            'year-1-9' => [
-                [
-                    'filename' => 'Year 1-9 & PreIGCSE_AC_ 2026-2027.pdf',
-                    'fileURL' => 'assets/calendars/Year 1-9 & PreIGCSE_AC_ 2026-2027.pdf',
-                    'image' => 'assets/calendars/Year 1-9 & PreIGCSE_AC_ 2026-2027.jpeg',
-                    'year' => '2026-2027',
-                ],
-            ],
-
-            'pre-igcse' => [
-                [
-                    'filename' => 'Year 1-9 & PreIGCSE_AC_ 2026-2027.jpeg',
-                    'fileURL' => 'assets/calendars/Year 1-9 & PreIGCSE_AC_ 2026-2027.pdf',
-                    'image' => 'assets/calendars/Year 1-9 & PreIGCSE_AC_ 2026-2027.jpeg',
-                    'year' => '2026-2027',
-                ],
-            ],
+            'calendars' => $data,
+            'title' => $type === 'all'
+                ? 'Academic Calendars'
+                : ($data[$type][0]['category'] ?? ucfirst($type)),
+            'type' => $type,
+            'year' => $year,
         ];
     }
 }

@@ -16,8 +16,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.7rem 1.5rem;
-    border-radius: 9999px;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.65rem;
     background-color: var(--gsis-accent);
     color: #ffffff;
     border: 1.5px solid var(--gsis-accent);
@@ -65,7 +65,7 @@
 .faq-icon-btn {
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     border: 1px solid var(--gsis-border);
     background-color: #ffffff;
     display: inline-flex;

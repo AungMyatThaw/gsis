@@ -86,6 +86,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (submitBtn) submitBtn.disabled = true;
             if (labelSpan) labelSpan.textContent = 'Sending...';
+            if (typeof window.showLoadingModal === 'function') {
+                window.showLoadingModal('Please wait while we send your OTP code.');
+            }
 
             try {
                 const data = await postJson(sendOtpUrl, { email });
@@ -108,6 +111,9 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (error) {
                 step1Error.textContent = error.message;
             } finally {
+                if (typeof window.hideLoadingModal === 'function') {
+                    window.hideLoadingModal();
+                }
                 if (submitBtn) submitBtn.disabled = false;
                 if (labelSpan) labelSpan.textContent = originalText;
             }
@@ -183,6 +189,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (submitBtn) submitBtn.disabled = true;
             if (labelSpan) labelSpan.textContent = 'Verifying...';
+            if (typeof window.showLoadingModal === 'function') {
+                window.showLoadingModal('Please wait while we verify your OTP code.');
+            }
 
             try {
                 await postJson(verifyOtpUrl, {
@@ -197,6 +206,9 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (error) {
                 step2Error.textContent = error.message;
             } finally {
+                if (typeof window.hideLoadingModal === 'function') {
+                    window.hideLoadingModal();
+                }
                 if (submitBtn) submitBtn.disabled = false;
                 if (labelSpan) labelSpan.textContent = originalText;
             }
@@ -210,6 +222,9 @@ document.addEventListener('DOMContentLoaded', function () {
             resendOtpBtn.disabled = true;
             step2Info.textContent = 'Sending new OTP...';
             if (step2Error) step2Error.textContent = '';
+            if (typeof window.showLoadingModal === 'function') {
+                window.showLoadingModal('Please wait while we send a new OTP code.');
+            }
 
             try {
                 const data = await postJson(sendOtpUrl, { email: currentEmail });
@@ -218,6 +233,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 step2Info.textContent = '';
                 if (step2Error) step2Error.textContent = error.message;
             } finally {
+                if (typeof window.hideLoadingModal === 'function') {
+                    window.hideLoadingModal();
+                }
                 resendOtpBtn.disabled = false;
             }
         });
@@ -282,6 +300,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (submitBtn) submitBtn.disabled = true;
             if (labelSpan) labelSpan.textContent = 'Updating...';
+            if (typeof window.showLoadingModal === 'function') {
+                window.showLoadingModal('Please wait while we update your password.');
+            }
 
             try {
                 await postJson(resetUrl, {
@@ -294,6 +315,9 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (error) {
                 step3Error.textContent = error.message;
             } finally {
+                if (typeof window.hideLoadingModal === 'function') {
+                    window.hideLoadingModal();
+                }
                 if (submitBtn) submitBtn.disabled = false;
                 if (labelSpan) labelSpan.textContent = originalText;
             }

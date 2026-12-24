@@ -470,9 +470,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showPageLoader() {
-        const loader = document.getElementById('gsisPageLoader');
-        if (loader) {
-            loader.classList.remove('is-hidden');
+        if (typeof window.showPageLoader === 'function') {
+            window.showPageLoader();
         }
     }
 
@@ -1138,6 +1137,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const template = albumCoverForm.dataset.urlTemplate || '#';
             albumCoverForm.action = template.replace('__PHOTO_ID__', encodeURIComponent(selected[0]));
             clearSelectedIds();
+            if (typeof window.showPageLoader === 'function') {
+                window.showPageLoader();
+            }
             albumCoverForm.submit();
         });
     }

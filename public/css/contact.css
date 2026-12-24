@@ -183,7 +183,7 @@
     justify-content: center;
     gap: 0.5rem;
     padding: 0.65rem 1.4rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     background-color: var(--gsis-accent);
     color: #FFFFFF;
     border: 1.5px solid var(--gsis-accent);

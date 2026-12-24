@@ -7,14 +7,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Student extends Model
 {
-    protected $fillable = ['name', 'phone', 'password', 'dob', 'address'];
+    protected $fillable = ['name', 'password', 'phone', 'dob', 'address'];
 
     protected $hidden = ['password'];
 
     protected function casts(): array
     {
         return [
-            'dob'      => 'date',
+            'dob' => 'date',
         ];
     }
 

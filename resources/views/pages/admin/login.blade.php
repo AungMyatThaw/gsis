@@ -8,9 +8,12 @@
 
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('css/admin/login.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/loader.css') }}" rel="stylesheet">
 </head>
 
 <body class="neu-login-page">
+
+    <x-loader />
 
     <main class="neu-login-wrapper">
         <form id="adminLoginForm" class="neu-login-form" action="{{ route('admin.login.store') }}" method="POST" novalidate>
@@ -72,6 +75,7 @@
         </form>
     </main>
 
+    <script src="{{ asset('js/loader.js') }}" defer></script>
     <script src="{{ asset('js/admin/login.js') }}" defer></script>
 </body>
 

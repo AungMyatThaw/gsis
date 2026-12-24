@@ -193,7 +193,7 @@ body:has(dialog[open]) {
 .btn-modal-save,
 .btn-modal-danger {
     padding: 0.6rem 1.4rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     font-family: var(--font-sans);
     font-size: 0.9rem;
     font-weight: 600;
@@ -254,7 +254,7 @@ body:has(dialog[open]) {
     width: 2rem;
     height: 2rem;
     border: 0;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     background: transparent;
     color: var(--gsis-text-muted);
     font-size: 1rem;
@@ -361,7 +361,7 @@ body:has(dialog[open]) {
     width: 1.85rem;
     height: 1.85rem;
     flex: 0 0 auto;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     border: 1px solid var(--gsis-border);
     background: #ffffff;
     color: var(--gsis-accent);
@@ -399,7 +399,7 @@ body:has(dialog[open]) {
     gap: 0.4rem;
     margin: 0;
     padding: 0.28rem 0.65rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     background-color: #e9edf7;
     color: var(--gsis-primary);
     font-size: 0.68rem;
@@ -412,7 +412,7 @@ body:has(dialog[open]) {
     content: "";
     width: 0.4rem;
     height: 0.4rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     background-color: currentColor;
     opacity: 0.75;
 }

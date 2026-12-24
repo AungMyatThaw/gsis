@@ -11,6 +11,11 @@ class AcademicYear extends Model
 
     protected $fillable = ['year_name'];
 
+    public function calendars(): HasMany
+    {
+        return $this->hasMany(AcademicCalendar::class);
+    }
+
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);
@@ -21,12 +26,10 @@ class AcademicYear extends Model
         return $this->hasMany(AcademicCalendar::class);
     }
 
-
     /**
      * Returns null when the year has no links and can be deleted.
      * Otherwise returns the sentence explaining why it is blocked.
      */
-
     public function deletionBlockedMessage(int $enrollments, int $calendars): ?string
     {
         if ($enrollments === 0 && $calendars === 0) {
@@ -36,13 +39,13 @@ class AcademicYear extends Model
         $uses = [];
 
         if ($enrollments > 0) {
-            $uses[] = $enrollments . ' student enrollment(s)';
+            $uses[] = $enrollments.' student enrollment(s)';
         }
 
         if ($calendars > 0) {
-            $uses[] = $calendars . ' academic calendar(s)';
+            $uses[] = $calendars.' academic calendar(s)';
         }
 
-        return 'This academic year cannot be deleted because it is used by ' . implode(' and ', $uses) . '.';
+        return 'This academic year cannot be deleted because it is used by '.implode(' and ', $uses).'.';
     }
 }

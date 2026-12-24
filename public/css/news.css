@@ -195,7 +195,7 @@
 }
 
 .news-pagination .btn {
-    border-radius: 9999px !important;
+    border-radius: 0.65rem !important;
     min-width: 2.5rem;
     height: 2.5rem;
     font-family: var(--font-sans);

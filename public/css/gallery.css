@@ -256,7 +256,7 @@
     align-items: center;
     gap: 0.35rem;
     padding: 0.3rem 0.7rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     background-color: var(--gsis-accent);
     color: #FFFFFF;
     font-family: var(--font-sans);
@@ -295,7 +295,7 @@
 }
 
 .gallery-pagination .btn {
-    border-radius: 9999px !important;
+    border-radius: 0.65rem !important;
     min-width: 2.5rem;
     height: 2.5rem;
     font-family: var(--font-sans);
@@ -571,7 +571,7 @@
 .gallery-modal-close {
     width: 2rem;
     height: 2rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     border: 0;
     background: transparent;
     color: var(--gsis-text-muted);
@@ -848,7 +848,7 @@
     display: none;
     width: 100%;
     height: 0.35rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     background-color: #E5E7EB;
     overflow: hidden;
     margin-top: 0.4rem;
@@ -877,7 +877,7 @@
 .gallery-file-bar-fill {
     width: 100%;
     height: 100%;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     background-color: var(--gsis-primary);
 }
 
@@ -914,7 +914,7 @@
 .gallery-cover-badge {
     display: inline-block;
     padding: 0.1rem 0.45rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     font-size: 0.68rem;
     font-weight: 600;
     background-color: rgba(36, 59, 130, 0.12);
@@ -1011,7 +1011,7 @@
 .multiple-gallery-dots .gallery-dots-btn {
     width: 2rem;
     height: 2rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     background-color: rgba(255, 255, 255, 0.92);
     color: var(--gsis-text);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
@@ -1023,7 +1023,7 @@
     left: 0.65rem;
     z-index: 9;
     padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     font-size: 0.72rem;
     font-weight: 600;
     background-color: var(--gsis-primary);
@@ -1085,7 +1085,7 @@
     left: 0.3rem;
     z-index: 4;
     padding: 0.1rem 0.4rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     font-size: 0.65rem;
     font-weight: 600;
     background-color: var(--gsis-primary);

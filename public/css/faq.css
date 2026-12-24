@@ -142,7 +142,7 @@
 .faq-chevron {
     width: 2rem;
     height: 2rem;
-    border-radius: 9999px;
+    border-radius: 0.65rem;
     background-color: #eef2fa;
     color: var(--gsis-primary);
     display: inline-flex;
@@ -245,8 +245,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.7rem 1.5rem;
-    border-radius: 9999px;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.65rem;
     background-color: #ffffff;
     color: var(--gsis-primary);
     font-size: 0.9rem;

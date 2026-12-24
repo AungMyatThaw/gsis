@@ -14,13 +14,12 @@ return new class extends Migration
         Schema::create('academic_calendars', function (Blueprint $table) {
             $table->id();
             $table->foreignId('category_id')
-                  ->constrained('calendar_categories')
-                  ->cascadeOnDelete();
+                ->constrained('calendar_categories')
+                ->cascadeOnDelete();
             $table->foreignId('academic_year_id')
-                  ->constrained('academic_years')
-                  ->cascadeOnDelete();
+                ->constrained('academic_years')
+                ->cascadeOnDelete();
             $table->string('title', 250);
-            $table->string('file_path', 500);
             $table->timestamp('created_at');
         });
     }
