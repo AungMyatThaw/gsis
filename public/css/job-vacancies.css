@@ -290,6 +290,51 @@
     overflow-wrap: anywhere;
 }
 
+.job-vacancy-details-body p {
+    margin: 0 0 1rem;
+}
+
+.job-vacancy-details-body > :last-child {
+    margin-bottom: 0;
+}
+
+.job-vacancy-details-body ul,
+.job-vacancy-details-body ol {
+    margin: 0 0 1rem;
+    padding-left: 1.5rem;
+}
+
+.job-vacancy-details-body ul {
+    list-style: disc;
+}
+
+.job-vacancy-details-body ol {
+    list-style: decimal;
+}
+
+.job-vacancy-details-body li {
+    margin: 0.25rem 0;
+}
+
+.job-vacancy-details-body strong {
+    font-weight: 700;
+    color: var(--gsis-text);
+}
+
+.job-vacancy-details-body em {
+    font-style: italic;
+}
+
+.job-vacancy-details-body a {
+    color: var(--gsis-primary);
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+.job-vacancy-details-body a:hover {
+    color: var(--gsis-accent);
+}
+
 /* .job-vacancy-details-actions {
     margin-top: 2rem;
     padding-top: 1.25rem;

@@ -94,6 +94,95 @@ body:has(dialog[open]) {
     color: #b42318;
 }
 
+.app-field-hint {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--gsis-text-muted);
+}
+
+.app-field-hint code {
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.3rem;
+    background-color: var(--gsis-bg);
+    color: var(--gsis-primary);
+    font-size: 0.78rem;
+}
+
+/* ---------- Word-style description toolbar ---------- */
+.job-description-editor {
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.job-description-editor:focus-within {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 1px;
+}
+
+.job-description-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.35rem;
+    border-bottom: 1px solid var(--gsis-border);
+    background-color: var(--gsis-bg);
+}
+
+.job-description-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 0.45rem;
+    background-color: transparent;
+    color: var(--gsis-primary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.job-description-toolbar button:hover {
+    background-color: #ffffff;
+    border-color: var(--gsis-border);
+}
+
+.job-description-toolbar button:focus-visible {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 1px;
+}
+
+.job-description-toolbar-divider {
+    width: 1px;
+    height: 1.4rem;
+    margin: 0 0.2rem;
+    background-color: var(--gsis-border);
+}
+
+.app-field .job-description-editor textarea {
+    display: block;
+    width: 100%;
+    min-height: 170px;
+    border: 0;
+    border-radius: 0;
+    resize: vertical;
+}
+
+.app-field .job-description-editor textarea:focus {
+    outline: none;
+}
+
 .app-modal-actions {
     display: flex;
     justify-content: flex-end;

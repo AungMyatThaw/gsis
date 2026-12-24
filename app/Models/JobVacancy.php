@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class JobVacancy extends Model
 {
@@ -30,6 +31,34 @@ class JobVacancy extends Model
     public function updater(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    /**
+     * Render the description Markdown as safe HTML for the details page.
+     */
+    public function descriptionHtml(): string
+    {
+        return Str::markdown((string) $this->description, [
+            'html_input' => 'strip',
+            'allow_unsafe_links' => false,
+            'renderer' => [
+                'soft_break' => "<br />\n",
+            ],
+        ]);
+    }
+
+    /**
+     * Get a plain-text version of the description for job cards.
+     */
+    public function plainDescription(): string
+    {
+        $text = html_entity_decode(
+            strip_tags($this->descriptionHtml()),
+            ENT_QUOTES | ENT_HTML5,
+            'UTF-8'
+        );
+
+        return trim((string) preg_replace('/\s+/u', ' ', $text));
     }
 
     public function publishedForHumans(): string

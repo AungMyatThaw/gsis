@@ -74,4 +74,5 @@
 
 @section('scripts')
     <script src="{{ asset('js/admin/modal.js') }}" defer></script>
+    <script src="{{ asset('js/admin/job-description-toolbar.js') }}" defer></script>
 @endsection

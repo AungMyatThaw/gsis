@@ -62,7 +62,7 @@
 
             <article class="job-vacancy-details-card gsis-card-shadow">
                 <div class="job-vacancy-details-body">
-                    {!! nl2br(e($jobVacancy->description)) !!}
+                    {!! $jobVacancy->descriptionHtml() !!}
                 </div>
             </article>
 

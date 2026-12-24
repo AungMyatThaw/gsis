@@ -26,7 +26,36 @@
         <label for="add-description">
             Description <span class="app-required" aria-hidden="true">*</span>
         </label>
-        <textarea id="add-description" name="description" rows="6" required>{{ $errors->hasBag('add') ? old('description') : '' }}</textarea>
+        <div class="job-description-editor" data-description-editor>
+            <div class="job-description-toolbar" data-description-toolbar role="toolbar"
+                aria-label="Description formatting">
+                <button type="button" data-format="bold" title="Bold (Ctrl+B)" aria-label="Bold">
+                    <i class="fa-solid fa-bold" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-format="italic" title="Italic (Ctrl+I)" aria-label="Italic">
+                    <i class="fa-solid fa-italic" aria-hidden="true"></i>
+                </button>
+                <span class="job-description-toolbar-divider" aria-hidden="true"></span>
+                <button type="button" data-format="bullet-list" title="Bullet list" aria-label="Bullet list">
+                    <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-format="ordered-list" title="Numbered list" aria-label="Numbered list">
+                    <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
+                </button>
+                <span class="job-description-toolbar-divider" aria-hidden="true"></span>
+                <button type="button" data-format="link" title="Insert link" aria-label="Insert link">
+                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <textarea id="add-description" name="description" rows="8"
+                placeholder="Write the job description here..."
+                required>{{ $errors->hasBag('add') ? old('description') : '' }}</textarea>
+        </div>
+
+        <p class="app-field-hint">
+            Select text, then click a formatting button. Bold and italic also work with Ctrl+B / Ctrl+I.
+        </p>
         @error('description', 'add')
             <p class="app-error">{{ $message }}</p>
         @enderror
@@ -64,7 +93,36 @@
         <label for="edit-description">
             Description <span class="app-required" aria-hidden="true">*</span>
         </label>
-        <textarea id="edit-description" name="description" rows="6" required>{{ $errors->hasBag('edit') ? old('description') : '' }}</textarea>
+        <div class="job-description-editor" data-description-editor>
+            <div class="job-description-toolbar" data-description-toolbar role="toolbar"
+                aria-label="Description formatting">
+                <button type="button" data-format="bold" title="Bold (Ctrl+B)" aria-label="Bold">
+                    <i class="fa-solid fa-bold" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-format="italic" title="Italic (Ctrl+I)" aria-label="Italic">
+                    <i class="fa-solid fa-italic" aria-hidden="true"></i>
+                </button>
+                <span class="job-description-toolbar-divider" aria-hidden="true"></span>
+                <button type="button" data-format="bullet-list" title="Bullet list" aria-label="Bullet list">
+                    <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-format="ordered-list" title="Numbered list" aria-label="Numbered list">
+                    <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
+                </button>
+                <span class="job-description-toolbar-divider" aria-hidden="true"></span>
+                <button type="button" data-format="link" title="Insert link" aria-label="Insert link">
+                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <textarea id="edit-description" name="description" rows="8"
+                placeholder="Write the job description here..."
+                required>{{ $errors->hasBag('edit') ? old('description') : '' }}</textarea>
+        </div>
+
+        <p class="app-field-hint">
+            Select text, then click a formatting button. Bold and italic also work with Ctrl+B / Ctrl+I.
+        </p>
         @error('description', 'edit')
             <p class="app-error">{{ $message }}</p>
         @enderror
