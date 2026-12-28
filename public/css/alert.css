@@ -1,7 +1,9 @@
 .gsis-toast-alert {
     position: fixed;
+    inset: unset;
     top: 1.25rem;
     right: 1.25rem;
+    margin: 0;
     z-index: 20000;
     width: calc(100% - 2.5rem);
     max-width: 360px;

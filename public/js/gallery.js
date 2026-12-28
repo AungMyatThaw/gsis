@@ -62,6 +62,15 @@ images.forEach((img, index) => {
     });
 });
 
+document.querySelectorAll('[data-photo-fullview]').forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const index = Number(btn.dataset.photoFullview || 0);
+        openLightbox(index);
+    });
+});
+
 /* ================================
    4. Lightbox Controls & Keyboard Navigation
    ================================ */

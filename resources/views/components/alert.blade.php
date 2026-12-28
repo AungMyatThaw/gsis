@@ -32,6 +32,7 @@
     class="alert alert-{{ $activeType }} gsis-toast-alert {{ $flashMessage ? 'is-visible' : '' }}"
     id="gsisToastAlert"
     data-type="{{ $activeType }}"
+    popover="manual"
     role="alert"
     aria-live="polite"
 >

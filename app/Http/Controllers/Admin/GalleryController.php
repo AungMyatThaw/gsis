@@ -61,7 +61,7 @@ class GalleryController extends Controller
         DB::transaction(function () use ($request, $validated): void {
             $album = GalleryAlbum::create([
                 'title' => $validated['title'],
-                'event_date' => $validated['month'].' '.$validated['year'],
+                'event_date' => $validated['month'] . ' ' . $validated['year'],
             ]);
 
             foreach ($request->file('images', []) as $index => $file) {
@@ -99,11 +99,11 @@ class GalleryController extends Controller
 
         $album->update([
             'title' => $validated['title'],
-            'event_date' => $validated['month'].' '.$validated['year'],
+            'event_date' => $validated['month'] . ' ' . $validated['year'],
         ]);
 
         $message = 'Gallery album updated successfully.';
-        $slug = Str::slug($album->title).'-'.$album->id;
+        $slug = Str::slug($album->title) . '-' . $album->id;
 
         if ($request->expectsJson()) {
             session()->flash('success', $message);
@@ -174,7 +174,7 @@ class GalleryController extends Controller
         });
 
         $message = 'Photos added successfully.';
-        $slug = Str::slug($album->title).'-'.$album->id;
+        $slug = Str::slug($album->title) . '-' . $album->id;
 
         if ($request->expectsJson()) {
             session()->flash('success', $message);
@@ -199,7 +199,7 @@ class GalleryController extends Controller
             $gallery->update(['is_cover' => true]);
         });
 
-        $slug = Str::slug($album->title).'-'.$album->id;
+        $slug = Str::slug($album->title) . '-' . $album->id;
 
         return redirect()
             ->route('admin.gallery.show', $slug)
@@ -247,7 +247,7 @@ class GalleryController extends Controller
             }
         }
 
-        $slug = Str::slug($album->title).'-'.$album->id;
+        $slug = Str::slug($album->title) . '-' . $album->id;
 
         if ($request->expectsJson()) {
             session()->flash('success', $message);
@@ -286,7 +286,7 @@ class GalleryController extends Controller
             }
         }
 
-        $slug = Str::slug($album->title).'-'.$album->id;
+        $slug = Str::slug($album->title) . '-' . $album->id;
 
         return redirect()
             ->route('admin.gallery.show', $slug)
@@ -302,10 +302,10 @@ class GalleryController extends Controller
         File::ensureDirectoryExists($directory);
 
         $extension = $file->extension() ?: $file->getClientOriginalExtension() ?: 'jpg';
-        $filename = Str::uuid()->toString().'.'.$extension;
+        $filename = Str::uuid()->toString() . '.' . $extension;
         $file->move($directory, $filename);
 
-        return 'images/gallery/'.$filename;
+        return 'images/gallery/' . $filename;
     }
 
     /**

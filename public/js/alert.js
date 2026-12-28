@@ -25,6 +25,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function hideGsisAlert() {
         alertEl.classList.remove('is-visible');
+        if (typeof alertEl.hidePopover === 'function') {
+            try {
+                if (alertEl.matches(':popover-open')) {
+                    alertEl.hidePopover();
+                }
+            } catch (e) {
+                // Ignore popover errors on unsupported browsers
+            }
+        }
         if (hideTimer !== null) {
             clearTimeout(hideTimer);
             hideTimer = null;
@@ -47,6 +56,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         alertEl.classList.add('is-visible');
+        if (typeof alertEl.showPopover === 'function') {
+            try {
+                if (alertEl.matches(':popover-open')) {
+                    alertEl.hidePopover();
+                }
+                alertEl.showPopover();
+            } catch (e) {
+                // Ignore popover errors on unsupported browsers
+            }
+        }
 
         if (hideTimer !== null) {
             clearTimeout(hideTimer);

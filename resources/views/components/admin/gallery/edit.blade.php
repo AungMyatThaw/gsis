@@ -92,7 +92,7 @@
 
         <div class="gallery-modal-actions">
             <button type="button" class="btn-gallery-cancel" data-gallery-modal-close>Cancel</button>
-            <button type="submit" class="btn-gallery-save" data-gallery-submit>Update</button>
+            <button type="submit" class="btn-gallery-save" data-gallery-submit>Confirm</button>
         </div>
     </form>
 </dialog>

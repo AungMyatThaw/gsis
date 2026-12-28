@@ -42,7 +42,7 @@
 </x-admin.form-modal>
 
 {{-- Edit Student (details only — no class / year) --}}
-<x-admin.form-modal id="student-edit-modal" title="Edit Student" method="PUT" submit="Save Changes" :action="old('student_id') ? route('admin.students.update', old('student_id')) : ''"
+<x-admin.form-modal id="student-edit-modal" title="Edit Student" method="PUT" submit="Confirm" :action="old('student_id') ? route('admin.students.update', old('student_id')) : ''"
     :open="$errors->hasBag('edit_student')">
     <input type="hidden" name="student_id" value="{{ old('student_id') }}">
     <x-admin.field name="name" label="Student Name" id="student-edit-name" bag="edit_student"

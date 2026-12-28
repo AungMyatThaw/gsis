@@ -25,16 +25,27 @@ header .navbar a span {
     font-size: 0.925rem;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.92);
-    border-radius: 9999px;
+    background-color: transparent;
+    background-image: linear-gradient(var(--gsis-accent), var(--gsis-accent)),
+        linear-gradient(var(--gsis-accent), var(--gsis-accent));
+    background-position: left bottom, right bottom;
+    background-size: 0% 2px, 0% 2px;
+    background-repeat: no-repeat;
+    border-radius: 0;
+    box-shadow: none !important;
     padding: 0.5rem 0.95rem;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-size 0.25s ease, color 0.2s ease;
 }
 
 #desktop-menu > li > a:hover,
 #desktop-menu > li > details > summary:hover,
-#desktop-menu > li > details[open] > summary {
-    background-color: rgba(255, 255, 255, 0.12);
+#desktop-menu > li > details[open] > summary,
+#desktop-menu > li > a.is-active,
+#desktop-menu > li > details > summary.is-active {
+    background-color: transparent;
+    background-size: 50% 2px, 50% 2px;
     color: #FFFFFF;
+    box-shadow: none !important;
 }
 
 /* Desktop Dropdown Submenu */
@@ -54,34 +65,123 @@ header .navbar a span {
     color: var(--gsis-text);
     border-radius: 0.5rem;
     padding: 0.5rem 0.75rem;
+    box-shadow: none;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-#desktop-menu details ul li a:hover {
+#desktop-menu details ul li a:hover,
+#desktop-menu details ul li a.is-active {
     background-color: #EEF2FA;
     color: var(--gsis-primary);
+    box-shadow: none;
+    font-weight: 500;
 }
 
-/* Mobile Menu */
-#mobile-menu {
-    background-color: var(--gsis-surface);
-    border: 1px solid var(--gsis-border);
-    border-radius: 0.875rem;
-    box-shadow: 0 16px 32px -8px rgba(36, 59, 130, 0.22);
+/* Mobile Menu Toggle (Hamburger -> X animation) */
+.mobile-menu-toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.34rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease;
+}
+
+.mobile-menu-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.mobile-menu-toggle__line {
+    width: 1.45rem;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: #FFFFFF;
+    transform-origin: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.mobile-menu-toggle.is-open .mobile-menu-toggle__line:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-open .mobile-menu-toggle__line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.mobile-menu-toggle.is-open .mobile-menu-toggle__line:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Mobile Full-Screen Slide-In Menu (Left to Right, below top nav) */
+#mobile-menu.mobile-menu-drawer {
+    position: fixed;
+    top: 4.5rem;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(100vh - 4.5rem);
+    height: calc(100dvh - 4.5rem);
+    z-index: 45;
+    background-color: var(--gsis-surface, #FFFFFF);
+    border-top: 1px solid var(--gsis-border);
+    padding: 1rem 1.25rem 2rem;
+    overflow-y: auto;
     font-family: var(--font-sans);
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, visibility 0.3s ease;
+}
+
+#mobile-menu.mobile-menu-drawer.is-open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.mobile-menu-list {
+    width: 100%;
+    padding: 0;
+    gap: 0.25rem;
 }
 
 #mobile-menu li a,
 #mobile-menu li summary {
     color: var(--gsis-text);
+    font-size: 1rem;
     font-weight: 500;
-    border-radius: 0.5rem;
+    border-radius: 0.55rem;
+    padding: 0.7rem 0.9rem;
+    box-shadow: none;
 }
 
 #mobile-menu li a:hover,
-#mobile-menu li summary:hover {
+#mobile-menu li summary:hover,
+#mobile-menu li a.is-active,
+#mobile-menu li summary.is-active {
     background-color: #EEF2FA;
     color: var(--gsis-primary);
+    box-shadow: none;
+    font-weight: 500;
+}
+
+body.mobile-menu-open {
+    overflow: hidden;
+}
+
+body.mobile-menu-open .gsis-admin-fab {
+    display: none !important;
 }
 
 /* ================================

@@ -143,7 +143,7 @@
         <div class="gallery-modal-actions">
             <button type="button" class="btn-gallery-cancel" data-gallery-modal-close>Cancel</button>
             <button type="button" class="btn-gallery-save" data-gallery-next>Next</button>
-            <button type="submit" class="btn-gallery-save" data-gallery-submit hidden>Save</button>
+            <button type="submit" class="btn-gallery-save" data-gallery-submit hidden>Confirm</button>
         </div>
     </form>
 </dialog>

@@ -32,10 +32,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (modal) {
+        let mouseDownTarget = null;
+        modal.addEventListener('mousedown', (event) => {
+            mouseDownTarget = event.target;
+        });
         modal.addEventListener('click', (event) => {
-            if (event.target === modal) {
+            if (event.target === modal && mouseDownTarget === modal) {
                 closePreviewModal();
             }
+            mouseDownTarget = null;
         });
     }
 

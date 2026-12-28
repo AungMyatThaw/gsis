@@ -52,29 +52,16 @@
                             <div class="hero-slider" id="gsisHeroSlider">
                                 <div class="hero-slider-stage">
                                     @foreach ($carouselPhotos as $photo)
-                                        <div class="hero-slide {{ $loop->first ? 'is-active' : '' }}">
+                                        <div
+                                            class="hero-slide {{ $loop->first ? 'is-active' : '' }}"
+                                            @if ($canManageCarousel)
+                                                data-photo-id="{{ $photo->id }}"
+                                                data-edit-url="{{ route('admin.home-carousel.update', $photo) }}"
+                                                data-delete-url="{{ route('admin.home-carousel.destroy', $photo) }}"
+                                            @endif
+                                        >
                                             <img src="{{ asset($photo->image_path) }}"
                                                 alt="Global Stars International School campus highlight {{ $loop->iteration }}">
-
-                                            @if ($canManageCarousel)
-                                                <div class="hero-slide-admin">
-                                                    <button type="button" class="hero-admin-btn" title="Edit photo"
-                                                        aria-label="Edit carousel photo" data-modal-open="carousel-edit-modal"
-                                                        data-action="{{ route('admin.home-carousel.update', $photo) }}"
-                                                        data-fill="{{ json_encode(['photo_id' => $photo->id]) }}">
-                                                        <i class="fa-solid fa-pencil" aria-hidden="true"></i>
-                                                    </button>
-
-                                                    <button type="button"
-                                                        class="hero-admin-btn hero-admin-btn--danger" title="Delete photo"
-                                                        aria-label="Delete carousel photo"
-                                                        data-modal-open="carousel-delete-modal"
-                                                        data-action="{{ route('admin.home-carousel.destroy', $photo) }}"
-                                                        data-text="carousel photo #{{ $photo->id }}">
-                                                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
-                                                    </button>
-                                                </div>
-                                            @endif
                                         </div>
                                     @endforeach
                                 </div>
@@ -82,13 +69,18 @@
                                 @if ($canManageCarousel)
                                     @if ($carouselPhotos->isEmpty())
                                         <p class="hero-empty-text">
-                                            No carousel photos yet. Click the plus button to add one.
+                                            No carousel photos yet. Click Edit &gt; Add to upload one.
                                         </p>
                                     @endif
 
-                                    <button type="button" class="hero-admin-add" title="Add photo"
-                                        aria-label="Add carousel photo" data-modal-open="carousel-add-modal">
-                                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                                    <button
+                                        type="button"
+                                        class="hero-admin-edit-btn hero-admin-edit-btn--top-right"
+                                        data-modal-open="carousel-add-modal"
+                                        aria-label="Edit carousel photos"
+                                    >
+                                        <i class="ti ti-pencil" aria-hidden="true"></i>
+                                        <span>Edit</span>
                                     </button>
                                 @endif
                             </div>
@@ -191,7 +183,7 @@
                                 achievements, celebrations, and important announcements from our school community.
                             </p>
                             <div class="gsis-card-footer">
-                                <a href="{{ route('news') }}" class="btn-gsis-primary">Show More</a>
+                                <a href="{{ (auth()->check() && in_array(auth()->user()->role, ['super_admin', 'page_admin'], true)) ? route('admin.news.index') : route('news') }}" class="btn-gsis-primary">Show More</a>
                             </div>
                         </div>
                     </article>
@@ -204,9 +196,7 @@
     </main>
 
     @if ($canManageCarousel)
-        <x-admin.home-carousel.add-modal />
-        <x-admin.home-carousel.edit-modal />
-        <x-admin.confirm-delete-modal id="carousel-delete-modal" title="Delete Carousel Photo" />
+        <x-admin.home-carousel.add-modal :photos="$carouselPhotos" />
     @endif
 
 @endsection

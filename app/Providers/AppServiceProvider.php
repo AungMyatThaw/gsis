@@ -19,5 +19,10 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void {}
+    public function boot(): void
+    {
+        Gate::define('manage-home-carousel', function (User $user): bool {
+            return in_array($user->role, ['super_admin', 'page_admin'], true);
+        });
+    }
 }
