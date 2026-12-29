@@ -27,13 +27,11 @@
     <div class="news-details-container">
 
         {{-- Breadcrumb --}}
-        <nav class="news-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ (auth()->check() && in_array(auth()->user()->role, ['super_admin', 'page_admin'], true)) ? route('admin.home.index') : route('home') }}">Home</a>
-            <span aria-hidden="true">&gt;</span>
-            <a href="{{ route('news') }}">Latest News</a>
-            <span aria-hidden="true">&gt;</span>
-            <span>News Details</span>
-        </nav>
+        <x-breadcrumb class="news-breadcrumb" :items="[
+            ['label' => 'Information'],
+            ['label' => 'Latest News', 'url' => route('news')],
+            ['label' => 'News Details'],
+        ]" />
 
         {{-- Top Cover Photo --}}
         @if ($coverImage)

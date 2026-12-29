@@ -12,11 +12,20 @@
     <div class="program-container">
 
         <header class="program-header">
-            <nav class="program-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ url('/programs/' . $slug . '/overview') }}">{{ $name }}</a>
-                <span aria-hidden="true">&gt;</span>
-                <span>{{ ucfirst($page) }}</span>
-            </nav>
+@php
+    $pageLabels = [
+        'overview' => 'Overview',
+        'curriculum' => 'Curriculum',
+        'principal-message' => 'Principal Message',
+    ];
+
+    $breadcrumbItems = [
+        ['label' => $name],
+        ['label' => $pageLabels[$page] ?? ucfirst($page)],
+    ];
+@endphp
+
+            <x-breadcrumb class="program-breadcrumb" :items="$breadcrumbItems" />
 
             <h1 class="program-title">{{ $title }}</h1>
         </header>

@@ -11,11 +11,7 @@
         <div class="faq-container">
 
             <header class="faq-header">
-                <nav class="faq-breadcrumb" aria-label="Breadcrumb">
-                    <a href="{{ (auth()->check() && in_array(auth()->user()->role, ['super_admin', 'page_admin'], true)) ? route('admin.home.index') : route('home') }}">Home</a>
-                    <span aria-hidden="true">&gt;</span>
-                    <span>FAQ</span>
-                </nav>
+                <x-breadcrumb class="faq-breadcrumb" :items="[['label' => 'Information'], ['label' => 'FAQ']]" />
 
                 <h1 class="faq-title">Frequently Asked Questions</h1>
                 <p class="faq-subtitle">

@@ -78,17 +78,17 @@
         <header class="library-header" style="max-width:none;">
 
             @unless ($isPreview ?? false)
-            <nav class="library-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Home</a>
-                <span aria-hidden="true">&gt;</span>
-                <a href="{{ ($folder->access_type ?? 'free') === 'advanced' ? route('library.advanced') : route('library.index') }}">Library</a>
-                <span aria-hidden="true">&gt;</span>
-
-                <a href="{{ route('library.books', $folder) }}">{{ $folder->folder_name }}</a>
-                <span aria-hidden="true">&gt;</span>
-
-                <span>{{ $book->book_name }}</span>
-            </nav>
+            <x-breadcrumb class="library-breadcrumb" :items="[
+                ['label' => 'Information'],
+                [
+                    'label' => 'Library',
+                    'url' => ($folder->access_type ?? 'free') === 'advanced'
+                        ? route('library.advanced')
+                        : route('library.index'),
+                ],
+                ['label' => $folder->folder_name, 'url' => route('library.books', $folder)],
+                ['label' => $book->book_name],
+            ]" />
             @endunless
 
             <!-- <h1 class="library-title">{{ $book->book_name }}</h1> -->

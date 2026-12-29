@@ -16,13 +16,10 @@
 
         {{-- Multiple Gallery Header --}}
         <header class="gallery-header">
-            <nav class="gallery-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ $isAdmin ? route('admin.home.index') : route('home') }}">Home</a>
-                <span aria-hidden="true">&gt;</span>
-                <a href="{{ $isAdmin ? route('admin.gallery.index') : route('gallery') }}">Gallery</a>
-                <span aria-hidden="true">&gt;</span>
-                <span>{{ $album['title'] }}</span>
-            </nav>
+            <x-breadcrumb class="gallery-breadcrumb" :items="[
+                ['label' => 'Gallery', 'url' => $isAdmin ? route('admin.gallery.index') : route('gallery')],
+                ['label' => $album['title']],
+            ]" />
 
             <div class="multiple-title-row">
                 <h1 class="gallery-title">{{ $album['title'] }}</h1>

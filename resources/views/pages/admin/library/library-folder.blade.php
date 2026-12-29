@@ -229,13 +229,10 @@
 <main class="gsis-library-page gsis-bg-gradient admin-library-folder-page">
     <div class="library-container">
         <header class="library-header">
-            <nav class="library-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('admin.home.index') }}">Home</a>
-                <span aria-hidden="true">&gt;</span>
-                <a href="{{ route('admin.library.index', ['type' => $folder->access_type]) }}">Admin Library</a>
-                <span aria-hidden="true">&gt;</span>
-                <span>{{ $folder->folder_name }}</span>
-            </nav>
+            <x-breadcrumb class="library-breadcrumb" :items="[
+                ['label' => 'Admin Library', 'url' => route('admin.library.index', ['type' => $folder->access_type])],
+                ['label' => $folder->folder_name],
+            ]" />
             <h1 class="library-title">{{ $folder->folder_name }}</h1>
             <p class="library-subtitle">Manage this folder's name, class assignments, and uploaded books.</p>
             <div class="library-folder-meta" style="justify-content:flex-start;">

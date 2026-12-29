@@ -22,13 +22,10 @@
 <main class="gsis-library-page gsis-bg-gradient flex items-center justify-center">
     <div class="library-container">
         <header class="library-header">
-            <nav class="library-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('admin.home.index') }}">Home</a>
-                <span aria-hidden="true">&gt;</span>
-                <a href="{{ route('admin.library.index', ['type' => request('type', 'advanced')]) }}">Admin Library</a>
-                <span aria-hidden="true">&gt;</span>
-                <span>Create Folder</span>
-            </nav>
+            <x-breadcrumb class="library-breadcrumb" :items="[
+                ['label' => 'Admin Library', 'url' => route('admin.library.index', ['type' => request('type', 'advanced')])],
+                ['label' => 'Create Folder'],
+            ]" />
             <h1 class="library-title">Create Library Folder</h1>
             <p class="library-subtitle">Choose folder type and name. Free resources are public; Advanced requires student login.</p>
         </header>

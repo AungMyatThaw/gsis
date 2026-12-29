@@ -21,11 +21,7 @@
 <main class="gsis-library-page gsis-bg-gradient">
     <div class="library-container">
         <header class="library-header">
-            <nav class="library-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('admin.home.index') }}">Home</a>
-                <span aria-hidden="true">&gt;</span>
-                <span>Admin Library</span>
-            </nav>
+            <x-breadcrumb class="library-breadcrumb" :items="[['label' => 'Admin Library']]" />
             <h1 class="library-title">Library Management</h1>
             <p class="library-subtitle">Manage Free Resources and Advanced library folders separately.</p>
         </header>
