@@ -14,7 +14,10 @@
 
             <div class="faq-top">
                 <header class="faq-header">
-                    <x-breadcrumb class="faq-breadcrumb" :items="[['label' => 'Manage FAQ']]" />
+                    <x-breadcrumb class="faq-breadcrumb" :items="[
+                        ['label' => 'Information'],
+                        ['label' => 'Manage FAQ'],
+                    ]" />
 
                     <h1 class="faq-title">Manage FAQ</h1>
                     <p class="faq-subtitle">

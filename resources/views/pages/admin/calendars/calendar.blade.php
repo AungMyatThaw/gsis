@@ -23,7 +23,10 @@
     <div class="calendar-container">
 
         <header class="calendar-header">
-            <x-breadcrumb class="calendar-breadcrumb" :items="[['label' => 'Academic Calendars']]" />
+            <x-breadcrumb class="calendar-breadcrumb" :items="[
+                ['label' => 'Information'],
+                ['label' => 'Academic Calendars'],
+            ]" />
             <h1 class="calendar-title">Academic Calendars</h1>
             <p class="calendar-subtitle">
                 Explore term dates, school holidays, and key academic events at Global Stars International School.
