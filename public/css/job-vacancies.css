@@ -198,25 +198,46 @@
     padding: 1.6rem 1.55rem 1.45rem 1.75rem;
 }
 
+.job-vacancy-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
 .job-vacancy-card-date {
     display: inline-flex;
     align-items: center;
-    align-self: flex-start;
-    gap: 0.4rem;
-    margin: 0 0 0.95rem;
-    padding: 0.32rem 0.65rem;
-    border-radius: 9999px;
-    border: 1px solid rgba(36, 59, 130, 0.12);
-    background-color: rgba(36, 59, 130, 0.06);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
     color: var(--gsis-primary);
 }
 
 .job-vacancy-card-date i {
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     color: var(--gsis-primary);
+    opacity: 0.75;
+}
+
+.job-vacancy-card-top-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.job-vacancy-card-top-actions .icon-btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.55rem;
+    font-size: 0.78rem;
 }
 
 .job-vacancies-empty {
@@ -468,36 +489,27 @@
 }
 
 .job-vacancy-card-actions {
-    margin: 0 -1.55rem -1.45rem -1.75rem;
-    padding: 0.85rem 1.55rem 0.85rem 1.75rem;
-    border-top: 1px solid rgba(36, 59, 130, 0.09);
-    background-color: rgba(36, 59, 130, 0.025);
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+    background: transparent;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
     gap: 0.5rem;
-    transition: background-color 0.2s ease;
 }
 
-.job-vacancy-card:hover .job-vacancy-card-actions,
-.job-vacancy-card:focus-within .job-vacancy-card-actions {
-    background-color: rgba(36, 59, 130, 0.045);
-}
-
-.job-vacancy-card-admin-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-right: auto;
+.job-vacancy-card-actions .job-vacancy-btn-details {
+    width: 100%;
+    justify-content: center;
 }
 
 .job-vacancy-btn-details {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.55rem 1.05rem;
-    border-radius: 9999px;
+    padding: 0.7rem 1rem;
+    border-radius: 0.75rem;
     background-color: var(--gsis-primary);
     color: #ffffff;
     font-size: 0.82rem;

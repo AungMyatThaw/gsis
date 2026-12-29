@@ -2,12 +2,20 @@
 
 <article class="job-vacancy-card gsis-card-shadow">
     <div class="job-vacancy-card-body">
-        <p class="job-vacancy-card-date">
-            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-            <time datetime="{{ $jobVacancy->published_at?->toDateString() }}">
-                {{ $jobVacancy->published_at?->format('M j, Y') }}
-            </time>
-        </p>
+        <div class="job-vacancy-card-top">
+            <p class="job-vacancy-card-date">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                <time datetime="{{ $jobVacancy->published_at?->toDateString() }}">
+                    {{ $jobVacancy->published_at?->format('F j, Y') }}
+                </time>
+            </p>
+
+            @isset($topActions)
+                <div class="job-vacancy-card-top-actions">
+                    {{ $topActions }}
+                </div>
+            @endisset
+        </div>
 
         <h2 class="job-vacancy-card-title" title="{{ $jobVacancy->title }}">
             {{ $jobVacancy->title }}
