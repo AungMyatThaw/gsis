@@ -19,6 +19,70 @@
     gap: 0.35rem;
 }
 
+/* pagination */
+.gsis-pagination--simple {
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.gsis-pagination--simple .gsis-pagination-list {
+    gap: 0.5rem;
+    padding: 0.45rem;
+    border: none;
+}
+
+.gsis-pagination--simple .gsis-page-arrow,
+.gsis-pagination--simple .gsis-page-num {
+    min-width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.65rem;
+    border: 1px solid transparent;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.gsis-pagination--simple .gsis-page-arrow:hover:not(.is-disabled),
+.gsis-pagination--simple .gsis-page-num:hover:not(.is-active) {
+    background-color: rgba(36, 59, 130, 0.1);
+    border-color: rgba(36, 59, 130, 0.25);
+    color: var(--gsis-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+}
+
+.gsis-pagination--simple .gsis-page-arrow.is-disabled {
+    opacity: 0.45;
+}
+
+.gsis-pagination--simple .gsis-page-num.is-active {
+    background-color: var(--gsis-primary);
+    border-color: var(--gsis-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(36, 59, 130, 0.28);
+}
+
+.gsis-pagination-pages {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.gsis-pagination-summary {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gsis-text-muted);
+}
+
+.gsis-pagination-summary strong {
+    color: var(--gsis-text);
+    font-weight: 700;
+}
+
 .gsis-page-arrow,
 .gsis-page-num,
 .gsis-page-ellipsis {
@@ -32,23 +96,26 @@
     font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .gsis-page-arrow {
-    background-color: #F3F4F6;
+    background-color: #f3f4f6;
     color: var(--gsis-text);
     border: 1px solid transparent;
 }
 
 .gsis-page-arrow:hover:not(.is-disabled) {
-    background-color: #E5E7EB;
+    background-color: #e5e7eb;
     color: var(--gsis-primary);
 }
 
 .gsis-page-arrow.is-disabled {
-    background-color: #F3F4F6;
-    color: #9CA3AF;
+    background-color: #f3f4f6;
+    color: #9ca3af;
     cursor: not-allowed;
     pointer-events: none;
 }
@@ -60,13 +127,13 @@
 }
 
 .gsis-page-num:hover:not(.is-active) {
-    background-color: #F3F4F6;
+    background-color: #f3f4f6;
     color: var(--gsis-primary);
 }
 
 .gsis-page-num.is-active {
     background-color: var(--gsis-surface);
-    border-color: #D1D5DB;
+    border-color: #d1d5db;
     color: var(--gsis-primary);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
@@ -94,7 +161,7 @@
 .gsis-page-dropdown-btn {
     height: 2.35rem;
     padding: 0 0.75rem;
-    border: 1px solid #D1D5DB;
+    border: 1px solid #d1d5db;
     border-radius: 0.5rem;
     background-color: var(--gsis-surface);
     color: var(--gsis-text);
@@ -104,7 +171,9 @@
     align-items: center;
     gap: 0.45rem;
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .gsis-page-dropdown-btn:hover {
@@ -120,7 +189,7 @@
     z-index: 50;
     width: 105px;
     background-color: var(--gsis-surface);
-    border: 1px solid #D1D5DB;
+    border: 1px solid #d1d5db;
     border-radius: 0.55rem;
     box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
     padding: 0.4rem;
@@ -145,7 +214,7 @@
     min-width: 0;
     height: 1.75rem;
     padding: 0 0.45rem;
-    border: 1px solid #D1D5DB;
+    border: 1px solid #d1d5db;
     border-radius: 0.4rem;
     background-color: var(--gsis-surface);
     color: var(--gsis-text);
@@ -155,7 +224,7 @@
 }
 
 .gsis-page-goto-input::placeholder {
-    color: #9CA3AF;
+    color: #9ca3af;
 }
 
 .gsis-page-goto-input:focus {
@@ -168,7 +237,7 @@
     border: 0;
     border-radius: 0.4rem;
     background-color: var(--gsis-primary);
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
@@ -195,7 +264,9 @@
     font-weight: 500;
     color: var(--gsis-text);
     text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .gsis-page-dropdown-item[hidden] {
