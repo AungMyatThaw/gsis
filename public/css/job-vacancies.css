@@ -149,47 +149,53 @@
     display: flex;
     height: 100%;
     background-color: var(--gsis-surface);
-    border: 1px solid var(--gsis-border);
+    border: 1px solid rgba(36, 59, 130, 0.13);
     border-radius: 1.15rem;
     overflow: hidden;
     box-shadow:
         0 1px 2px rgba(15, 23, 42, 0.04),
-        0 10px 24px -18px rgba(15, 23, 42, 0.25);
+        0 14px 30px -22px rgba(15, 23, 42, 0.3);
     transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
+        transform 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
 }
 
 .job-vacancy-card::before {
     content: "";
     position: absolute;
-    inset: 0 0 auto 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--gsis-primary), var(--gsis-accent));
-    opacity: 0.55;
-    transition: opacity 0.25s ease;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background-color: var(--gsis-primary);
+    opacity: 0.9;
+    z-index: 2;
+    transition:
+        width 0.28s ease,
+        opacity 0.28s ease,
+        box-shadow 0.28s ease;
 }
 
 .job-vacancy-card:hover,
 .job-vacancy-card:focus-within {
     transform: translateY(-6px);
-    border-color: rgba(36, 59, 130, 0.28);
+    border-color: rgba(36, 59, 130, 0.25);
     box-shadow:
-        0 18px 34px -18px rgba(15, 23, 42, 0.32),
-        0 6px 14px rgba(15, 23, 42, 0.08);
+        0 22px 40px -22px rgba(15, 23, 42, 0.38),
+        0 8px 18px -10px rgba(36, 59, 130, 0.18);
 }
 
 .job-vacancy-card:hover::before,
 .job-vacancy-card:focus-within::before {
+    width: 7px;
     opacity: 1;
+    box-shadow: 4px 0 18px rgba(36, 59, 130, 0.22);
 }
 
 .job-vacancy-card-body {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1.6rem 1.55rem 1.45rem;
+    padding: 1.6rem 1.55rem 1.45rem 1.75rem;
 }
 
 .job-vacancy-card-date {
@@ -210,7 +216,7 @@
 
 .job-vacancy-card-date i {
     font-size: 0.78rem;
-    color: var(--gsis-accent);
+    color: var(--gsis-primary);
 }
 
 .job-vacancies-empty {
@@ -391,7 +397,7 @@
 
 .job-vacancy-card:hover .job-vacancy-card-title,
 .job-vacancy-card:focus-within .job-vacancy-card-title {
-    color: var(--gsis-accent);
+    color: var(--gsis-primary-hover);
 }
 
 .job-vacancy-card-description {
@@ -437,6 +443,12 @@
     background-color: rgba(36, 59, 130, 0.07);
     color: var(--gsis-primary);
     font-size: 0.68rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.job-vacancy-card:hover .job-vacancy-card-meta-line i,
+.job-vacancy-card:focus-within .job-vacancy-card-meta-line i {
+    background-color: rgba(36, 59, 130, 0.13);
 }
 
 .job-vacancy-card-meta-line--updated {
@@ -444,8 +456,8 @@
 }
 
 .job-vacancy-card-meta-line--updated i {
-    background-color: rgba(232, 93, 69, 0.1);
-    color: var(--gsis-accent);
+    background-color: rgba(36, 59, 130, 0.07);
+    color: var(--gsis-primary);
 }
 
 .job-vacancy-card-meta-line span {
@@ -456,14 +468,21 @@
 }
 
 .job-vacancy-card-actions {
-    margin-top: 0;
-    padding-top: 0.9rem;
-    border-top: 1px solid rgba(36, 59, 130, 0.12);
+    margin: 0 -1.55rem -1.45rem -1.75rem;
+    padding: 0.85rem 1.55rem 0.85rem 1.75rem;
+    border-top: 1px solid rgba(36, 59, 130, 0.09);
+    background-color: rgba(36, 59, 130, 0.025);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.job-vacancy-card:hover .job-vacancy-card-actions,
+.job-vacancy-card:focus-within .job-vacancy-card-actions {
+    background-color: rgba(36, 59, 130, 0.045);
 }
 
 .job-vacancy-card-admin-actions {

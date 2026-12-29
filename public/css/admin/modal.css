@@ -430,11 +430,50 @@ body:has(dialog[open]) {
     }
 }
 
-/* ---------- Rich-text job description editor (Quill) ---------- */
+/* ---------- Job vacancy modals: fixed header/footer, scrollable body ---------- */
 #job-vacancy-add-modal,
 #job-vacancy-edit-modal {
     width: min(94vw, 720px);
+    max-height: 90vh;
+    overflow: hidden;
 }
+
+#job-vacancy-add-modal .app-modal-box,
+#job-vacancy-edit-modal .app-modal-box {
+    max-height: 90vh;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+#job-vacancy-add-modal .app-modal-title,
+#job-vacancy-edit-modal .app-modal-title {
+    flex-shrink: 0;
+    padding: 1.5rem 1.75rem 1rem;
+    border-bottom: 1px solid var(--gsis-border);
+}
+
+#job-vacancy-add-modal .app-modal-body,
+#job-vacancy-edit-modal .app-modal-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-height: 0;
+    padding: 1.25rem 1.75rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+#job-vacancy-add-modal .app-modal-actions,
+#job-vacancy-edit-modal .app-modal-actions {
+    flex-shrink: 0;
+    padding: 1rem 1.75rem 1.5rem;
+    border-top: 1px solid var(--gsis-border);
+    background-color: var(--gsis-surface);
+}
+
+/* ---------- Rich-text job description editor (Quill) ---------- */
 
 .job-description-editor {
     border: 1px solid var(--gsis-border);
