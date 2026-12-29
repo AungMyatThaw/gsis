@@ -23,43 +23,25 @@
     </div>
 
     <div class="app-field">
-        <label for="add-description">
+        <label for="add-description-editor">
             Description <span class="app-required" aria-hidden="true">*</span>
         </label>
-        <div class="job-description-editor" data-description-editor>
-            <div class="job-description-toolbar" data-description-toolbar role="toolbar"
-                aria-label="Description formatting">
-                <button type="button" data-format="bold" title="Bold (Ctrl+B)" aria-label="Bold">
-                    <i class="fa-solid fa-bold" aria-hidden="true"></i>
-                </button>
-                <button type="button" data-format="italic" title="Italic (Ctrl+I)" aria-label="Italic">
-                    <i class="fa-solid fa-italic" aria-hidden="true"></i>
-                </button>
-                <span class="job-description-toolbar-divider" aria-hidden="true"></span>
-                <button type="button" data-format="bullet-list" title="Bullet list" aria-label="Bullet list">
-                    <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
-                </button>
-                <button type="button" data-format="ordered-list" title="Numbered list" aria-label="Numbered list">
-                    <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
-                </button>
-                <span class="job-description-toolbar-divider" aria-hidden="true"></span>
-                <button type="button" data-format="link" title="Insert link" aria-label="Insert link">
-                    <i class="fa-solid fa-link" aria-hidden="true"></i>
-                </button>
-            </div>
 
-            <textarea id="add-description" name="description" rows="8"
-                placeholder="Write the job description here..."
-                required>{{ $errors->hasBag('add') ? old('description') : '' }}</textarea>
+        <div class="job-description-editor" data-description-editor>
+            <div id="add-description-editor" data-quill-editor></div>
+            <input type="hidden" name="description" data-description-input
+                value="{{ $errors->hasBag('add') ? old('description') : '' }}">
         </div>
 
         <p class="app-field-hint">
-            Select text, then click a formatting button. Bold and italic also work with Ctrl+B / Ctrl+I.
+            Use the toolbar to make text bold, italic, add lists, headings, sizes, or links.
         </p>
+
         @error('description', 'add')
             <p class="app-error">{{ $message }}</p>
         @enderror
     </div>
+
 </x-admin.form-modal>
 
 <x-admin.form-modal id="job-vacancy-edit-modal" title="Edit Job Post" method="PUT" submit="Save Changes"
@@ -90,41 +72,23 @@
     </div>
 
     <div class="app-field">
-        <label for="edit-description">
+        <label for="edit-description-editor">
             Description <span class="app-required" aria-hidden="true">*</span>
         </label>
-        <div class="job-description-editor" data-description-editor>
-            <div class="job-description-toolbar" data-description-toolbar role="toolbar"
-                aria-label="Description formatting">
-                <button type="button" data-format="bold" title="Bold (Ctrl+B)" aria-label="Bold">
-                    <i class="fa-solid fa-bold" aria-hidden="true"></i>
-                </button>
-                <button type="button" data-format="italic" title="Italic (Ctrl+I)" aria-label="Italic">
-                    <i class="fa-solid fa-italic" aria-hidden="true"></i>
-                </button>
-                <span class="job-description-toolbar-divider" aria-hidden="true"></span>
-                <button type="button" data-format="bullet-list" title="Bullet list" aria-label="Bullet list">
-                    <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
-                </button>
-                <button type="button" data-format="ordered-list" title="Numbered list" aria-label="Numbered list">
-                    <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
-                </button>
-                <span class="job-description-toolbar-divider" aria-hidden="true"></span>
-                <button type="button" data-format="link" title="Insert link" aria-label="Insert link">
-                    <i class="fa-solid fa-link" aria-hidden="true"></i>
-                </button>
-            </div>
 
-            <textarea id="edit-description" name="description" rows="8"
-                placeholder="Write the job description here..."
-                required>{{ $errors->hasBag('edit') ? old('description') : '' }}</textarea>
+        <div class="job-description-editor" data-description-editor>
+            <div id="edit-description-editor" data-quill-editor></div>
+            <input type="hidden" name="description" data-description-input
+                value="{{ $errors->hasBag('edit') ? old('description') : '' }}">
         </div>
 
         <p class="app-field-hint">
-            Select text, then click a formatting button. Bold and italic also work with Ctrl+B / Ctrl+I.
+            Use the toolbar to make text bold, italic, add lists, headings, sizes, or links.
         </p>
+
         @error('description', 'edit')
             <p class="app-error">{{ $message }}</p>
         @enderror
     </div>
+
 </x-admin.form-modal>

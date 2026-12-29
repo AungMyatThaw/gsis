@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\JobVacancy;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Validation\ValidationException;
+use Mews\Purifier\Facades\Purifier;
 
 class JobVacancyController extends Controller
 {
@@ -34,9 +36,11 @@ class JobVacancyController extends Controller
             'description' => ['required', 'string'],
         ]);
 
+        $description = $this->sanitizeDescription($request->input('description'), 'add');
+
         JobVacancy::create([
             'title' => $request->input('title'),
-            'description' => $request->input('description'),
+            'description' => $description,
             'published_at' => $request->date('published_at'),
             'created_by' => $request->user()->id,
             'updated_by' => $request->user()->id,
@@ -58,9 +62,11 @@ class JobVacancyController extends Controller
             'description' => ['required', 'string'],
         ]);
 
+        $description = $this->sanitizeDescription($request->input('description'), 'edit');
+
         $jobVacancy->update([
             'title' => $request->input('title'),
-            'description' => $request->input('description'),
+            'description' => $description,
             'published_at' => $request->date('published_at'),
             'updated_by' => $request->user()->id,
         ]);
@@ -80,5 +86,24 @@ class JobVacancyController extends Controller
         return redirect()
             ->route('admin.job-vacancies.index')
             ->with('success', 'Job post deleted successfully.');
+    }
+
+    private function sanitizeDescription(?string $html, string $errorBag): string
+    {
+        $clean = Purifier::clean((string) $html, 'job_description');
+
+        $plainText = trim((string) preg_replace(
+            '/\s+/u',
+            ' ',
+            html_entity_decode(strip_tags($clean), ENT_QUOTES | ENT_HTML5, 'UTF-8')
+        ));
+
+        if ($plainText === '') {
+            throw ValidationException::withMessages([
+                'description' => 'The description field is required.',
+            ])->errorBag($errorBag);
+        }
+
+        return $clean;
     }
 }
