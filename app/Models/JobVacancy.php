@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use Mews\Purifier\Facades\Purifier;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
+use Mews\Purifier\Facades\Purifier;
 
 class JobVacancy extends Model
 {
@@ -69,8 +69,14 @@ class JobVacancy extends Model
      */
     public function plainDescription(): string
     {
+        $html = (string) preg_replace(
+            '/<\s*\/?\s*(?:p|div|br|li|ul|ol|h[1-6]|blockquote|td|th|tr)\b[^>]*>/i',
+            ' ',
+            $this->descriptionHtml()
+        );
+
         $text = html_entity_decode(
-            strip_tags($this->descriptionHtml()),
+            strip_tags($html),
             ENT_QUOTES | ENT_HTML5,
             'UTF-8'
         );
@@ -92,7 +98,7 @@ class JobVacancy extends Model
             return $text;
         }
 
-        return implode(' ', array_slice($parts, 0, $sentences)) . '…';
+        return implode(' ', array_slice($parts, 0, $sentences)).'…';
     }
 
     public function publishedForHumans(): string
