@@ -78,6 +78,23 @@ class JobVacancy extends Model
         return trim((string) preg_replace('/\s+/u', ' ', $text));
     }
 
+    public function descriptionExcerpt(int $sentences = 2): string
+    {
+        $text = $this->plainDescription();
+
+        if ($text === '') {
+            return '';
+        }
+
+        $parts = preg_split('/(?<=[.!?])\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY);
+
+        if (! is_array($parts) || count($parts) <= $sentences) {
+            return $text;
+        }
+
+        return implode(' ', array_slice($parts, 0, $sentences)) . '…';
+    }
+
     public function publishedForHumans(): string
     {
         if (! $this->published_at) {

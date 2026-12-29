@@ -13,10 +13,13 @@
             {{ $jobVacancy->title }}
         </h2>
 
-        @php($plainDescription = $jobVacancy->plainDescription())
+        @php
+            $plainDescription = $jobVacancy->plainDescription();
+            $descriptionPreview = $jobVacancy->descriptionExcerpt(2);
+        @endphp
 
         <p class="job-vacancy-card-description" title="{{ $plainDescription }}">
-            {{ $plainDescription }}
+            {{ $descriptionPreview }}
         </p>
 
         <div class="job-vacancy-card-meta">
