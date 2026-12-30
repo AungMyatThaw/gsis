@@ -14,11 +14,10 @@
 
             <div class="faq-top">
                 <header class="faq-header">
-                    <nav class="faq-breadcrumb" aria-label="Breadcrumb">
-                        <a href="{{ route('admin.home.index') }}">Home</a>
-                        <span aria-hidden="true">&gt;</span>
-                        <span>Manage FAQ</span>
-                    </nav>
+                    <x-breadcrumb class="faq-breadcrumb" :items="[
+                        ['label' => 'Information'],
+                        ['label' => 'Manage FAQ'],
+                    ]" />
 
                     <h1 class="faq-title">Manage FAQ</h1>
                     <p class="faq-subtitle">

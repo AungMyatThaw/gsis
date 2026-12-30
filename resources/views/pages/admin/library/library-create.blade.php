@@ -22,61 +22,68 @@
 <main class="gsis-library-page gsis-bg-gradient">
     <div class="library-container">
         <header class="library-header">
-            <nav class="library-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('admin.home.index') }}">Home</a>
-                <span aria-hidden="true">&gt;</span>
-                <a href="{{ route('admin.library.index', ['type' => request('type', 'advanced')]) }}">Admin Library</a>
-                <span aria-hidden="true">&gt;</span>
-                <span>Create Folder</span>
-            </nav>
+            <x-breadcrumb class="library-breadcrumb" :items="[
+                    ['label' => 'Information'],
+                    [
+                        'label' => 'Admin Library',
+                        'url' => route('admin.library.index', ['type' => request('type', 'advanced')]),
+                    ],
+                    ['label' => 'Create Folder'],
+                ]" />
             <h1 class="library-title">Create Library Folder</h1>
             <p class="library-subtitle">Choose folder type and name. Free resources are public; Advanced requires student login.</p>
         </header>
 
-        <section class="library-panel">
-            <div style="margin-bottom:1.25rem;">
-                <h2 class="library-panel-title">Folder Details</h2>
-                <p class="library-panel-sub">Choose a clear folder name for students and admins.</p>
-            </div>
+            <section class="library-panel">
+                <div style="margin-bottom:1.25rem;">
+                    <h2 class="library-panel-title">Folder Details</h2>
+                    <p class="library-panel-sub">Choose a clear folder name for students and admins.</p>
+                </div>
 
-            <form id="createLibraryFolderForm" action="{{ route('admin.library.folders.store') }}" method="POST">
-                @csrf
-                <div class="library-form-field">
-                    <label>Folder Type</label>
-                    <div class="library-type-options pb-3">
-                        <label class="library-type-option">
-                            <input type="radio" name="access_type" value="free" {{ old('access_type', request('type')) === 'free' ? 'checked' : '' }} required>
-                            <div>
-                                <strong>Free Resources</strong>
-                                <span>Public. No student login required.</span>
-                            </div>
-                        </label>
-                        <label class="library-type-option">
-                            <input type="radio" name="access_type" value="advanced" {{ old('access_type', request('type', 'advanced')) === 'advanced' ? 'checked' : '' }} required>
-                            <div>
-                                <strong>Advanced</strong>
-                                <span>Requires student login. Shows assigned folders only.</span>
-                            </div>
-                        </label>
+                <form id="createLibraryFolderForm" action="{{ route('admin.library.folders.store') }}" method="POST">
+                    @csrf
+                    <div class="library-form-field">
+                        <label>Folder Type</label>
+                        <div class="library-type-options pb-3">
+                            <label class="library-type-option">
+                                <input type="radio" name="access_type" value="free"
+                                    {{ old('access_type', request('type')) === 'free' ? 'checked' : '' }} required>
+                                <div>
+                                    <strong>Free Resources</strong>
+                                    <span>Public. No student login required.</span>
+                                </div>
+                            </label>
+                            <label class="library-type-option">
+                                <input type="radio" name="access_type" value="advanced"
+                                    {{ old('access_type', request('type', 'advanced')) === 'advanced' ? 'checked' : '' }}
+                                    required>
+                                <div>
+                                    <strong>Advanced</strong>
+                                    <span>Requires student login. Shows assigned folders only.</span>
+                                </div>
+                            </label>
+                        </div>
+                        @error('access_type', 'libraryFolder')
+                            <p class="library-form-error">{{ $message }}</p>
+                        @enderror
                     </div>
-                    @error('access_type', 'libraryFolder')
-                        <p class="library-form-error">{{ $message }}</p>
-                    @enderror
-                </div>
 
-                <div class="library-form-field">
-                    <label for="folder_name">Folder Name</label>
-                    <input type="text" id="folder_name" name="folder_name" value="{{ old('folder_name') }}" maxlength="250" placeholder="e.g. Grade 5 Reading" required>
-                    @error('folder_name', 'libraryFolder')
-                        <p class="library-form-error">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div class="library-form-actions" style="justify-content:flex-start;">
-                    <a href="{{ route('admin.library.index', ['type' => request('type', 'advanced')]) }}" class="library-action-btn" style="text-decoration:none;">Cancel</a>
-                    <button type="submit" class="library-create-submit" id="createLibraryFolderSubmit">Create Folder</button>
-                </div>
-            </form>
-        </section>
-    </div>
-</main>
+                    <div class="library-form-field">
+                        <label for="folder_name">Folder Name</label>
+                        <input type="text" id="folder_name" name="folder_name" value="{{ old('folder_name') }}"
+                            maxlength="250" placeholder="e.g. Grade 5 Reading" required>
+                        @error('folder_name', 'libraryFolder')
+                            <p class="library-form-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <div class="library-form-actions" style="justify-content:flex-start;">
+                        <a href="{{ route('admin.library.index', ['type' => request('type', 'advanced')]) }}"
+                            class="library-action-btn" style="text-decoration:none;">Cancel</a>
+                        <button type="submit" class="library-create-submit" id="createLibraryFolderSubmit">Create
+                            Folder</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
 @endsection

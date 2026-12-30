@@ -6,6 +6,7 @@
     <link href="{{ asset('css/admin/admin-dashboard.css') }}" rel="stylesheet">
     <link href="{{ asset('css/admin/modal.css') }}" rel="stylesheet">
     <link href="{{ asset('css/job-vacancies.css') }}" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -36,20 +37,20 @@
             <div class="job-vacancies-grid">
                 @forelse ($jobVacancies as $jobVacancy)
                     <x-job-vacancy-card :jobVacancy="$jobVacancy" :showUpdater="true">
+                        <x-slot:topActions>
+                            <x-admin.icon-btn variant="edit" modal="job-vacancy-edit-modal" :action="route('admin.job-vacancies.update', $jobVacancy)"
+                                :fill="[
+                                    'job_vacancy_id' => $jobVacancy->id,
+                                    'title' => $jobVacancy->title,
+                                    'published_at' => $jobVacancy->published_at?->toDateString(),
+                                    'description' => $jobVacancy->descriptionForEditor(),
+                                ]" />
+
+                            <x-admin.icon-btn variant="delete" modal="job-vacancy-delete-modal" :action="route('admin.job-vacancies.destroy', $jobVacancy)"
+                                :text="$jobVacancy->title" />
+                        </x-slot:topActions>
+
                         <x-slot:actions>
-                            <div class="job-vacancy-card-admin-actions">
-                                <x-admin.icon-btn variant="edit" modal="job-vacancy-edit-modal" :action="route('admin.job-vacancies.update', $jobVacancy)"
-                                    :fill="[
-                                        'job_vacancy_id' => $jobVacancy->id,
-                                        'title' => $jobVacancy->title,
-                                        'published_at' => $jobVacancy->published_at?->toDateString(),
-                                        'description' => $jobVacancy->description,
-                                    ]" />
-
-                                <x-admin.icon-btn variant="delete" modal="job-vacancy-delete-modal" :action="route('admin.job-vacancies.destroy', $jobVacancy)"
-                                    :text="$jobVacancy->title" />
-                            </div>
-
                             <a href="{{ route('job-vacancies.show', $jobVacancy) }}" class="job-vacancy-btn-details">
                                 <span>View Details</span>
                                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -63,7 +64,7 @@
                 @endforelse
             </div>
 
-            <x-pagination :paginator="$jobVacancies" />
+            <x-pagination :paginator="$jobVacancies" simple />
 
         </div>
     </section>
@@ -74,5 +75,6 @@
 
 @section('scripts')
     <script src="{{ asset('js/admin/modal.js') }}" defer></script>
-    <script src="{{ asset('js/admin/job-description-toolbar.js') }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js" defer></script>
+    <script src="{{ asset('js/admin/job-description-editor.js') }}" defer></script>
 @endsection

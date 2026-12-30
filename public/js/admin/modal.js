@@ -69,6 +69,12 @@ document.querySelectorAll("[data-modal-open]").forEach(function (button) {
                 field.value =
                     value === null || value === undefined ? "" : value;
 
+                if (field.matches("[data-description-input]")) {
+                    field.dispatchEvent(
+                        new Event("description:fill", { bubbles: true }),
+                    );
+                }
+
                 // Custom dropdown component reads from the native select
                 if (field.tagName === "SELECT") {
                     field.dispatchEvent(new Event("change", { bubbles: true }));

@@ -47,13 +47,15 @@
 <main class="gsis-library-page gsis-bg-gradient">
     <div class="library-container">
         <header class="library-header">
-            <nav class="library-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Home</a>
-                <span aria-hidden="true">&gt;</span>
-                <a href="{{ ($activeType ?? $folder->access_type) === 'advanced' ? route('library.advanced') : route('library.index') }}">Library</a>
-                <span aria-hidden="true">&gt;</span>
-                <span>{{ $folder->folder_name }}</span>
-            </nav>
+            <x-breadcrumb class="library-breadcrumb" :items="[
+                ['label' => 'Information'],
+                ['label' => 'Library',
+                    'url' => ($activeType ?? $folder->access_type) === 'advanced'
+                        ? route('library.advanced')
+                        : route('library.index'),
+                ],
+                ['label' => $folder->folder_name],
+            ]" />
             <h1 class="library-title">{{ $folder->folder_name }}</h1>
             <p class="library-subtitle">Verified as {{ $studentName }}. You can read assigned books below.</p>
         </header>

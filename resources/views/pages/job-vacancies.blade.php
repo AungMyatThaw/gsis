@@ -48,7 +48,7 @@
                 @endforelse
             </div>
 
-            <x-pagination :paginator="$jobVacancies" />
+            <x-pagination :paginator="$jobVacancies" simple />
 
         </div>
     </section>

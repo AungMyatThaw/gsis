@@ -3,13 +3,7 @@
 @php
     $breadcrumbItems =
         $items ??
-        array_values(
-            array_filter([
-                ['label' => 'Home', 'url' => route('admin.home.index')],
-                ['label' => $title, 'url' => $second_title !== null ? route('admin.students.index') : null],
-                $second_title !== null ? ['label' => $second_title] : null,
-            ]),
-        );
+        array_values(array_filter([['label' => $title], $second_title !== null ? ['label' => $second_title] : null]));
 @endphp
 
 <header class="dash-header">

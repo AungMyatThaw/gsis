@@ -51,25 +51,12 @@
                     <x-slot:toolbar>
                         <div class="dash-filter-form">
                             <div class="dash-filters">
-                                <x-select
-                                    name="current_year_id"
-                                    variant="filter"
-                                    :options="$academicYears->pluck('year_name', 'id')"
-                                    :selected="request('current_year_id')"
-                                    placeholder="All Academic Years"
-                                    aria-label="Filter by academic year"
-                                    data-live-filter="year"
-                                />
+                                <x-select name="current_year_id" variant="filter" :options="$academicYears->pluck('year_name', 'id')" :selected="request('current_year_id')"
+                                    placeholder="All Academic Years" aria-label="Filter by academic year"
+                                    data-live-filter="year" />
 
-                                <x-select
-                                    name="current_class_id"
-                                    variant="filter"
-                                    :options="$classes->pluck('grade', 'id')"
-                                    :selected="request('current_class_id')"
-                                    placeholder="All Classes"
-                                    aria-label="Filter by class"
-                                    data-live-filter="class"
-                                />
+                                <x-select name="current_class_id" variant="filter" :options="$classes->pluck('grade', 'id')" :selected="request('current_class_id')"
+                                    placeholder="All Classes" aria-label="Filter by class" data-live-filter="class" />
                             </div>
                             <div class="dash-toolbar-end">
                                 <button type="button" class="dash-clear" data-filter-clear hidden>
@@ -200,8 +187,8 @@
                                 :options="$academicYears->pluck('year_name', 'id')" bag="bulk_assign" />
 
                             <x-select name="class_id" form="assign-form" id="bulk-new-class" label="Class / Grade"
-                                field-class="yg-field--new" placeholder="— Keep current —"
-                                :options="$classes->pluck('grade', 'id')" bag="bulk_assign" />
+                                field-class="yg-field--new" placeholder="— Keep current —" :options="$classes->pluck('grade', 'id')"
+                                bag="bulk_assign" />
 
                             <p class="yg-warning" id="bulk-grade-warning" role="alert" hidden>
                                 The selected students are in different classes, so the

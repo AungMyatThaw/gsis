@@ -27,13 +27,11 @@
 
         <div class="news-details-topbar">
             {{-- Breadcrumb --}}
-            <nav class="news-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ $isAdmin ? route('admin.home.index') : route('home') }}">Home</a>
-                <span aria-hidden="true">&gt;</span>
-                <a href="{{ $isAdmin ? route('admin.news.index') : route('news') }}">Latest News</a>
-                <span aria-hidden="true">&gt;</span>
-                <span>{{ $news->title }}</span>
-            </nav>
+        <x-breadcrumb class="news-breadcrumb" :items="[
+            ['label' => 'Information'],
+            ['label' => 'Latest News', 'url' => route('news')],
+            ['label' => 'News Details'],
+        ]" />
 
             @if ($isAdmin)
                 <button type="button" class="btn-news-edit" data-news-edit-open>
@@ -42,6 +40,7 @@
                 </button>
             @endif
         </div>
+        
 
         {{-- Top Cover Photo --}}
         @if ($coverImage)

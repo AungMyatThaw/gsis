@@ -145,71 +145,100 @@
 }
 
 .job-vacancy-card {
+    position: relative;
     display: flex;
     height: 100%;
     background-color: var(--gsis-surface);
-    border: 1px solid var(--gsis-border);
-    border-radius: 1rem;
+    border: 1px solid rgba(36, 59, 130, 0.13);
+    border-radius: 1.15rem;
     overflow: hidden;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 14px 30px -22px rgba(15, 23, 42, 0.3);
     transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
+        transform 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
 }
 
-.job-vacancy-card:hover {
-    transform: translateY(-4px);
+.job-vacancy-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background-color: var(--gsis-primary);
+    opacity: 0.9;
+    z-index: 2;
+    transition:
+        width 0.28s ease,
+        opacity 0.28s ease,
+        box-shadow 0.28s ease;
+}
+
+.job-vacancy-card:hover,
+.job-vacancy-card:focus-within {
+    transform: translateY(-6px);
     border-color: rgba(36, 59, 130, 0.25);
+    box-shadow:
+        0 22px 40px -22px rgba(15, 23, 42, 0.38),
+        0 8px 18px -10px rgba(36, 59, 130, 0.18);
+}
+
+.job-vacancy-card:hover::before,
+.job-vacancy-card:focus-within::before {
+    width: 7px;
+    opacity: 1;
+    box-shadow: 4px 0 18px rgba(36, 59, 130, 0.22);
 }
 
 .job-vacancy-card-body {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1.5rem;
+    padding: 1.6rem 1.55rem 1.45rem 1.75rem;
+}
+
+.job-vacancy-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
 }
 
 .job-vacancy-card-date {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.8rem;
-    color: var(--gsis-text-muted);
-    margin: 0 0 0.65rem;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--gsis-primary);
 }
 
-/* .job-vacancy-card-title {
-    font-family: var(--font-serif);
-    font-size: 1.15rem;
-    font-weight: 700;
+.job-vacancy-card-date i {
+    font-size: 0.85rem;
     color: var(--gsis-primary);
-    margin: 0 0 0.55rem;
-    line-height: 1.35;
-} */
+    opacity: 0.75;
+}
 
-/* Exactly two lines with ellipsis */
-/* .job-vacancy-card-description {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-    font-size: 0.9rem;
-    line-height: 1.65;
-    color: var(--gsis-text-muted);
-    margin: 0 0 1rem;
-    overflow-wrap: anywhere;
-} */
-
-/* .job-vacancy-card-actions {
-    margin-top: auto;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--gsis-border);
-    display: flex;
+.job-vacancy-card-top-actions {
+    display: inline-flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 0.5rem;
-} */
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.job-vacancy-card-top-actions .icon-btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.55rem;
+    font-size: 0.78rem;
+}
 
 .job-vacancies-empty {
     grid-column: 1 / -1;
@@ -220,33 +249,6 @@
     border: 1px dashed var(--gsis-border);
     border-radius: 1rem;
 }
-
-/* ================================
-   Buttons
-   ================================ */
-/* .job-vacancy-btn-details,
-.job-vacancy-btn-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    background-color: var(--gsis-primary);
-    color: #ffffff;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-        background-color 0.2s ease,
-        transform 0.15s ease;
-}
-
-.job-vacancy-btn-details:hover,
-.job-vacancy-btn-back:hover {
-    background-color: var(--gsis-primary-hover);
-    transform: translateY(-1px);
-    color: #ffffff;
-} */
 
 /* ================================
    Detail Page
@@ -335,18 +337,74 @@
     color: var(--gsis-accent);
 }
 
-/* .job-vacancy-details-actions {
-    margin-top: 2rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--gsis-border);
-} */
+.job-vacancy-details-body h1,
+.job-vacancy-details-body h2,
+.job-vacancy-details-body h3,
+.job-vacancy-details-body h4 {
+    margin: 1.5rem 0 0.75rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--gsis-primary);
+}
+
+.job-vacancy-details-body h1 {
+    font-size: 1.55rem;
+}
+
+.job-vacancy-details-body h2 {
+    font-size: 1.3rem;
+}
+
+.job-vacancy-details-body h3 {
+    font-size: 1.12rem;
+}
+
+.job-vacancy-details-body h4 {
+    font-size: 1rem;
+}
+
+.job-vacancy-details-body h1:first-child,
+.job-vacancy-details-body h2:first-child,
+.job-vacancy-details-body h3:first-child,
+.job-vacancy-details-body h4:first-child {
+    margin-top: 0;
+}
+
+.job-vacancy-details-body blockquote {
+    margin: 0 0 1rem;
+    padding: 0.65rem 1rem;
+    border-left: 3px solid var(--gsis-accent);
+    border-radius: 0 0.5rem 0.5rem 0;
+    background-color: var(--gsis-bg);
+    color: var(--gsis-text-muted);
+}
+
+.job-vacancy-details-body u {
+    text-decoration: underline;
+}
+
+.job-vacancy-details-body s {
+    text-decoration: line-through;
+}
+
+.job-vacancy-details-body .ql-size-small {
+    font-size: 0.85em;
+}
+
+.job-vacancy-details-body .ql-size-large {
+    font-size: 1.4em;
+}
+
+.job-vacancy-details-body .ql-size-huge {
+    font-size: 1.9em;
+}
 
 .job-vacancy-card-title {
     font-family: var(--font-serif);
-    font-size: 1.15rem;
+    font-size: 1.18rem;
     font-weight: 700;
     color: var(--gsis-primary);
-    margin: 0 0 0.55rem;
+    margin: 0 0 0.6rem;
     line-height: 1.35;
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -355,42 +413,72 @@
     overflow: hidden;
     min-height: calc(2 * 1.35em);
     overflow-wrap: anywhere;
+    transition: color 0.2s ease;
 }
 
-/* Exactly four lines with ellipsis */
+.job-vacancy-card:hover .job-vacancy-card-title,
+.job-vacancy-card:focus-within .job-vacancy-card-title {
+    color: var(--gsis-primary-hover);
+}
+
 .job-vacancy-card-description {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     overflow: hidden;
     font-size: 0.9rem;
-    line-height: 1.65;
+    line-height: 1.7;
     color: var(--gsis-text-muted);
-    margin: 0 0 0.85rem;
-    min-height: calc(4 * 1.65em);
+    margin: 0 0 1.15rem;
+    min-height: calc(2 * 1.7em);
     overflow-wrap: anywhere;
 }
 
 .job-vacancy-card-meta {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    margin: 0 0 1rem;
+    gap: 0.4rem;
+    margin: auto 0 0.95rem;
+    padding-top: 0.85rem;
 }
 
 .job-vacancy-card-meta-line {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.5rem;
     margin: 0;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--gsis-text-muted);
     min-width: 0;
 }
 
 .job-vacancy-card-meta-line i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 0.45rem;
+    background-color: rgba(36, 59, 130, 0.07);
+    color: var(--gsis-primary);
+    font-size: 0.68rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.job-vacancy-card:hover .job-vacancy-card-meta-line i,
+.job-vacancy-card:focus-within .job-vacancy-card-meta-line i {
+    background-color: rgba(36, 59, 130, 0.13);
+}
+
+.job-vacancy-card-meta-line--updated {
+    font-size: 0.74rem;
+}
+
+.job-vacancy-card-meta-line--updated i {
+    background-color: rgba(36, 59, 130, 0.07);
+    color: var(--gsis-primary);
 }
 
 .job-vacancy-card-meta-line span {
@@ -400,48 +488,54 @@
     white-space: nowrap;
 }
 
-.job-vacancy-card-meta-line--updated {
-    font-size: 0.75rem;
-}
-
 .job-vacancy-card-actions {
-    margin-top: auto;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--gsis-border);
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+    background: transparent;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
     gap: 0.5rem;
 }
 
-.job-vacancy-card-admin-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-right: auto;
+.job-vacancy-card-actions .job-vacancy-btn-details {
+    width: 100%;
+    justify-content: center;
 }
 
 .job-vacancy-btn-details {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
+    gap: 0.45rem;
+    padding: 0.7rem 1rem;
+    border-radius: 0.75rem;
     background-color: var(--gsis-primary);
     color: #ffffff;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
     text-decoration: none;
+    box-shadow: 0 6px 14px -7px rgba(36, 59, 130, 0.55);
     transition:
         background-color 0.2s ease,
-        transform 0.15s ease;
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.job-vacancy-btn-details i {
+    font-size: 0.72rem;
+    transition: transform 0.2s ease;
 }
 
 .job-vacancy-btn-details:hover {
     background-color: var(--gsis-primary-hover);
     transform: translateY(-1px);
     color: #ffffff;
+    box-shadow: 0 9px 18px -7px rgba(36, 59, 130, 0.6);
+}
+
+.job-vacancy-btn-details:hover i {
+    transform: translateX(3px);
 }
 
 .job-vacancy-back-link {

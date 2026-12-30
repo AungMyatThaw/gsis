@@ -17,11 +17,7 @@ $isAdmin = request()->routeIs('admin.*') && auth()->check() && in_array(auth()->
 
         {{-- Gallery heading --}}
         <header class="gallery-header">
-            <nav class="gallery-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ $isAdmin ? route('admin.home.index') : route('home') }}">Home</a>
-                <span aria-hidden="true">&gt;</span>
-                <span>Gallery</span>
-            </nav>
+            <x-breadcrumb class="gallery-breadcrumb" :items="[['label' => 'Gallery']]" />
 
             <h1 class="gallery-title">Our Photo Gallery</h1>
             <p class="gallery-subtitle">
