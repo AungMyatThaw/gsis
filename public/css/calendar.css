@@ -200,7 +200,7 @@
     display: inline-flex;
     align-items: center;
     padding: 0.3rem 0.9rem;
-    border-radius: 0.65rem;
+    border-radius: 9999px;
     background-color: rgba(232, 93, 69, 0.12);
     color: var(--gsis-accent);
     font-size: 0.8rem;
@@ -587,11 +587,12 @@
 .calendar-create-modal {
     position: fixed;
     inset: 0;
-    z-index: 60;
+    z-index: 1000;
     display: none;
     align-items: center;
     justify-content: center;
-    background-color: rgba(17, 24, 39, 0.7);
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
     padding: 1rem;
 }
 
@@ -601,19 +602,22 @@
 
 .calendar-create-dialog {
     background-color: var(--gsis-surface);
-    width: 100%;
-    max-width: 560px;
-    max-height: 90vh;
-    overflow-y: auto;
+    width: min(92vw, 520px);
+    max-height: 88vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
     border-radius: 1rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
 }
 
 .calendar-create-form {
-    padding: 1.5rem;
+    flex: 1 1 auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    overflow: hidden;
+    padding: 0;
 }
 
 .calendar-form-field {
@@ -661,47 +665,4 @@
     margin: 0;
     font-size: 0.8rem;
     color: #DC2626;
-}
-
-.calendar-form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
-}
-
-.calendar-create-cancel,
-.calendar-create-submit {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.65rem 1.4rem;
-    border-radius: 0.65rem;
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.calendar-create-cancel {
-    background-color: var(--gsis-surface);
-    border: 1.5px solid var(--gsis-border);
-    color: var(--gsis-text);
-}
-
-.calendar-create-cancel:hover {
-    border-color: var(--gsis-primary);
-    color: var(--gsis-primary);
-}
-
-.calendar-create-submit {
-    background-color: var(--gsis-primary);
-    border: 1.5px solid var(--gsis-primary);
-    color: #FFFFFF;
-}
-
-.calendar-create-submit:hover {
-    background-color: var(--gsis-primary-hover);
-    border-color: var(--gsis-primary-hover);
 }

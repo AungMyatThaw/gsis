@@ -18,7 +18,7 @@
     [$icon, $label] = $icons[$variant];
 @endphp
 
-<button type="button" class="icon-btn icon-btn--{{ $variant }}" title="{{ $label }}"
+<button type="button" class="icon-btn icon-btn--{{ $variant }} gsis-tooltip" data-tooltip="{{ $label }}"
     aria-label="{{ $label }}" data-modal-open="{{ $modal }}" data-action="{{ $action }}"
     @if ($fill) data-fill="{{ json_encode($fill) }}" @endif
     @if ($text !== null) data-text="{{ $text }}" @endif

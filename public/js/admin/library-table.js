@@ -1,4 +1,4 @@
-﻿document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
     async function swapLibraryTable(url, push) {
         const table = document.getElementById('library-table');
         if (!table) return;
@@ -16,6 +16,7 @@
             if (!next) throw new Error('Invalid response');
             table.replaceWith(next);
             markAjaxLinks(next);
+            syncLibraryTooltips(next);
             if (push) window.history.pushState({ libraryTable: true }, '', url);
         } catch (e) {
             if (typeof window.showPageLoader === 'function') window.showPageLoader();
@@ -26,6 +27,24 @@
         }
     }
 
+    function syncLibraryTooltips(root) {
+        const scope = root || document;
+        scope.querySelectorAll('#library-table .library-col-name .gsis-tooltip').forEach(function (tip) {
+            const nameEl = tip.querySelector('.library-file-name');
+            if (!nameEl) return;
+
+            if (!tip.dataset.fullTooltip) {
+                tip.dataset.fullTooltip = tip.getAttribute('data-tooltip') || nameEl.textContent.trim();
+            }
+
+            if (nameEl.scrollWidth > nameEl.clientWidth + 1) {
+                tip.setAttribute('data-tooltip', tip.dataset.fullTooltip);
+            } else {
+                tip.removeAttribute('data-tooltip');
+            }
+        });
+    }
+
     function markAjaxLinks(root) {
         if (!root) return;
         root.querySelectorAll('#library-table .library-pagination a, #library-table .library-sort-link').forEach(function (link) {
@@ -33,6 +52,9 @@
         });
     }
     markAjaxLinks(document);
+    syncLibraryTooltips(document);
+    window.addEventListener('load', function () { syncLibraryTooltips(document); });
+    window.addEventListener('resize', function () { syncLibraryTooltips(document); });
 
     window.refreshLibraryTable = async function () {
         const url = new URL(window.location.href);

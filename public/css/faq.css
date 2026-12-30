@@ -142,7 +142,7 @@
 .faq-chevron {
     width: 2rem;
     height: 2rem;
-    border-radius: 0.65rem;
+    border-radius: 9999px;
     background-color: #eef2fa;
     color: var(--gsis-primary);
     display: inline-flex;
@@ -162,6 +162,26 @@
     color: #ffffff;
 }
 
+/* ---------- Smooth FAQ Details Accordion Animation ---------- */
+.faq-details {
+    interpolate-size: allow-keywords;
+}
+
+.faq-details::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+        height 0.28s ease,
+        opacity 0.24s ease,
+        content-visibility 0.28s allow-discrete;
+}
+
+.faq-details[open]::details-content {
+    height: auto;
+    opacity: 1;
+}
+
 /* ---------- Answer ---------- */
 .faq-answer {
     margin: 0 1.35rem;
@@ -170,7 +190,6 @@
     font-size: 0.95rem;
     line-height: 1.7;
     color: var(--gsis-text-muted);
-    animation: faq-fade 0.25s ease;
 }
 
 @keyframes faq-fade {

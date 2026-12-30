@@ -1,4 +1,4 @@
-﻿document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
     function setBookNameError(form, message) {
         const errorEl = form ? form.querySelector('.js-book-name-error') : null;
         if (!errorEl) return;
@@ -14,9 +14,9 @@
         setBookNameError(form, '');
         if (display) display.style.display = editing ? 'none' : 'inline-flex';
         if (form) form.style.display = editing ? 'inline-flex' : 'none';
-        if (toggle) toggle.innerHTML = editing ? '<i class="ti ti-check"></i>' : '<i class="ti ti-pencil"></i>';
+        if (toggle) toggle.innerHTML = editing ? '<i class="fa-solid fa-check" aria-hidden="true"></i>' : '<i class="fa-solid fa-pencil" aria-hidden="true"></i>';
         if (deleteBtn) {
-            deleteBtn.innerHTML = editing ? '<i class="ti ti-x"></i>' : '<i class="ti ti-trash"></i>';
+            deleteBtn.innerHTML = editing ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' : '<i class="fa-solid fa-trash-can" aria-hidden="true"></i>';
             deleteBtn.classList.toggle('is-cancel-edit', editing);
         }
         if (editing && form) {
@@ -63,8 +63,8 @@
                     const nameEl = row.querySelector('.library-file-name');
                     if (nameEl) nameEl.textContent = data.book_name || input.value.trim();
                     const display = row.querySelector('.js-book-name-display');
-                    const tip = display ? display.querySelector('[data-tip]') : null;
-                    if (tip) tip.setAttribute('data-tip', data.book_name || input.value.trim());
+                    const tip = display ? display.querySelector('[data-tooltip]') : null;
+                    if (tip) tip.setAttribute('data-tooltip', data.book_name || input.value.trim());
                     setBookRowEditMode(row, false);
                 } catch (err) {
                     setBookNameError(form, err.message || 'Rename failed.');

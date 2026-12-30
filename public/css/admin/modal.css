@@ -1,20 +1,3 @@
-.app-modal {
-    margin: auto;
-    padding: 0;
-    border: 0;
-    border-radius: 1.25rem;
-    width: min(92vw, 560px);
-    max-height: 90vh;
-    overflow: auto;
-    background-color: var(--gsis-surface);
-    color: var(--gsis-text);
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-}
-
-.app-modal::backdrop {
-    background: rgba(15, 23, 42, 0.55);
-}
-
 /* Prevent page "shake" when a dialog/form opens and the scrollbar disappears.
    scrollbar-gutter: stable reserves the scrollbar width so the viewport
    width stays constant and content doesn't jump left/right. */
@@ -24,28 +7,6 @@ html {
 
 body:has(dialog[open]) {
     overflow: hidden;
-}
-
-.app-modal-box {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding: 1.75rem;
-}
-
-.app-modal-title {
-    font-family: var(--font-serif);
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--gsis-primary);
-    margin: 0;
-}
-
-.app-modal-text {
-    margin: 0;
-    font-size: 0.935rem;
-    line-height: 1.6;
-    color: var(--gsis-text-muted);
 }
 
 .app-field {
@@ -78,10 +39,18 @@ body:has(dialog[open]) {
     color: var(--gsis-text);
 }
 
+.app-field input:hover,
+.app-field textarea:hover,
+.app-field select:hover {
+    border-color: var(--gsis-primary);
+}
+
 .app-field input:focus,
-.app-field textarea:focus {
-    outline: 2px solid var(--gsis-accent);
-    outline-offset: 1px;
+.app-field textarea:focus,
+.app-field select:focus {
+    outline: none;
+    border-color: var(--gsis-primary);
+    box-shadow: 0 0 0 3px rgba(36, 59, 130, 0.12);
 }
 
 .app-field textarea {
@@ -181,58 +150,6 @@ body:has(dialog[open]) {
 
 .app-field .job-description-editor textarea:focus {
     outline: none;
-}
-
-.app-modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.6rem;
-}
-
-.btn-modal-cancel,
-.btn-modal-save,
-.btn-modal-danger {
-    padding: 0.6rem 1.4rem;
-    border-radius: 0.65rem;
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
-}
-
-.btn-modal-cancel {
-    background: transparent;
-    border: 1.5px solid var(--gsis-border);
-    color: var(--gsis-text);
-}
-
-.btn-modal-cancel:hover {
-    background-color: var(--gsis-bg);
-}
-
-.btn-modal-save {
-    background-color: var(--gsis-accent);
-    border: 1.5px solid var(--gsis-accent);
-    color: #ffffff;
-}
-
-.btn-modal-save:hover {
-    background-color: var(--gsis-accent-hover);
-    border-color: var(--gsis-accent-hover);
-}
-
-.btn-modal-danger {
-    background-color: #b42318;
-    border: 1.5px solid #b42318;
-    color: #ffffff;
-}
-
-.btn-modal-danger:hover {
-    background-color: #8e1b12;
-    border-color: #8e1b12;
 }
 
 /* ---------- Notice modal: X close button ---------- */
@@ -502,4 +419,183 @@ body:has(dialog[open]) {
     .yg-name .yg-display {
         text-align: left;
     }
+}
+
+/* ---------- Carousel Dropzone & Previews ---------- */
+.app-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+    border: 2px dashed #CBD5E1;
+    border-radius: 0.75rem;
+    background-color: #F8FAFC;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-dropzone:hover {
+    border-color: var(--gsis-primary);
+    background-color: #EEF2FA;
+}
+
+.app-dropzone:focus-visible,
+.app-dropzone.is-dragover {
+    border-color: var(--gsis-primary);
+    background-color: #EEF2FA;
+    box-shadow: 0 0 0 3px rgba(36, 59, 130, 0.12);
+    outline: none;
+}
+
+.app-dropzone.is-invalid,
+.app-field input.is-invalid,
+.app-field textarea.is-invalid {
+    border-color: #DC2626 !important;
+}
+
+.app-dropzone-icon {
+    font-size: 1.75rem;
+    color: var(--gsis-primary);
+}
+
+.app-dropzone-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--gsis-primary);
+}
+
+.app-dropzone-hint {
+    font-size: 0.78rem;
+    color: #64748B;
+}
+
+.app-file-list {
+    margin-top: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.app-file-list[hidden] {
+    display: none;
+}
+
+.app-upload-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.app-upload-counter {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gsis-primary);
+}
+
+.app-dropzone.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+    background-color: #F1F5F9;
+    border-color: #CBD5E1;
+}
+
+.app-file-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+    cursor: grab;
+    transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.app-file-row:active {
+    cursor: grabbing;
+}
+
+.app-file-row.is-dragging {
+    opacity: 0.45;
+}
+
+.app-file-row.is-drag-over {
+    border-style: dashed;
+    border-color: var(--gsis-primary);
+    box-shadow: 0 0 0 1px var(--gsis-primary);
+    background-color: #F8FAFC;
+}
+
+.app-file-drag {
+    color: #94A3B8;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.app-file-thumb {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: #EEF2FA;
+    flex-shrink: 0;
+}
+
+.app-file-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.app-file-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.app-file-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1E293B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-file-size {
+    font-size: 0.8rem;
+    color: #64748B;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.app-file-remove {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.45rem;
+    border: 0;
+    background: transparent;
+    color: #64748B;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-file-remove:hover {
+    background-color: #FEE2E2;
+    color: #DC2626;
 }

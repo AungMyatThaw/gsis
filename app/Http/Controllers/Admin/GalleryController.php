@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -41,16 +42,20 @@ class GalleryController extends Controller
      */
     public function store(Request $request): RedirectResponse|JsonResponse
     {
+        $currentYear = now()->year;
+
         $validated = $request->validateWithBag('createGallery', [
             'title' => ['required', 'string', 'max:255'],
             'month' => ['required', Rule::in(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])],
-            'year' => ['required', 'integer', 'min:1990', 'max:2100'],
+            'year' => ['required', 'integer', 'min:1990', 'max:'.$currentYear],
             'upload_mode' => ['nullable', 'in:single,multiple'],
             'images' => ['required', 'array', 'min:1', 'max:15'],
             'images.*' => ['required', 'image', 'mimes:jpeg,png,jpg,webp'],
         ], [
             'images.max' => 'You can upload a maximum of 15 images.',
         ]);
+
+        $this->ensureDateNotInFuture($validated['month'], (int) $validated['year'], 'createGallery');
 
         if (($validated['upload_mode'] ?? 'multiple') === 'single' && count($request->file('images', [])) > 1) {
             throw ValidationException::withMessages([
@@ -61,7 +66,7 @@ class GalleryController extends Controller
         DB::transaction(function () use ($request, $validated): void {
             $album = GalleryAlbum::create([
                 'title' => $validated['title'],
-                'event_date' => $validated['month'].' '.$validated['year'],
+                'event_date' => $validated['month'] . ' ' . $validated['year'],
             ]);
 
             foreach ($request->file('images', []) as $index => $file) {
@@ -91,19 +96,23 @@ class GalleryController extends Controller
      */
     public function update(Request $request, GalleryAlbum $album): RedirectResponse|JsonResponse
     {
+        $currentYear = now()->year;
+
         $validated = $request->validateWithBag('editGallery', [
             'title' => ['required', 'string', 'max:255'],
             'month' => ['required', Rule::in(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])],
-            'year' => ['required', 'integer', 'min:1990', 'max:2100'],
+            'year' => ['required', 'integer', 'min:1990', 'max:'.$currentYear],
         ]);
+
+        $this->ensureDateNotInFuture($validated['month'], (int) $validated['year'], 'editGallery');
 
         $album->update([
             'title' => $validated['title'],
-            'event_date' => $validated['month'].' '.$validated['year'],
+            'event_date' => $validated['month'] . ' ' . $validated['year'],
         ]);
 
         $message = 'Gallery album updated successfully.';
-        $slug = Str::slug($album->title).'-'.$album->id;
+        $slug = Str::slug($album->title) . '-' . $album->id;
 
         if ($request->expectsJson()) {
             session()->flash('success', $message);
@@ -174,7 +183,7 @@ class GalleryController extends Controller
         });
 
         $message = 'Photos added successfully.';
-        $slug = Str::slug($album->title).'-'.$album->id;
+        $slug = Str::slug($album->title) . '-' . $album->id;
 
         if ($request->expectsJson()) {
             session()->flash('success', $message);
@@ -199,7 +208,7 @@ class GalleryController extends Controller
             $gallery->update(['is_cover' => true]);
         });
 
-        $slug = Str::slug($album->title).'-'.$album->id;
+        $slug = Str::slug($album->title) . '-' . $album->id;
 
         return redirect()
             ->route('admin.gallery.show', $slug)
@@ -247,7 +256,7 @@ class GalleryController extends Controller
             }
         }
 
-        $slug = Str::slug($album->title).'-'.$album->id;
+        $slug = Str::slug($album->title) . '-' . $album->id;
 
         if ($request->expectsJson()) {
             session()->flash('success', $message);
@@ -286,11 +295,25 @@ class GalleryController extends Controller
             }
         }
 
-        $slug = Str::slug($album->title).'-'.$album->id;
+        $slug = Str::slug($album->title) . '-' . $album->id;
 
         return redirect()
             ->route('admin.gallery.show', $slug)
             ->with('success', 'Photo deleted successfully.');
+    }
+
+    /**
+     * Ensure the selected month and year are not in the future.
+     */
+    private function ensureDateNotInFuture(string $month, int $year, string $errorBag): void
+    {
+        $selectedDate = Carbon::createFromFormat('d M Y', '01 '.$month.' '.$year)->startOfMonth();
+
+        if ($selectedDate->gt(now()->startOfMonth())) {
+            throw ValidationException::withMessages([
+                'month' => ['Month cannot be in the future.'],
+            ])->errorBag($errorBag);
+        }
     }
 
     /**
@@ -302,10 +325,10 @@ class GalleryController extends Controller
         File::ensureDirectoryExists($directory);
 
         $extension = $file->extension() ?: $file->getClientOriginalExtension() ?: 'jpg';
-        $filename = Str::uuid()->toString().'.'.$extension;
+        $filename = Str::uuid()->toString() . '.' . $extension;
         $file->move($directory, $filename);
 
-        return 'images/gallery/'.$filename;
+        return 'images/gallery/' . $filename;
     }
 
     /**

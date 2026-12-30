@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'News Details')
+@section('title', $news->title)
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/news.css') }}">
@@ -8,57 +8,58 @@
 
 @section('content')
 @php
-    // Maximum 6 images: 1 cover photo + up to 5 gallery images
-    $allImages = array_slice($images ?? [
-        'images/gallery/image6.jpeg',
-        'images/gallery/image1.jpeg',
-        'images/gallery/image2.jpeg',
-        'images/gallery/image3.jpeg',
-        'images/gallery/image4.jpeg',
-        'images/gallery/image5.jpeg',
-    ], 0, 6);
+    $isAdmin = request()->routeIs('admin.*') && auth()->check() && in_array(auth()->user()->role, ['super_admin', 'page_admin'], true);
 
-    $coverImage = $allImages[0] ?? null;
-    $galleryImages = array_slice($allImages, 1);
+    $coverModel = $news->images->firstWhere('is_cover', true) ?? $news->images->first();
+    $normalModels = $news->images
+        ->filter(fn ($img) => $coverModel ? $img->id !== $coverModel->id : true)
+        ->take(5)
+        ->values();
+
+    $coverImage = $coverModel?->image_path;
+    $galleryImages = $normalModels->pluck('image_path')->all();
     $galleryCount = count($galleryImages);
+    $totalLightboxImages = ($coverImage ? 1 : 0) + $galleryCount;
 @endphp
 
 <main class="gsis-news-page">
     <div class="news-details-container">
 
-        {{-- Breadcrumb --}}
-        <nav class="news-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ (auth()->check() && in_array(auth()->user()->role, ['super_admin', 'page_admin'], true)) ? route('admin.home.index') : route('home') }}">Home</a>
-            <span aria-hidden="true">&gt;</span>
-            <a href="{{ route('news') }}">Latest News</a>
-            <span aria-hidden="true">&gt;</span>
-            <span>News Details</span>
-        </nav>
+        <div class="news-details-topbar">
+            {{-- Breadcrumb --}}
+            <nav class="news-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ $isAdmin ? route('admin.home.index') : route('home') }}">Home</a>
+                <span aria-hidden="true">&gt;</span>
+                <a href="{{ $isAdmin ? route('admin.news.index') : route('news') }}">Latest News</a>
+                <span aria-hidden="true">&gt;</span>
+                <span>{{ $news->title }}</span>
+            </nav>
+
+            @if ($isAdmin)
+                <button type="button" class="btn-news-edit" data-news-edit-open>
+                    <i class="ti ti-pencil" aria-hidden="true"></i>
+                    <span>Edit News</span>
+                </button>
+            @endif
+        </div>
 
         {{-- Top Cover Photo --}}
         @if ($coverImage)
             <figure class="news-details-cover gsis-card-shadow cursor-pointer" data-news-lightbox="true">
                 <img
                     src="{{ asset($coverImage) }}"
-                    alt="News cover photo"
+                    alt="{{ $news->title }} cover photo"
                 >
             </figure>
         @endif
 
         {{-- Heading & Body Text --}}
         <article class="news-details-article">
-            <h1 class="news-details-title">LOREM IPSUM DOLOR SIT AMET</h1>
+            <h1 class="news-details-title">{{ $news->title }}</h1>
+            <p class="news-details-date">{{ $news->published_at?->format('M Y') ?? $news->created_at?->format('M Y') }}</p>
 
             <div class="news-details-body">
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                </p>
-                <p>
-                    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.
-                </p>
-                <p>
-                    Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod turpis, id tincidunt sapien risus a quam. Maecenas fermentum consequat mi.
-                </p>
+                {!! $news->content !!}
             </div>
         </article>
 
@@ -69,7 +70,7 @@
                     <figure class="news-gallery-item gsis-card-shadow cursor-pointer" data-news-lightbox="true">
                         <img
                             src="{{ asset($imagePath) }}"
-                            alt="News gallery image {{ $index + 1 }}"
+                            alt="{{ $news->title }} gallery image {{ $index + 1 }}"
                         >
                     </figure>
                 @endforeach
@@ -106,11 +107,18 @@
 
     <span id="newsLightboxCounter"
         class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white text-sm bg-black/60 px-5 py-2 rounded-full">
-        1 / {{ count($allImages) }}
+        1 / {{ max(1, $totalLightboxImages) }}
     </span>
 </div>
+
+@if ($isAdmin)
+    <x-admin.latest-news.edit :news="$news" :cover-image="$coverImage" :normal-models="$normalModels" />
+@endif
 @endsection
 
 @section('scripts')
     <script src="{{ asset('js/news.js') }}" defer></script>
+    @if ($isAdmin)
+        <script src="{{ asset('js/admin/news.js') }}" defer></script>
+    @endif
 @endsection

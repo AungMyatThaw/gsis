@@ -43,6 +43,17 @@
     color: var(--gsis-accent);
 }
 
+.dash-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+}
+
+.dash-title-row .dash-title {
+    margin: 0;
+}
+
 .dash-title {
     font-family: var(--font-serif);
     font-size: 1.875rem;
@@ -53,12 +64,34 @@
 }
 
 @media (min-width: 768px) {
-    .dash-title {
+    .dash-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+}
+
+.dash-title-row .dash-title {
+    margin: 0;
+}
+
+.dash-title {
         font-size: 2.25rem;
     }
 }
 @media (min-width: 1024px) {
-    .dash-title {
+    .dash-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+}
+
+.dash-title-row .dash-title {
+    margin: 0;
+}
+
+.dash-title {
         font-size: 2.75rem;
     }
 }
@@ -123,7 +156,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.25rem 1.5rem;
+    padding: 0 0 1rem;
+}
+
+.dash-card-head--end {
+    justify-content: flex-end;
 }
 
 .dash-card-title {
@@ -149,8 +186,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.6rem;
-    height: 1.6rem;
+    width: 2.25rem;
+    height: 2.25rem;
     padding: 0;
     border: 0;
     border-radius: 0.65rem;
@@ -169,8 +206,8 @@
 }
 
 .dash-info-btn svg {
-    width: 1.15rem;
-    height: 1.15rem;
+    width: 1.65rem;
+    height: 1.65rem;
 }
 
 .dash-info-tip {
@@ -256,12 +293,13 @@
     gap: 0.45rem;
     padding: 0.55rem 1.2rem;
     border-radius: 0.65rem;
-    background-color: var(--gsis-accent);
-    border: 1.5px solid var(--gsis-accent);
+    background-color: var(--gsis-primary);
+    border: 1.5px solid var(--gsis-primary);
     color: #ffffff;
     font-family: var(--font-sans);
     font-size: 0.85rem;
     font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
     transition:
         background-color 0.2s ease,
@@ -269,8 +307,9 @@
 }
 
 .btn-dash-add:hover {
-    background-color: var(--gsis-accent-hover);
-    border-color: var(--gsis-accent-hover);
+    background-color: var(--gsis-primary-hover);
+    border-color: var(--gsis-primary-hover);
+    color: #ffffff;
 }
 
 /* ---------- Table ---------- */
@@ -280,23 +319,33 @@
 
 .dash-table {
     width: 100%;
-    min-width: 420px;
-    border-collapse: collapse;
+    min-width: 560px;
+    border-collapse: separate;
+    border-spacing: 0;
     font-size: 0.925rem;
 }
 
 .dash-table th {
-    padding: 0.8rem 1.5rem;
+    height: 4.15rem;
+    padding: 0.95rem 1.5rem;
     background-color: #f6f8fc;
-    border-top: 1px solid var(--gsis-border);
     border-bottom: 1px solid var(--gsis-border);
     text-align: left;
+    vertical-align: middle;
     font-size: 0.95rem;
     font-weight: 800;
     letter-spacing: 0.01em;
     color: var(--gsis-primary);
     white-space: normal;
     line-height: 1.25;
+}
+
+.dash-table thead tr:first-child th:first-child {
+    border-top-left-radius: 1.25rem;
+}
+
+.dash-table thead tr:first-child th:last-child {
+    border-top-right-radius: 1.25rem;
 }
 
 .dash-sort {
@@ -387,7 +436,7 @@
     display: inline-block;
     min-width: 2rem;
     padding: 0.2rem 0.7rem;
-    border-radius: 0.65rem;
+    border-radius: 9999px;
     background-color: #eef2fa;
     color: var(--gsis-primary);
     font-size: 0.8rem;
@@ -568,20 +617,7 @@
 }
 
 /* Actions stay visible while the table scrolls sideways */
-.dash-table--wide .dash-col-actions {
-    position: sticky;
-    right: 0;
-    background-color: var(--gsis-surface);
-    box-shadow: -10px 0 10px -10px rgba(15, 23, 42, 0.15);
-}
 
-.dash-table--wide th.dash-col-actions {
-    background-color: #f6f8fc;
-}
-
-.dash-table--wide tbody tr:hover .dash-col-actions {
-    background-color: #f8faff;
-}
 
 /* ---------- Wide table: fixed column widths ---------- */
 /* .dash-container--wide {
@@ -706,16 +742,23 @@
 
 .dash-table--wide th,
 .dash-table--wide td {
-    padding: 0.8rem 0.75rem;
+    padding: 0.95rem 0.75rem;
 }
 
 .dash-table--wide th {
+    height: 4.15rem;
+    vertical-align: middle;
     overflow: visible;
     text-overflow: clip;
 }
 
 .dash-table--wide td {
     overflow: hidden; /* nothing can spill into the next column */
+}
+
+.dash-table--wide td:has(.gsis-tooltip[data-tooltip]):hover,
+.dash-table--wide td.gsis-tooltip[data-tooltip]:hover {
+    overflow: visible;
 }
 
 .dash-table--wide th:first-child,
@@ -814,42 +857,38 @@
 }
 
 /* Actions stay visible while the table scrolls sideways */
-.dash-table--wide .dash-col-actions {
-    position: sticky;
-    right: 0;
-    background-color: var(--gsis-surface);
-    box-shadow: -10px 0 10px -10px rgba(15, 23, 42, 0.15);
-}
 
-.dash-table--wide th.dash-col-actions {
-    background-color: #f6f8fc;
-}
-
-.dash-table--wide tbody tr:hover .dash-col-actions {
-    background-color: #f8faff;
-}
 
 /* ================= Toolbar: filters + search ================= */
 .dash-toolbar {
-    padding: 0 1.5rem 1.25rem;
+    padding: 0 0 1rem;
+}
+
+.dash-toolbar--inline {
+    padding: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dash-toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 0 0 1rem;
+}
+
+.dash-toolbar-row--end {
+    justify-content: flex-end;
 }
 
 .dash-filter-form {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-}
-
-@media (min-width: 900px) {
-    .dash-filter-form {
-        grid-template-columns: 1fr minmax(16rem, 24rem) 1fr; /* search sits in the true middle */
-    }
-
-    /* No search box on the page: filters left, "Clear" pinned to the right end */
-    .dash-filter-form:not(:has(.dash-search)) {
-        grid-template-columns: 1fr auto;
-    }
+    justify-content: flex-start;
+    gap: 0.65rem;
 }
 
 .dash-filters {
@@ -869,16 +908,24 @@
     font-size: 0.875rem;
     color: var(--gsis-text);
     cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dash-select:hover,
+.dash-search input:hover {
+    border-color: var(--gsis-primary);
 }
 
 .dash-select:focus,
 .dash-search input:focus {
-    outline: 2px solid var(--gsis-accent);
-    outline-offset: 1px;
+    outline: none;
+    border-color: var(--gsis-primary);
+    box-shadow: 0 0 0 3px rgba(36, 59, 130, 0.14);
 }
 
 .dash-search {
     position: relative;
+    min-width: 16rem;
 }
 
 .dash-search input {
@@ -891,6 +938,7 @@
     font-family: var(--font-sans);
     font-size: 0.875rem;
     color: var(--gsis-text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .dash-search-btn {
@@ -922,12 +970,13 @@
     gap: 0.4rem;
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--gsis-accent);
+    color: #dc2626;
     text-decoration: none;
+    cursor: pointer;
 }
 
 .dash-clear:hover {
-    color: var(--gsis-accent-hover);
+    color: #b91c1c;
 }
 
 /* ================= Card header with two buttons ================= */
@@ -968,8 +1017,8 @@
 }
 
 .btn-dash-add:disabled:hover {
-    background-color: var(--gsis-accent);
-    border-color: var(--gsis-accent);
+    background-color: var(--gsis-primary);
+    border-color: var(--gsis-primary);
 }
 
 /* ================= Bulk assign page ================= */
@@ -1305,15 +1354,43 @@ button.dash-clear {
     margin-bottom: 1.25rem;
 }
 
+/* Individual table container max-widths */
+.dash-table-section--super {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.dash-table-section--page {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.dash-table-section--students {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.dash-table-section--years {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
 /* Fixed account tables (Page Admin / Super Admin) */
 .accounts-table {
     table-layout: fixed;
-    min-width: 900px;
+    min-width: 640px;
 }
 
 .accounts-table th,
 .accounts-table td {
     overflow: hidden;
+}
+
+.accounts-table td:has(.gsis-tooltip[data-tooltip]):hover,
+.accounts-table td.gsis-tooltip[data-tooltip]:hover,
+.bulk-assign-table td:has(.gsis-tooltip[data-tooltip]):hover,
+.bulk-assign-table td.gsis-tooltip[data-tooltip]:hover {
+    overflow: visible;
 }
 
 .accounts-table .dash-truncate {
@@ -1322,15 +1399,15 @@ button.dash-clear {
 
 /* Page Admin columns — adjust these percentages by hand */
 .accounts-table--page .ac-no {
-    width: 6%;
+    width: 7%;
 }
 
 .accounts-table--page .ac-name {
-    width: 40%;
+    width: 18%;
 }
 
 .accounts-table--page .ac-phone {
-    width: 20%;
+    width: 17%;
 }
 
 .accounts-table--page .ac-password {
@@ -1338,20 +1415,20 @@ button.dash-clear {
 }
 
 .accounts-table--page .ac-actions {
-    width: 16%;
+    width: 18%;
 }
 
 /* Super Admin columns — adjust these percentages by hand */
 .accounts-table--super .ac-no {
-    width: 5%;
+    width: 6%;
 }
 
 .accounts-table--super .ac-name {
-    width: 30%;
+    width: 28%;
 }
 
 .accounts-table--super .ac-email {
-    width: 30%;
+    width: 34%;
 }
 
 .accounts-table--super .ac-phone {
@@ -1359,13 +1436,13 @@ button.dash-clear {
 }
 
 .accounts-table--super .ac-actions {
-    width: 17%;
+    width: 14%;
 }
 
 /* Fixed bulk assign table layout — column widths never change with content */
 .bulk-assign-table {
     table-layout: fixed;
-    min-width: 900px;
+    min-width: 680px;
 }
 
 .bulk-assign-table th,

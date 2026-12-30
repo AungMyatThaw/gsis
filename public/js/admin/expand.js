@@ -2,10 +2,59 @@
 document.querySelectorAll("[data-expand]").forEach(function (cell) {
     cell.addEventListener("click", function () {
         cell.classList.toggle("is-expanded");
+        updateTruncateTooltip(cell);
     });
 });
 
-// 2. Inputs marked data-digits-only accept numbers only (typing and pasting)
+// 2. Show main.css tooltip only when truncated with "..."
+function updateTruncateTooltip(el) {
+    const target = el.closest("td") || el.parentElement;
+    if (!target) return;
+
+    if (!el.dataset.fullTooltip) {
+        el.dataset.fullTooltip = el.textContent.trim();
+    }
+
+    if (el.scrollWidth > el.clientWidth + 1) {
+        const row = el.closest("tr");
+        const tbody = row?.parentElement;
+        const visibleRows = tbody
+            ? Array.from(tbody.querySelectorAll("tr")).filter(
+                  (r) => !r.hidden && !r.classList.contains("is-page-hidden"),
+              )
+            : [];
+        const isFirstRow = visibleRows.length > 0 && visibleRows[0] === row;
+
+        target.classList.add(
+            "gsis-tooltip",
+            "gsis-tooltip--left",
+            "gsis-tooltip--wrap",
+        );
+        target.classList.toggle("gsis-tooltip--bottom", isFirstRow);
+        target.setAttribute("data-tooltip", el.dataset.fullTooltip);
+    } else {
+        target.removeAttribute("data-tooltip");
+    }
+}
+
+function syncAllTruncateTooltips() {
+    document.querySelectorAll(".dash-truncate").forEach(updateTruncateTooltip);
+}
+
+document.querySelectorAll(".dash-truncate").forEach(function (el) {
+    const cell = el.closest("td") || el;
+    cell.addEventListener("mouseenter", function () {
+        updateTruncateTooltip(el);
+    });
+});
+
+syncAllTruncateTooltips();
+window.addEventListener("load", syncAllTruncateTooltips);
+window.addEventListener("resize", syncAllTruncateTooltips);
+document.addEventListener("livefilter", syncAllTruncateTooltips);
+document.addEventListener("tablesorted", syncAllTruncateTooltips);
+
+// 3. Inputs marked data-digits-only accept numbers only (typing and pasting)
 document.querySelectorAll("[data-digits-only]").forEach(function (input) {
     input.addEventListener("input", function () {
         input.value = input.value.replace(/\D/g, "");

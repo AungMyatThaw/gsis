@@ -55,68 +55,109 @@
                 data-all-photo-ids='@json($album['all_photo_ids'])'
                 aria-label="Album photo actions"
             >
-                <div class="multiple-gallery-admin-nav__inner">
-                    <label class="multiple-nav-count-wrap">
-                        <input
-                            type="checkbox"
-                            class="multiple-nav-master-cb"
-                            data-album-master-checkbox
-                            aria-label="Select all photos"
-                            hidden
-                        >
-                        <span class="multiple-nav-count" data-selected-count>0 selected</span>
-                    </label>
-
+                <div class="multiple-gallery-admin-nav__inner multiple-gallery-admin-nav__inner--end">
                     <div class="multiple-nav-actions">
-                        <button type="button" class="multiple-nav-btn multiple-nav-btn--cancel" data-album-cancel-select hidden>
-                            <i class="ti ti-x" aria-hidden="true"></i>
-                            <span>Cancel</span>
-                        </button>
-
-                        <button type="button" class="multiple-nav-btn" data-album-set-cover>
-                            <i class="ti ti-photo-star" aria-hidden="true"></i>
-                            <span data-cover-btn-label>Cover</span>
-                        </button>
-
                         <button type="button" class="multiple-nav-btn" data-album-add-open>
                             <i class="ti ti-plus" aria-hidden="true"></i>
-                            <span>Add Photo</span>
+                            <span>Add Photos</span>
                         </button>
 
-                        <button type="button" class="multiple-nav-btn multiple-nav-btn--danger" data-album-delete-photos>
-                            <i class="ti ti-trash" aria-hidden="true"></i>
-                            <span data-delete-btn-label>Delete Photos</span>
-                        </button>
+                        <div class="multiple-select-bar" id="multipleSelectBar">
+                            <div class="multiple-select-pill">
+                                <div class="multiple-select-pill__check">
+                                    <span class="gsis-tooltip gsis-tooltip--bottom" data-tooltip="Select all" style="display: inline-flex;">
+                                        <input
+                                            type="checkbox"
+                                            class="multiple-select-pill__checkbox"
+                                            data-album-select-all
+                                            aria-label="Select all photos"
+                                        >
+                                    </span>
+                                    <span data-selected-count>0 selected</span>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="multiple-select-pill__delete gsis-tooltip gsis-tooltip--bottom"
+                                    data-album-delete-photos
+                                    data-tooltip="Delete selected"
+                                    aria-label="Delete selected photos"
+                                    disabled
+                                >
+                                    <i class="ti ti-trash" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="multiple-select-cancel"
+                                data-album-edit-cancel
+                                aria-label="Clear selection"
+                                hidden
+                            >
+                                <i class="ti ti-x" aria-hidden="true"></i>
+                                <span>Clear</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </nav>
         @endif
 
         {{-- Album Images Grid --}}
-        <div class="gallery-grid">
+        <div class="gallery-grid {{ $isAdmin ? 'is-select-mode' : '' }}">
             @foreach ($photos as $index => $photo)
-                <div class="multiple-gallery-item">
+                <div class="multiple-gallery-item {{ $isAdmin ? 'multiple-gallery-card' : '' }}">
                     @if ($isAdmin && $photo->is_cover)
                         <span class="multiple-gallery-cover-badge">Cover</span>
                     @endif
 
-                    @if ($isAdmin)
-                        <label class="multiple-gallery-select" aria-label="Select photo {{ $index + 1 }}">
-                            <input
-                                type="checkbox"
-                                class="multiple-gallery-checkbox"
-                                value="{{ $photo->id }}"
-                                data-photo-checkbox
-                            >
-                        </label>
-                    @endif
+                    <figure class="image-container multiple-gallery-image {{ $isAdmin ? 'multiple-gallery-card-media' : 'gsis-card-shadow' }} cursor-pointer" data-lightbox="true">
+                        @if ($isAdmin)
+                            <label class="multiple-gallery-select" aria-label="Select photo {{ $index + 1 }}">
+                                <input
+                                    type="checkbox"
+                                    class="multiple-gallery-checkbox"
+                                    value="{{ $photo->id }}"
+                                    data-photo-checkbox
+                                >
+                            </label>
+                        @endif
 
-                    <figure class="image-container multiple-gallery-image gsis-card-shadow cursor-pointer" data-lightbox="true">
                         <img
                             src="{{ asset($photo->image_path) }}"
                             alt="{{ $album['title'] }} - Photo {{ $index + 1 }}"
                         >
                     </figure>
+
+                    @if ($isAdmin)
+                        <div class="multiple-gallery-card-footer">
+                            @if (! $photo->is_cover)
+                                <form method="POST" action="{{ route('admin.gallery.photos.cover', [$album['id'], $photo->id]) }}" data-photo-cover-form>
+                                    @csrf
+                                    @method('PATCH')
+                                    <button
+                                        type="submit"
+                                        class="multiple-card-cover-btn gsis-tooltip"
+                                        data-tooltip="Set as cover"
+                                        aria-label="Set as cover"
+                                    >
+                                        <i class="ti ti-photo-star" aria-hidden="true"></i>
+                                    </button>
+                                </form>
+                            @endif
+
+                            <button
+                                type="button"
+                                class="multiple-card-fullview-btn gsis-tooltip"
+                                data-photo-fullview="{{ $index }}"
+                                data-tooltip="Full image view"
+                                aria-label="Full image view"
+                            >
+                                <i class="ti ti-maximize" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    @endif
                 </div>
             @endforeach
         </div>
@@ -128,17 +169,6 @@
 
 @if ($isAdmin)
     <x-admin.gallery.edit />
-
-    <form
-        id="album-cover-form"
-        method="POST"
-        action="#"
-        data-url-template="{{ route('admin.gallery.photos.cover', [$album['id'], '__PHOTO_ID__']) }}"
-        hidden
-    >
-        @csrf
-        @method('PATCH')
-    </form>
 
     <dialog id="album-add-photos-modal" class="gallery-modal" @if ($errors->hasBag('addPhotos')) data-open="true" @endif>
         <form method="POST" action="{{ route('admin.gallery.photos.store', $album['id']) }}" enctype="multipart/form-data" class="gallery-modal-box" novalidate>
@@ -197,7 +227,7 @@
 
             <div class="gallery-modal-actions">
                 <button type="button" class="btn-gallery-cancel" data-gallery-modal-close>Cancel</button>
-                <button type="submit" class="btn-gallery-save" data-gallery-submit>Upload</button>
+                <button type="submit" class="btn-gallery-save" data-gallery-submit>Confirm</button>
             </div>
         </form>
     </dialog>

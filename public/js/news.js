@@ -3,6 +3,30 @@
    ================================ */
 document.addEventListener('DOMContentLoaded', function () {
     /* ================================
+       1b. Truncated News Title Tooltips
+       ================================ */
+    function syncNewsTitleTooltips() {
+        document.querySelectorAll('.news-card-title-wrap').forEach(function (wrap) {
+            const title = wrap.querySelector('.news-card-title');
+            if (!title) return;
+
+            if (!wrap.dataset.fullTooltip) {
+                wrap.dataset.fullTooltip = wrap.getAttribute('data-tooltip') || title.textContent.trim();
+            }
+
+            if (title.scrollHeight > title.clientHeight + 1) {
+                wrap.setAttribute('data-tooltip', wrap.dataset.fullTooltip);
+            } else {
+                wrap.removeAttribute('data-tooltip');
+            }
+        });
+    }
+
+    syncNewsTitleTooltips();
+    window.addEventListener('load', syncNewsTitleTooltips);
+    window.addEventListener('resize', syncNewsTitleTooltips);
+
+    /* ================================
        2. News Details Lightbox Elements
        ================================ */
     const images = document.querySelectorAll('[data-news-lightbox="true"] img');

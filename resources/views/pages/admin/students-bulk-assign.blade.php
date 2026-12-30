@@ -18,7 +18,12 @@
             </a>
 
             <x-admin.page-header title="Students" second_title="Assign Classes"
-                subtitle="Filter the students you want to move, choose their new academic year and class, then confirm." />
+                subtitle="Filter the students you want to move, choose their new academic year and class, then confirm.">
+                <x-slot:info>
+                    <h2 style="color:red;">သတိပြုရန်**</h2>
+                    <p>၁။ Multiple assign ပြုလုပ်ရန် ရွေးချယ်ထားသော ကျောင်းသားများသည် တူညီသော class မှ ဖြစ်ရမည်။</p>
+                </x-slot:info>
+            </x-admin.page-header>
 
             {{-- The table and the confirm button --}}
             <form id="assign-form" method="POST" action="{{ route('admin.students.bulk-assign.update') }}">
@@ -33,11 +38,7 @@
                     </div>
                 @endif
 
-                <x-admin.table-card title="Students" :subtitle="$students->count() . ' student(s) shown'" table-class="bulk-assign-table">
-                    <x-slot:info>
-                        <h2 style="color:red;">သတိပြုရန်**</h2>
-                        <p>၁။ Multiple assign ပြုလုပ်ရန် ရွေးချယ်ထားသော ကျောင်းသားများသည် တူညီသော class မှ ဖြစ်ရမည်။</p>
-                    </x-slot:info>
+                <x-admin.table-card table-class="bulk-assign-table">
                     <x-slot:actions>
                         <span class="assign-count" id="selected-count">0 selected</span>
                         <button type="button" id="assign-submit" class="btn-dash-add" disabled
@@ -130,8 +131,7 @@
                                     </label>
                                 </td>
                                 <td class="dash-strong">
-                                    <span class="dash-truncate assign-name" data-expand
-                                        title="{{ $student->name }}">{{ $student->name }}</span>
+                                    <span class="dash-truncate assign-name" data-expand>{{ $student->name }}</span>
                                 </td>
                                 <td class="dash-nowrap">{{ $student->phone }}</td>
 

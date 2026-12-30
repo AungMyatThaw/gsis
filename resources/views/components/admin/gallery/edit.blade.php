@@ -35,12 +35,16 @@
 
             @php
                 $months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                $currentYear = now()->year;
+                $currentMonthIndex = now()->month;
+                $editYear = (int) old('year', $currentYear);
+                $editMonth = old('month', now()->format('M'));
+                $years = range($currentYear, 1990);
             @endphp
             <div class="gallery-date-row">
                 <div class="gallery-field">
                     <label for="edit-gallery-month-btn">Month</label>
-                    @php $editMonth = old('month', date('M')); @endphp
-                    <div class="gallery-select" data-gallery-select>
+                    <div class="gallery-select gallery-select--calendar" data-gallery-select>
                         <input type="hidden" id="edit-gallery-month" name="month" value="{{ $editMonth }}">
                         <button
                             type="button"
@@ -50,17 +54,22 @@
                             aria-expanded="false"
                         >
                             <span data-gallery-select-label>{{ $editMonth }}</span>
-                            <i class="ti ti-chevron-down" aria-hidden="true"></i>
+                            <i class="ti ti-calendar" aria-hidden="true"></i>
                         </button>
-                        <div class="gallery-select-menu" data-gallery-select-menu role="listbox">
-                            @foreach ($months as $monthOption)
+                        <div class="gallery-select-menu gallery-select-menu--calendar" data-gallery-select-menu role="listbox">
+                            @foreach ($months as $index => $monthOption)
+                                @php
+                                    $isFutureMonth = ($editYear > $currentYear) || ($editYear === $currentYear && ($index + 1) > $currentMonthIndex);
+                                @endphp
                                 <button
                                     type="button"
-                                    class="gallery-select-option {{ $editMonth === $monthOption ? 'is-selected' : '' }}"
+                                    class="gallery-select-option {{ $editMonth === $monthOption ? 'is-selected' : '' }} {{ $isFutureMonth ? 'is-disabled' : '' }}"
                                     data-gallery-select-option
                                     data-value="{{ $monthOption }}"
                                     role="option"
                                     aria-selected="{{ $editMonth === $monthOption ? 'true' : 'false' }}"
+                                    aria-disabled="{{ $isFutureMonth ? 'true' : 'false' }}"
+                                    @disabled($isFutureMonth)
                                 >
                                     {{ $monthOption }}
                                 </button>
@@ -73,16 +82,34 @@
                 </div>
 
                 <div class="gallery-field">
-                    <label for="edit-gallery-year">Year</label>
-                    <input
-                        type="number"
-                        id="edit-gallery-year"
-                        name="year"
-                        value="{{ old('year', date('Y')) }}"
-                        min="1990"
-                        max="2100"
-                        required
-                    >
+                    <label for="edit-gallery-year-btn">Year</label>
+                    <div class="gallery-select gallery-select--calendar" data-gallery-select>
+                        <input type="hidden" id="edit-gallery-year" name="year" value="{{ $editYear }}">
+                        <button
+                            type="button"
+                            id="edit-gallery-year-btn"
+                            class="gallery-select-trigger"
+                            data-gallery-select-trigger
+                            aria-expanded="false"
+                        >
+                            <span data-gallery-select-label>{{ $editYear }}</span>
+                            <i class="ti ti-calendar" aria-hidden="true"></i>
+                        </button>
+                        <div class="gallery-select-menu gallery-select-menu--calendar" data-gallery-select-menu role="listbox">
+                            @foreach ($years as $yearOption)
+                                <button
+                                    type="button"
+                                    class="gallery-select-option {{ $editYear === $yearOption ? 'is-selected' : '' }}"
+                                    data-gallery-select-option
+                                    data-value="{{ $yearOption }}"
+                                    role="option"
+                                    aria-selected="{{ $editYear === $yearOption ? 'true' : 'false' }}"
+                                >
+                                    {{ $yearOption }}
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
                     @error('year', 'editGallery')
                         <p class="gallery-error">{{ $message }}</p>
                     @enderror
@@ -92,7 +119,7 @@
 
         <div class="gallery-modal-actions">
             <button type="button" class="btn-gallery-cancel" data-gallery-modal-close>Cancel</button>
-            <button type="submit" class="btn-gallery-save" data-gallery-submit>Update</button>
+            <button type="submit" class="btn-gallery-save" data-gallery-submit>Confirm</button>
         </div>
     </form>
 </dialog>

@@ -112,7 +112,11 @@
             container.innerHTML = "";
 
             if (total === 0) {
-                container.hidden = true;
+                container.hidden = false;
+                const emptyInfo = document.createElement("span");
+                emptyInfo.className = "dash-pagination-info";
+                emptyInfo.textContent = "Total : 0";
+                container.appendChild(emptyInfo);
                 return;
             }
 
@@ -123,7 +127,7 @@
 
             const info = document.createElement("span");
             info.className = "dash-pagination-info";
-            info.textContent = "Showing " + from + "–" + to + " of " + total;
+            info.textContent = "Total : " + total;
 
             const controls = document.createElement("div");
             controls.className = "dash-pagination-controls";

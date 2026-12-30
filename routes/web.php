@@ -17,11 +17,12 @@ use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\SuperAdminController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FaqController;
+use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobVacancyController;
 use App\Http\Controllers\LibraryController;
-// Job Vacancies Routes Import by Ashmoon32
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ProgramController;
 use Illuminate\Support\Facades\Route;
 
@@ -49,13 +50,9 @@ Route::get('/contact', function () {
     return view('pages.contact');
 })->name('contact');
 
-Route::get('/news', function () {
-    return view('pages.news');
-})->name('news');
+Route::get('/news', [NewsController::class, 'index'])->name('news');
 
-Route::get('/news/details', function () {
-    return view('pages.news-details');
-})->name('news.details');
+Route::get('/news/{news}', [NewsController::class, 'show'])->name('news.details');
 
 Route::get('/calendar/{type?}/{year?}', [CalendarController::class, 'filter'])
     ->where('type', 'reception|year-1-9|year-10-11|pre-igcse|all')
@@ -157,11 +154,19 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/gallery/{slug}', [AdminGalleryController::class, 'show'])->name('gallery.show');
     Route::post('/gallery', [AdminGalleryController::class, 'store'])->name('gallery.store');
     Route::put('/gallery/{album}', [AdminGalleryController::class, 'update'])->name('gallery.update');
+    Route::delete('/gallery', [AdminGalleryController::class, 'bulkDestroy'])->name('gallery.bulk-destroy');
     Route::delete('/gallery/{album}', [AdminGalleryController::class, 'destroy'])->name('gallery.destroy');
     Route::post('/gallery/{album}/photos', [AdminGalleryController::class, 'storePhotos'])->name('gallery.photos.store');
     Route::patch('/gallery/{album}/photos/{gallery}/cover', [AdminGalleryController::class, 'setCoverPhoto'])->name('gallery.photos.cover');
     Route::delete('/gallery/{album}/photos', [AdminGalleryController::class, 'destroyPhotos'])->name('gallery.photos.bulk-destroy');
     Route::delete('/gallery/{album}/photos/{gallery}', [AdminGalleryController::class, 'destroyPhoto'])->name('gallery.photos.destroy');
+
+    Route::get('/news', [AdminNewsController::class, 'index'])->name('news.index');
+    Route::get('/news/{news}', [AdminNewsController::class, 'show'])->name('news.show');
+    Route::post('/news', [AdminNewsController::class, 'store'])->name('news.store');
+    Route::put('/news/{news}', [AdminNewsController::class, 'update'])->name('news.update');
+    Route::delete('/news', [AdminNewsController::class, 'bulkDestroy'])->name('news.bulk-destroy');
+
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Admin Library

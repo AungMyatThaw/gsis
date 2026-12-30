@@ -62,6 +62,15 @@ images.forEach((img, index) => {
     });
 });
 
+document.querySelectorAll('[data-photo-fullview]').forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const index = Number(btn.dataset.photoFullview || 0);
+        openLightbox(index);
+    });
+});
+
 /* ================================
    4. Lightbox Controls & Keyboard Navigation
    ================================ */
@@ -104,3 +113,27 @@ document.addEventListener('keydown', (event) => {
         closeLightbox();
     }
 });
+
+/* ================================
+   5. Truncated Title Tooltips
+   ================================ */
+function syncGalleryTitleTooltips() {
+    document.querySelectorAll('.gallery-card-info').forEach((info) => {
+        const title = info.querySelector('.gallery-card-title');
+        if (!title) return;
+
+        if (!info.dataset.fullTooltip) {
+            info.dataset.fullTooltip = info.getAttribute('data-tooltip') || title.textContent.trim();
+        }
+
+        if (title.scrollWidth > title.clientWidth) {
+            info.setAttribute('data-tooltip', info.dataset.fullTooltip);
+        } else {
+            info.removeAttribute('data-tooltip');
+        }
+    });
+}
+
+syncGalleryTitleTooltips();
+window.addEventListener('load', syncGalleryTitleTooltips);
+window.addEventListener('resize', syncGalleryTitleTooltips);

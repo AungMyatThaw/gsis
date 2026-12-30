@@ -105,7 +105,7 @@
                                 @endif
                             </button>
 
-                            <span class="calendar-category-badge">{{ $calendar['year'] }}</span>
+                            <span class="gsis-badge gsis-badge--soft-accent calendar-category-badge">{{ $calendar['year'] }}</span>
 
                             <p class="calendar-card-title">{{ $calendar['title'] }}</p>
                             <p class="calendar-card-meta">{{ $calendar['category'] }}</p>

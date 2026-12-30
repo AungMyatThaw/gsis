@@ -28,8 +28,16 @@
 
     // Menu data: edit here, and both desktop and mobile menus update.
     $menu = [
-        ['label' => 'Home', 'url' => $homeUrl],
-        ['label' => 'About Us', 'url' => route('about')],
+        [
+            'label' => 'Home',
+            'url' => $homeUrl,
+            'active' => request()->routeIs('home', 'admin.home.index'),
+        ],
+        [
+            'label' => 'About Us',
+            'url' => route('about'),
+            'active' => request()->routeIs('about'),
+        ],
         [
             'label' => 'Receptions',
             'children' => [
@@ -54,23 +62,39 @@
                 ['label' => 'Principal Message', 'url' => route('programs.principal-message', 'secondary')],
             ],
         ],
-        ['label' => 'Gallery', 'url' => $isAdminUser ? route('admin.gallery.index') : route('gallery')],
+        [
+            'label' => 'Gallery',
+            'url' => $isAdminUser ? route('admin.gallery.index') : route('gallery'),
+            'active' => request()->routeIs('gallery', 'gallery.show', 'admin.gallery.*'),
+        ],
         [
             'label' => 'Information',
             'children' => [
-                ['label' => 'Contact Us', 'url' => route('contact')],
-                ['label' => 'Registration Form', 'url' => route('register')],
-                ['label' => 'News', 'url' => route('news')],
-                ['label' => 'Academic Calendar', 'url' => $isAdminUser ? route('admin.calendar') : route('calendar.filter')],
-                ['label' => 'Library', 'url' => $isAdminUser ? route('admin.library.index') : route('library.index')],
-                ['label' => 'FAQ', 'url' => $isAdminUser ? route('admin.faqs.index') : route('faqs')],
-                [
-                    'label' => 'Job Vacancies',
-                    'url' => $isAdminUser ? route('admin.job-vacancies.index') : route('job-vacancies'),
-                ],
+                ['label' => 'Contact Us', 'url' => route('contact'), 'active' => request()->routeIs('contact')],
+                ['label' => 'Registration Form', 'url' => route('register'), 'active' => request()->routeIs('register')],
+                ['label' => 'News', 'url' => $isAdminUser ? route('admin.news.index') : route('news'), 'active' => request()->routeIs('news', 'news.details', 'admin.news.*')],
+                ['label' => 'Academic Calendar', 'url' => $isAdminUser ? route('admin.calendar') : route('calendar.filter'), 'active' => request()->routeIs('calendar.*', 'admin.calendar*')],
+                ['label' => 'Library', 'url' => $isAdminUser ? route('admin.library.index') : route('library.index'), 'active' => request()->routeIs('library.*', 'admin.library.*')],
+                ['label' => 'FAQ', 'url' => $isAdminUser ? route('admin.faqs.index') : route('faqs'), 'active' => request()->routeIs('faqs', 'admin.faqs.*')],
+                ['label' => 'Job Vacancies', 'url' => $isAdminUser ? route('admin.job-vacancies.index') : route('job-vacancies'), 'active' => request()->routeIs('job-vacancies*', 'admin.job-vacancies.*')],
             ],
         ],
     ];
+
+    $menu = array_map(function (array $item): array {
+        if (isset($item['children'])) {
+            $item['children'] = array_map(function (array $child): array {
+                $child['active'] = $child['active'] ?? (url()->current() === $child['url']);
+                return $child;
+            }, $item['children']);
+
+            $item['active'] = collect($item['children'])->contains(fn (array $child): bool => $child['active']);
+        } else {
+            $item['active'] = $item['active'] ?? (url()->current() === $item['url']);
+        }
+
+        return $item;
+    }, $menu);
 
     // Social icons: Tabler & Font Awesome classes
     $socials = [
@@ -120,51 +144,115 @@
                         @if (isset($item['children']))
                             <li>
                                 <details>
-                                    <summary>{{ $item['label'] }}</summary>
+                                    <summary class="{{ $item['active'] ? 'is-active' : '' }}">{{ $item['label'] }}</summary>
                                     <ul class="bg-base-100 text-base-content rounded-box p-2 w-44 shadow-lg">
                                         @foreach ($item['children'] as $child)
-                                            <li><a href="{{ $child['url'] }}">{{ $child['label'] }}</a></li>
+                                            <li>
+                                                <a href="{{ $child['url'] }}" class="{{ $child['active'] ? 'is-active' : '' }}" @if ($child['active']) aria-current="page" @endif>
+                                                    {{ $child['label'] }}
+                                                </a>
+                                            </li>
                                         @endforeach
                                     </ul>
                                 </details>
                             </li>
                         @else
-                            <li><a href="{{ $item['url'] }}">{{ $item['label'] }} </a></li>
+                            <li>
+                                <a href="{{ $item['url'] }}" class="{{ $item['active'] ? 'is-active' : '' }}" @if ($item['active']) aria-current="page" @endif>
+                                    {{ $item['label'] }}
+                                </a>
+                            </li>
                         @endif
                     @endforeach
                 </ul>
             </div>
 
             <!-- Mobile menu (hidden from lg screens and up) -->
-            <div class="dropdown dropdown-end lg:hidden flex-none">
-                <div tabindex="0" role="button" class="btn btn-ghost btn-square" aria-label="Open menu">
-                    <x-icon name="menu" class="w-7 h-7 text-white" />
-                </div>
-
-                <ul id="mobile-menu" tabindex="0"
-                    class="menu dropdown-content bg-white text-base-content rounded-box
-                           z-50 mt-3 w-64 p-2 shadow-lg max-h-[80vh] overflow-y-auto flex-nowrap">
-                    @foreach ($menu as $item)
-                        @if (isset($item['children']))
-                            <li>
-                                <details>
-                                    <summary>{{ $item['label'] }}</summary>
-                                    <ul>
-                                        @foreach ($item['children'] as $child)
-                                            <li><a href="{{ $child['url'] }}">{{ $child['label'] }}</a></li>
-                                        @endforeach
-                                    </ul>
-                                </details>
-                            </li>
-                        @else
-                            <li><a href="{{ $item['url'] }}">{{ $item['label'] }} </a></li>
-                        @endif
-                    @endforeach
-                </ul>
+            <div class="lg:hidden flex-none">
+                <button
+                    type="button"
+                    id="mobileMenuToggle"
+                    class="mobile-menu-toggle"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu"
+                >
+                    <span class="mobile-menu-toggle__line"></span>
+                    <span class="mobile-menu-toggle__line"></span>
+                    <span class="mobile-menu-toggle__line"></span>
+                </button>
             </div>
 
         </div>
+
+        <nav id="mobile-menu" class="mobile-menu-drawer lg:hidden" aria-label="Mobile Navigation" aria-hidden="true">
+            <ul class="menu mobile-menu-list">
+                @foreach ($menu as $item)
+                    @if (isset($item['children']))
+                        <li>
+                            <details @if ($item['active']) open @endif>
+                                <summary class="{{ $item['active'] ? 'is-active' : '' }}">{{ $item['label'] }}</summary>
+                                <ul>
+                                    @foreach ($item['children'] as $child)
+                                        <li>
+                                            <a href="{{ $child['url'] }}" class="{{ $child['active'] ? 'is-active' : '' }}" @if ($child['active']) aria-current="page" @endif>
+                                                {{ $child['label'] }}
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </details>
+                        </li>
+                    @else
+                        <li>
+                            <a href="{{ $item['url'] }}" class="{{ $item['active'] ? 'is-active' : '' }}" @if ($item['active']) aria-current="page" @endif>
+                                {{ $item['label'] }}
+                            </a>
+                        </li>
+                    @endif
+                @endforeach
+            </ul>
+        </nav>
     </header>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggleBtn = document.getElementById('mobileMenuToggle');
+            const drawer = document.getElementById('mobile-menu');
+            if (!toggleBtn || !drawer) return;
+
+            function setMobileMenuOpen(open) {
+                toggleBtn.classList.toggle('is-open', open);
+                drawer.classList.toggle('is-open', open);
+                document.body.classList.toggle('mobile-menu-open', open);
+                toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                toggleBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+            }
+
+            toggleBtn.addEventListener('click', function () {
+                setMobileMenuOpen(!drawer.classList.contains('is-open'));
+            });
+
+            drawer.querySelectorAll('a[href]').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    setMobileMenuOpen(false);
+                });
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
+                    setMobileMenuOpen(false);
+                }
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 1024 && drawer.classList.contains('is-open')) {
+                    setMobileMenuOpen(false);
+                }
+            });
+        });
+    </script>
 
 
     <!-- ===== Main Content ===== -->
@@ -180,10 +268,19 @@
                     flex flex-col md:flex-row items-center justify-between gap-4">
 
             <!-- Copyright -->
-            <p class="text-xs sm:text-sm text-white/70 text-center md:text-left">
-                © {{ date('Y') }} Global Stars International School.
-                All rights reserved.
-            </p>
+            <div class="flex items-center justify-center md:justify-start">
+                <p class="text-xs sm:text-sm text-white/70 text-center md:text-left">
+                    © {{ date('Y') }} Global Stars International School.
+                    All rights reserved.
+                </p>
+                <a
+                    href="{{ route('admin.login') }}"
+                    class="footer-admin-link"
+                    aria-label="Admin Login"
+                >
+                    <i class="ti ti-lock-cog" aria-hidden="true"></i>
+                </a>
+            </div>
 
             <!-- Social links -->
             <div class="flex items-center gap-3">

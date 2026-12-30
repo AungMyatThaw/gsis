@@ -6,7 +6,7 @@
     <link href="{{ asset('css/admin/admin-dashboard.css') }}" rel="stylesheet">
     <link href="{{ asset('css/library.css') }}" rel="stylesheet">
     <style>
-        .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); max-width: 720px; }
+        .library-panel { background: var(--gsis-surface); border: 1px solid var(--gsis-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px rgba(17,24,39,0.06); max-width: 720px; margin: 0 auto; }
         .library-panel-title { font-family: var(--font-serif); font-size:1.35rem; font-weight:700; color:var(--gsis-primary); margin:0; }
         .library-panel-sub { margin:0.3rem 0 0; color:var(--gsis-text-muted); font-size:0.9rem; }
         .library-type-options { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
@@ -19,7 +19,7 @@
 @endsection
 
 @section('content')
-<main class="gsis-library-page gsis-bg-gradient flex items-center justify-center">
+<main class="gsis-library-page gsis-bg-gradient">
     <div class="library-container">
         <header class="library-header">
             <nav class="library-breadcrumb" aria-label="Breadcrumb">

@@ -186,12 +186,12 @@
             aria-labelledby="createCalendarTitle"
             onclick="if (event.target === this) closeCreateModal()"
         >
-            <div class="calendar-create-dialog">
-                <div class="calendar-modal-header">
-                    <h3 class="calendar-modal-title" id="createCalendarTitle">Upload Calendar</h3>
+            <div class="calendar-create-dialog gsis-modal-box">
+                <div class="gsis-modal-header">
+                    <h3 class="gsis-modal-title" id="createCalendarTitle">Upload Calendar</h3>
                     <button
                         type="button"
-                        class="calendar-modal-close"
+                        class="gsis-modal-close"
                         onclick="closeCreateModal()"
                         aria-label="Close upload calendar modal"
                     >
@@ -208,6 +208,8 @@
                     data-no-page-loader
                 >
                     @csrf
+
+                    <div class="gsis-modal-body">
 
                     <div class="calendar-form-field">
                         <label id="calendar-category-label">Category</label>
@@ -335,9 +337,11 @@
                         @enderror
                     </div>
 
-                    <div class="calendar-form-actions">
-                        <button type="button" class="calendar-create-cancel" onclick="closeCreateModal()">Cancel</button>
-                        <button type="submit" class="calendar-create-submit" id="calendarUploadSubmitBtn">Upload</button>
+                    </div>
+
+                    <div class="gsis-modal-actions">
+                        <button type="button" class="btn-gsis-modal-cancel" onclick="closeCreateModal()">Cancel</button>
+                        <button type="submit" class="btn-gsis-modal-save" id="calendarUploadSubmitBtn">Upload</button>
                     </div>
                 </form>
             </div>
