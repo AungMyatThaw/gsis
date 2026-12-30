@@ -75,7 +75,7 @@
                                 <span class="pw-text" data-expand>••••••••</span>
                                 <button type="button" class="btn-toggle-pw" data-password="{{ $pageAdmin->password }}"
                     title="Show/Hide password" aria-label="Toggle password visibility">
-                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    <i class="ti ti-eye-closed" aria-hidden="true"></i>
                     </button>
                     </td> --}}
 

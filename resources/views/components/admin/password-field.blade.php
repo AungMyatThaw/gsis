@@ -1,6 +1,6 @@
 @props([
     'name' => 'password',
-    'label' => '(Minimum 6 characters!)',
+    'label' => '(5 to 10 characters)',
     'id',
     'bag',
     'maxlength' => 100,
@@ -8,13 +8,14 @@
 ])
 
 <div class="app-field password-field-wrapper">
-    <label for="{{ $id }}">Password <span class="app-required" aria-hidden="true">*</span> <span class="alert-pw-text">{{ $label }}</span></label>
+    <label for="{{ $id }}">Password <span class="app-required" aria-hidden="true">*</span> <span
+            class="alert-pw-text">{{ $label }}</span></label>
     <div class="app-password-input">
         <input type="password" id="{{ $id }}" name="{{ $name }}"
             value="{{ $errors->hasBag($bag) ? old($name) : '' }}" placeholder="{{ $placeholder }}"
             maxlength="{{ $maxlength }}" autocomplete="new-password" required>
         <button type="button" class="btn-toggle-pw" title="Show/Hide password" aria-label="Toggle password visibility">
-            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+            <i class="ti ti-eye-closed" aria-hidden="true"></i>
         </button>
     </div>
     @error($name, $bag)

@@ -16,7 +16,7 @@
                 maxlength="255" required>
             <button type="button" class="btn-toggle-pw" id="toggle-add-password" title="Show/Hide password"
                 aria-label="Toggle password visibility">
-                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                <i class="ti ti-eye-closed" aria-hidden="true"></i>
             </button>
         </div>
         @error('password', 'add_student')
@@ -61,7 +61,7 @@
                 maxlength="255" required>
             <button type="button" class="btn-toggle-pw" id="toggle-edit-password" title="Show/Hide password"
                 aria-label="Toggle password visibility">
-                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                <i class="ti ti-eye-closed" aria-hidden="true"></i>
             </button>
         </div>
         @error('password', 'edit_student')

@@ -46,8 +46,8 @@ document.querySelectorAll(".btn-toggle-pw").forEach(function (btn) {
             const input = wrapper.querySelector("input");
             const isPassword = input.type === "password";
             input.type = isPassword ? "text" : "password";
-            icon.classList.toggle("fa-eye", !isPassword);
-            icon.classList.toggle("fa-eye-slash", isPassword);
+            icon.classList.toggle("ti-eye", isPassword);
+            icon.classList.toggle("ti-eye-closed", !isPassword);
             return;
         }
 

@@ -26,7 +26,7 @@
             <div class="dash-grid dash-grid--single">
 
                 {{-- Academic years --}}
-                <x-admin.table-card>
+                <x-admin.table-card table-class="years-table">
                     <x-slot:actions>
                         <button type="button" class="btn-dash-add" data-modal-open="year-add-modal">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
@@ -53,6 +53,14 @@
                             </div>
                         </form>
                     </x-slot:toolbar>
+
+                    <colgroup>
+                        <col class="yr-col-no">
+                        <col class="yr-col-year">
+                        <col class="yr-col-enrollments">
+                        <col class="yr-col-calendars">
+                        <col class="yr-col-actions">
+                    </colgroup>
 
                     <thead>
                         <tr>

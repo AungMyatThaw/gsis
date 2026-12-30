@@ -122,6 +122,11 @@
     grid-template-columns: 1fr;
 }
 
+/* Grid items must be allowed to shrink so inner table wrappers can scroll */
+.dash-grid > * {
+    min-width: 0;
+}
+
 /* ---------- Card ---------- */
 .dash-card {
     background-color: var(--gsis-surface);
@@ -313,8 +318,15 @@
 }
 
 /* ---------- Table ---------- */
+.dash-table-section {
+    min-width: 0;
+    max-width: 100%;
+}
+
 .dash-table-wrap {
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .dash-table {
@@ -421,11 +433,43 @@
     text-align: right;
 }
 
+/* Keep the Actions column visible while any table scrolls sideways */
+.dash-table th.dash-col-actions,
+.dash-table td.dash-col-actions {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background-color: var(--gsis-surface);
+    text-align: right;
+}
+
+.dash-table thead th.dash-col-actions {
+    z-index: 3;
+    background-color: #f6f8fc;
+}
+
+.dash-table tbody tr:hover td.dash-col-actions {
+    background-color: #f8faff;
+}
+
+.dash-table td.dash-col-actions {
+    overflow: visible;
+}
+
 .dash-actions {
     position: relative;
     display: flex;
     justify-content: flex-start;
     gap: 0.4rem;
+}
+
+.dash-table .dash-col-actions .dash-actions {
+    justify-content: flex-end;
+}
+
+.dash-col-actions .icon-btn,
+.dash-col-actions .btn-settings {
+    flex: 0 0 auto;
 }
 
 /* Settings button + dropdown menu */
@@ -1507,6 +1551,11 @@ button.dash-clear {
     min-width: 640px;
 }
 
+/* Room for three action buttons + horizontal scroll on small screens */
+.accounts-table--page {
+    min-width: 980px;
+}
+
 .accounts-table th,
 .accounts-table td {
     overflow: hidden;
@@ -1563,6 +1612,33 @@ button.dash-clear {
 
 .accounts-table--super .ac-actions {
     width: 14%;
+}
+
+/* Academic Years table: fixed columns, scrolls inside its card on narrow screens */
+.years-table {
+    table-layout: fixed;
+    min-width: 620px;
+}
+
+.years-table th,
+.years-table td {
+    overflow: hidden;
+}
+
+.years-table .yr-col-no {
+    width: 5rem;
+}
+
+.years-table .yr-col-enrollments {
+    width: 9rem;
+}
+
+.years-table .yr-col-calendars {
+    width: 8rem;
+}
+
+.years-table .yr-col-actions {
+    width: 7rem;
 }
 
 /* Fixed bulk assign table layout — column widths never change with content */
