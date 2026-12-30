@@ -190,6 +190,14 @@ body:has(dialog[open]) {
     color: var(--gsis-primary);
 }
 
+/* Student add form: Academic Year + Class side by side, equal widths */
+.student-form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+
 /* ---------- Year/Grade comparison modal ---------- */
 #student-year-grade-modal,
 #bulk-assign-modal {

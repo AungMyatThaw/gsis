@@ -8,7 +8,8 @@
         :maxlength="12" :digits="true" />
 
     <div class="app-field password-field-wrapper">
-        <label for="student-add-password">Password <span class="app-required" aria-hidden="true">*</span> <span class="alert-pw-text">(Minimum 6 characters!)</span></label>
+        <label for="student-add-password">Password <span class="app-required" aria-hidden="true">*</span> <span
+                class="alert-pw-text">(5 to 10 characters)</span></label>
         <div class="app-password-input">
             <input type="password" id="student-add-password" name="password"
                 value="{{ $errors->hasBag('add_student') ? old('password') : '' }}" placeholder="••••••••"
@@ -34,11 +35,13 @@
         @endif
     </x-select>
 
-    <x-select name="academic_year_id" id="student-add-year" label="Academic Year" placeholder="Select year"
-        :options="$academicYears->pluck('year_name', 'id')" bag="add_student" required />
+    <div class="student-form-row">
+        <x-select name="academic_year_id" id="student-add-year" label="Academic Year" placeholder="Select year"
+            :options="$academicYears->pluck('year_name', 'id')" bag="add_student" required />
 
-    <x-select name="class_id" id="student-add-class" label="Class / Grade" placeholder="Select class"
-        :options="$classes->pluck('grade', 'id')" bag="add_student" required />
+        <x-select name="class_id" id="student-add-class" label="Class / Grade" placeholder="Select class"
+            :options="$classes->pluck('grade', 'id')" bag="add_student" required />
+    </div>
 </x-admin.form-modal>
 
 {{-- Edit Student (details only — no class / year) --}}
@@ -50,7 +53,8 @@
     <x-admin.field name="phone" label="Phone" id="student-edit-phone" bag="edit_student"
         placeholder="e.g. 09123456789" :maxlength="12" :digits="true" />
     <div class="app-field password-field-wrapper">
-        <label for="student-edit-password">Password <span class="app-required" aria-hidden="true">*</span> <span class="alert-pw-text">(Minimum 6 characters!)</span></label>
+        <label for="student-edit-password">Password <span class="app-required" aria-hidden="true">*</span> <span
+                class="alert-pw-text">(5 to 10 characters)</span></label>
         <div class="app-password-input">
             <input type="password" id="student-edit-password" name="password"
                 value="{{ $errors->hasBag('edit_student') ? old('password') : '' }}" placeholder="••••••••"
@@ -118,8 +122,7 @@
                 bag="student_enrollment" />
 
             <x-select name="class_id" id="student-yg-new-class" label="Class / Grade" field-class="yg-field--new"
-                placeholder="— Keep current —" :options="$classes->pluck('grade', 'id')"
-                bag="student_enrollment" />
+                placeholder="— Keep current —" :options="$classes->pluck('grade', 'id')" bag="student_enrollment" />
         </div>
     </div>
 </x-admin.form-modal>

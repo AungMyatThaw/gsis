@@ -310,8 +310,8 @@
     display: none;
 }
 
-/* Dropdowns inside modals: absolute inside the modal form scroll area,
-   always opening downward and clipped/scrolled with the modal body. */
+/* Dropdowns inside modals: absolute inside the modal form, always opening
+   downward, with their own inner scroll (not the modal form scroll). */
 .gsis-dropdown--in-modal .gsis-dropdown-menu {
     position: absolute;
     top: calc(100% + 0.5rem);
@@ -320,13 +320,6 @@
     width: 100%;
     min-width: 100%;
     max-width: 100%;
-    max-height: none;
-    overflow: visible;
-}
-
-.gsis-dropdown--in-modal .gsis-dropdown-options {
-    max-height: none;
-    overflow-y: visible;
 }
 
 .gsis-dropdown-menu:focus {

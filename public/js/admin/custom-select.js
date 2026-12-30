@@ -220,7 +220,21 @@ document.addEventListener("DOMContentLoaded", function () {
                 menu.style.top = "";
                 menu.style.minWidth = "";
                 menu.style.maxWidth = "";
-                menu.style.maxHeight = "";
+
+                // Keep the menu inside the visible modal body and let its
+                // options scroll internally instead of scrolling the form.
+                const scrollArea =
+                    root.closest(".gsis-modal-body") || root.closest("dialog");
+                if (scrollArea) {
+                    const triggerRect = trigger.getBoundingClientRect();
+                    const areaRect = scrollArea.getBoundingClientRect();
+                    // Keep enough room for at least ~4 options (plus search).
+                    const available = Math.max(
+                        210,
+                        areaRect.bottom - triggerRect.bottom - 8,
+                    );
+                    menu.style.maxHeight = available + "px";
+                }
                 return;
             }
 
@@ -456,7 +470,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 if (target.closest("dialog, .app-modal, .gsis-modal")) {
-                    return; // modal inner scroll keeps its dropdown inside form
+                    // Modal inner scroll keeps its dropdown inside the form;
+                    // just re-fit its height to the visible modal body.
+                    dropdowns.forEach(function (dropdown) {
+                        if (dropdown.inModal) {
+                            dropdown.position();
+                        }
+                    });
+                    return;
                 }
             }
 
