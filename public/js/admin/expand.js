@@ -60,3 +60,75 @@ document.querySelectorAll("[data-digits-only]").forEach(function (input) {
         input.value = input.value.replace(/\D/g, "");
     });
 });
+
+// 4. Settings action menu (single gear opens Edit / Assign / Delete)
+(function () {
+    function closeAllMenus() {
+        document.querySelectorAll(".btn-settings").forEach(function (b) {
+            b.setAttribute("aria-expanded", "false");
+            const m = document.getElementById(b.getAttribute("aria-controls"));
+            if (m) m.hidden = true;
+        });
+    }
+
+    function positionMenu(btn, menu) {
+        // Fixed coordinates escape the table's scroll/overflow containers,
+        // so the menu is never clipped by the table or card.
+        const rect = btn.getBoundingClientRect();
+        const menuRect = menu.getBoundingClientRect();
+        const gap = 6;
+
+        let left = rect.right - menuRect.width;
+        left = Math.max(8, Math.min(left, window.innerWidth - menuRect.width - 8));
+
+        let top = rect.bottom + gap;
+        if (top + menuRect.height > window.innerHeight - 8) {
+            top = rect.top - menuRect.height - gap;
+        }
+        top = Math.max(8, top);
+
+        menu.style.left = left + "px";
+        menu.style.top = top + "px";
+    }
+
+    document.querySelectorAll(".btn-settings").forEach(function (btn) {
+        const menu = document.getElementById(btn.getAttribute("aria-controls"));
+        if (!menu) return;
+
+        btn.addEventListener("click", function (event) {
+            event.stopPropagation();
+            const isOpen = btn.getAttribute("aria-expanded") === "true";
+
+            closeAllMenus();
+
+            if (!isOpen) {
+                btn.setAttribute("aria-expanded", "true");
+                menu.hidden = false;
+                positionMenu(btn, menu);
+            }
+        });
+
+        menu.querySelectorAll(".dash-menu-item").forEach(function (item) {
+            item.addEventListener("click", function () {
+                closeAllMenus();
+            });
+        });
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!event.target.closest(".dash-actions")) {
+            closeAllMenus();
+        }
+    });
+
+    // Close when the page or the table scrolls or resizes so the menu
+    // doesn't stay floating over other content.
+    window.addEventListener("scroll", closeAllMenus, true);
+    window.addEventListener("resize", closeAllMenus);
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeAllMenus();
+        }
+    });
+})();

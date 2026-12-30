@@ -65,33 +65,33 @@
 
 @media (min-width: 768px) {
     .dash-title-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 0.75rem;
-}
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 0.75rem;
+    }
 
-.dash-title-row .dash-title {
-    margin: 0;
-}
+    .dash-title-row .dash-title {
+        margin: 0;
+    }
 
-.dash-title {
+    .dash-title {
         font-size: 2.25rem;
     }
 }
 @media (min-width: 1024px) {
     .dash-title-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 0.75rem;
-}
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 0.75rem;
+    }
 
-.dash-title-row .dash-title {
-    margin: 0;
-}
+    .dash-title-row .dash-title {
+        margin: 0;
+    }
 
-.dash-title {
+    .dash-title {
         font-size: 2.75rem;
     }
 }
@@ -422,9 +422,96 @@
 }
 
 .dash-actions {
+    position: relative;
     display: flex;
     justify-content: flex-start;
     gap: 0.4rem;
+}
+
+/* Settings button + dropdown menu */
+.btn-settings {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--gsis-border);
+    background-color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--gsis-primary);
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.btn-settings:hover,
+.btn-settings[aria-expanded="true"] {
+    background-color: var(--gsis-primary);
+    border-color: var(--gsis-primary);
+    color: #ffffff;
+}
+
+.btn-settings:focus-visible {
+    outline: 2px solid var(--gsis-accent);
+    outline-offset: 2px;
+}
+
+.dash-actions-menu {
+    /* JS positions this with fixed coordinates so the table's
+       scroll/overflow containers can never clip the menu. */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 8.5rem;
+    padding: 0.35rem;
+    background-color: #ffffff;
+    border: 1px solid var(--gsis-border);
+    border-radius: 0.6rem;
+    box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.15);
+}
+
+.dash-actions-menu[hidden] {
+    display: none;
+}
+
+.dash-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border: none;
+    border-radius: 0.4rem;
+    background-color: transparent;
+    color: var(--gsis-text);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dash-menu-item i {
+    width: 1rem;
+    text-align: center;
+}
+
+.dash-menu-item:hover {
+    background-color: #eef2fa;
+    color: var(--gsis-primary);
+}
+
+.dash-menu-item[data-modal-open="student-delete-modal"]:hover {
+    background-color: #fef3f2;
+    color: #b42318;
 }
 
 /* Single action button: center it in the Actions column. */
@@ -618,7 +705,6 @@
 
 /* Actions stay visible while the table scrolls sideways */
 
-
 /* ---------- Wide table: fixed column widths ---------- */
 /* .dash-container--wide {
     max-width: 1400px;
@@ -703,9 +789,9 @@
 */
 
 /* A little more room for the phone number */
-.tc-phone {
+/* .tc-phone {
     width: 9.5rem;
-}
+} */
 
 /* Any element with data-expand opens fully when clicked */
 /* [data-expand] {
@@ -736,13 +822,13 @@
 
 .dash-table--wide {
     table-layout: fixed;
-    min-width: 1180px;
+    min-width: 1050px; /* below ~1100px the table scrolls sideways */
     font-size: 0.875rem;
 }
 
 .dash-table--wide th,
 .dash-table--wide td {
-    padding: 0.95rem 0.75rem;
+    padding: 0.95rem 1rem;
 }
 
 .dash-table--wide th {
@@ -775,32 +861,63 @@
 .tc-no {
     width: 3.8rem;
 }
+.tc-name {
+    width: 10rem;
+}
 .tc-phone {
-    width: 10.3rem;
-} /* fits 15 digits on one line */
+    width: 8.75rem;
+} /* fits 12 digits on one line */
 .tc-dob {
-    width: 7.5rem;
+    width: 7rem; /* fits YYYY-MM-DD fully */
 }
 .tc-address {
-    width: 9rem;
+    width: 7rem;
 }
 .tc-year {
-    width: 8.5rem;
+    width: 7.75rem; /* fits the academic year badge fully */
 }
 .tc-class {
-    width: 7.5rem;
+    width: 9.75rem; /* fits "IGCSE O Level" fully */
 }
 .tc-password {
-    width: 8.5rem;
+    width: 8.75rem; /* 10 chars + eye icon */
 }
 .tc-actions {
-    width: 9.25rem;
+    width: 6rem;
 }
 
-/* Keep the actions tight so the remaining width goes to the Name column */
+/* Single gear column: centered with the same outer padding as the No. column.
+   Sticky to the right so it stays put while the other columns scroll. */
 .dash-table--wide th.dash-col-actions,
 .dash-table--wide td.dash-col-actions {
-    padding-right: 0.75rem;
+    width: 5.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    text-align: right; /* header text ends at the same 1.5rem as the gear */
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background-color: var(--gsis-surface);
+}
+
+.dash-table--wide thead th.dash-col-actions {
+    z-index: 3;
+    background-color: #f6f8fc;
+}
+
+.dash-table--wide tbody tr:hover td.dash-col-actions {
+    background-color: #f8faff;
+}
+
+.dash-table--wide td.dash-col-actions {
+    overflow: visible;
+}
+
+.dash-table--wide .dash-actions {
+    /* Align the gear to the right padding edge so the gap to the outer
+       border matches the No. column's left padding (1.5rem) exactly. */
+    justify-content: flex-end;
+    gap: 0;
 }
 
 /* ---- Text helpers ---- */
@@ -810,7 +927,13 @@
 }
 
 .dash-table--wide td.dash-nowrap {
-    text-overflow: ellipsis;
+    text-overflow: clip;
+}
+
+/* Fixed-value columns (Phone, DOB, Academic Year, Class): full text, no "..." */
+.dash-table--wide td.dash-no-clip {
+    overflow: visible;
+    text-overflow: clip;
 }
 
 .dash-muted {
@@ -830,7 +953,7 @@
 
 /* Password: fixed 10-character width whether hidden or shown (no "...") */
 .dash-col-password {
-    width: 8.5rem;
+    width: 8.75rem;
     white-space: nowrap;
 }
 
@@ -857,7 +980,6 @@
 }
 
 /* Actions stay visible while the table scrolls sideways */
-
 
 /* ================= Toolbar: filters + search ================= */
 .dash-toolbar {
@@ -908,7 +1030,9 @@
     font-size: 0.875rem;
     color: var(--gsis-text);
     cursor: pointer;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
 .dash-select:hover,
@@ -938,7 +1062,9 @@
     font-family: var(--font-sans);
     font-size: 0.875rem;
     color: var(--gsis-text);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
 .dash-search-btn {

@@ -72,7 +72,7 @@ class StudentController extends Controller
     private function messages(): array
     {
         return [
-            'phone.digits_between' => 'Phone must contain numbers only (7 to 15 digits).',
+            'phone.digits_between' => 'Phone must contain numbers only (7 to 12 digits).',
             'phone.unique' => 'This phone number is already used by another student.',
             'dob.before' => 'Date of birth must be in the past.',
         ];
@@ -82,7 +82,7 @@ class StudentController extends Controller
     {
         $request->validateWithBag('add_student', [
             'name' => ['required', 'string', 'max:250'],
-            'phone' => ['required', 'digits_between:7,15', 'unique:students,phone'],
+            'phone' => ['required', 'digits_between:7,12', 'unique:students,phone'],
             'password' => ['required', 'string', 'min:5', 'max:10'],
             'dob' => ['required', 'date', 'before:today'],
             'address' => ['required', 'string', 'max:50'],
@@ -112,7 +112,7 @@ class StudentController extends Controller
     {
         $request->validateWithBag('edit_student', [
             'name' => ['required', 'string', 'max:250'],
-            'phone' => ['required', 'digits_between:7,15', Rule::unique('students', 'phone')->ignore($student->id)],
+            'phone' => ['required', 'digits_between:7,12', Rule::unique('students', 'phone')->ignore($student->id)],
             'password' => ['required', 'string', 'min:5', 'max:10'],
             'dob' => ['required', 'date', 'before:today'],
             'address' => ['required', 'string', 'max:50'],

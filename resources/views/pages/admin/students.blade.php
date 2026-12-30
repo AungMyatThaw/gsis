@@ -101,7 +101,7 @@
 
             <colgroup>
                 <col class="tc-no">
-                <col>
+                <col class="tc-name">
                 <col class="tc-phone">
                 <col class="tc-dob">
                 <col class="tc-address">
@@ -157,17 +157,17 @@
                     </td>
 
                     {{-- Phone: plain text, one line, no clamp --}}
-                    <td class="dash-nowrap">{{ $student->phone }}</td>
+                    <td class="dash-nowrap dash-no-clip">{{ $student->phone }}</td>
 
                     {{-- DOB --}}
-                    <td class="dash-nowrap">{{ $student->dob?->format('Y-m-d') ?? '-' }}</td>
+                    <td class="dash-nowrap dash-no-clip">{{ $student->dob?->format('Y-m-d') ?? '-' }}</td>
 
                     {{-- Township: short, one line, "..." only if it is very long --}}
                     <td>
                         <span class="dash-truncate" data-expand>{{ $student->address }}</span>
                     </td>
 
-                    <td>
+                    <td class="dash-no-clip">
                         @if ($yearName)
                         <span class="dash-badge">{{ $yearName }}</span>
                         @else
@@ -175,7 +175,7 @@
                         @endif
                     </td>
 
-                    <td>
+                    <td class="dash-no-clip">
                         @if ($classGrade)
                         <span class="dash-badge">{{ $classGrade }}</span>
                         @else
@@ -193,28 +193,51 @@
 
                     <td class="dash-col-actions">
                         <div class="dash-actions">
-                            <x-admin.icon-btn variant="edit" modal="student-edit-modal" :action="route('admin.students.update', $student)"
-                                :fill="[
-                                            'student_id' => $student->id,
-                                            'name' => $student->name,
-                                            'phone' => $student->phone,
-                                            'password' => $student->password,
-                                            'dob' => $student->dob?->format('Y-m-d'),
-                                            'address' => $student->address,
-                                        ]" />
+                            <button type="button" class="btn-settings" aria-label="Student actions"
+                                aria-haspopup="true" aria-expanded="false"
+                                aria-controls="student-actions-{{ $student->id }}">
+                                <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                            </button>
 
-                            <x-admin.icon-btn variant="assign" modal="student-year-grade-modal" :action="route('admin.students.enrollment', $student)"
-                                :fill="[
-                                            'student_id' => $student->id,
-                                            'student_name' => $student->name,
-                                            'current_year_name' => $yearName ?? '-',
-                                            'current_year_id' => $yearId,
-                                            'current_class_name' => $classGrade ?? '-',
-                                            'current_class_id' => $classId,
-                                        ]" />
+                            <div class="dash-actions-menu" id="student-actions-{{ $student->id }}" hidden>
+                                <button type="button" class="dash-menu-item"
+                                    data-modal-open="student-edit-modal"
+                                    data-action="{{ route('admin.students.update', $student) }}"
+                                    data-fill="{{ json_encode([
+                                        'student_id' => $student->id,
+                                        'name' => $student->name,
+                                        'phone' => $student->phone,
+                                        'password' => $student->password,
+                                        'dob' => $student->dob?->format('Y-m-d'),
+                                        'address' => $student->address,
+                                    ]) }}">
+                                    <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                                    <span>Edit</span>
+                                </button>
 
-                            <x-admin.icon-btn variant="delete" modal="student-delete-modal" :action="route('admin.students.destroy', $student)"
-                                :text="$student->name" />
+                                <button type="button" class="dash-menu-item"
+                                    data-modal-open="student-year-grade-modal"
+                                    data-action="{{ route('admin.students.enrollment', $student) }}"
+                                    data-fill="{{ json_encode([
+                                        'student_id' => $student->id,
+                                        'student_name' => $student->name,
+                                        'current_year_name' => $yearName ?? '-',
+                                        'current_year_id' => $yearId,
+                                        'current_class_name' => $classGrade ?? '-',
+                                        'current_class_id' => $classId,
+                                    ]) }}">
+                                    <i class="fa-solid fa-user-pen" aria-hidden="true"></i>
+                                    <span>Assign</span>
+                                </button>
+
+                                <button type="button" class="dash-menu-item"
+                                    data-modal-open="student-delete-modal"
+                                    data-action="{{ route('admin.students.destroy', $student) }}"
+                                    data-text="{{ $student->name }}">
+                                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                                    <span>Delete</span>
+                                </button>
+                            </div>
                         </div>
                     </td>
                 </tr>

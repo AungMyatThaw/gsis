@@ -5,7 +5,7 @@
     <x-admin.field name="name" label="Student Name" id="student-add-name" bag="add_student" placeholder="e.g. John Doe"
         :maxlength="250" />
     <x-admin.field name="phone" label="Phone" id="student-add-phone" bag="add_student" placeholder="e.g. 09123456789"
-        :maxlength="15" :digits="true" />
+        :maxlength="12" :digits="true" />
 
     <div class="app-field password-field-wrapper">
         <label for="student-add-password">Password <span class="app-required" aria-hidden="true">*</span> <span class="alert-pw-text">(Minimum 6 characters!)</span></label>
@@ -48,7 +48,7 @@
     <x-admin.field name="name" label="Student Name" id="student-edit-name" bag="edit_student"
         placeholder="e.g. John Doe" :maxlength="250" />
     <x-admin.field name="phone" label="Phone" id="student-edit-phone" bag="edit_student"
-        placeholder="e.g. 09123456789" :maxlength="15" :digits="true" />
+        placeholder="e.g. 09123456789" :maxlength="12" :digits="true" />
     <div class="app-field password-field-wrapper">
         <label for="student-edit-password">Password <span class="app-required" aria-hidden="true">*</span> <span class="alert-pw-text">(Minimum 6 characters!)</span></label>
         <div class="app-password-input">
