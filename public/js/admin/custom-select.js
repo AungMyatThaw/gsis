@@ -23,6 +23,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         root.dataset.dropdownReady = "true";
 
+        // Dropdowns inside a modal stay inside its scrollable form instead of
+        // floating above the modal with fixed positioning.
+        const inModal = !!root.closest("dialog, .app-modal, .gsis-modal");
+        if (inModal) {
+            root.classList.add("gsis-dropdown--in-modal");
+        }
+
         let options = [];
         let activeIndex = -1;
         let lastSignature = "";
@@ -206,6 +213,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+            if (inModal) {
+                // CSS positions this menu absolutely inside the dropdown,
+                // so it scrolls with the modal body and is clipped by it.
+                menu.style.left = "";
+                menu.style.top = "";
+                menu.style.minWidth = "";
+                menu.style.maxWidth = "";
+                menu.style.maxHeight = "";
+                return;
+            }
+
             const rect = trigger.getBoundingClientRect();
             const gap = 8;
 
@@ -223,25 +241,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 );
             }
 
-            let top = rect.bottom + gap;
-
-            if (
-                top + menuRect.height > window.innerHeight - 8 &&
-                rect.top - menuRect.height - gap > 8
-            ) {
-                top = rect.top - menuRect.height - gap;
-            } else {
-                top = Math.max(
-                    8,
-                    Math.min(
-                        top,
-                        window.innerHeight - menuRect.height - 8,
-                    ),
-                );
-            }
+            // Always open downward, never flip above the trigger.
+            const top = rect.bottom + gap;
 
             menu.style.left = left + "px";
             menu.style.top = top + "px";
+            menu.style.maxHeight =
+                Math.max(120, window.innerHeight - top - 8) + "px";
         }
 
         function open() {
@@ -423,6 +429,7 @@ document.addEventListener("DOMContentLoaded", function () {
             root: root,
             close: close,
             position: position,
+            inModal: inModal,
         });
     }
 
@@ -436,12 +443,35 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    function repositionOpenDropdowns() {
+    // Close page-level dropdowns when the page/table scrolls (so they don't
+    // stay stuck over the nav), but let modal dropdowns scroll with the modal.
+    window.addEventListener(
+        "scroll",
+        function (event) {
+            const target = event.target;
+
+            if (target instanceof Element) {
+                if (target.closest(".gsis-dropdown-menu")) {
+                    return; // scrolling inside the options list itself
+                }
+
+                if (target.closest("dialog, .app-modal, .gsis-modal")) {
+                    return; // modal inner scroll keeps its dropdown inside form
+                }
+            }
+
+            dropdowns.forEach(function (dropdown) {
+                if (!dropdown.inModal) {
+                    dropdown.close();
+                }
+            });
+        },
+        true,
+    );
+
+    window.addEventListener("resize", function () {
         dropdowns.forEach(function (dropdown) {
             dropdown.position();
         });
-    }
-
-    window.addEventListener("scroll", repositionOpenDropdowns, true);
-    window.addEventListener("resize", repositionOpenDropdowns);
+    });
 });

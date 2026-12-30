@@ -63,6 +63,12 @@ document.querySelectorAll("[data-digits-only]").forEach(function (input) {
 
 // 4. Settings action menu (single gear opens Edit / Assign / Delete)
 (function () {
+    // Move the menus to <body> so the sticky Actions cell's stacking context
+    // and the table's overflow can never clip or cover them.
+    document.querySelectorAll(".dash-actions-menu").forEach(function (menu) {
+        document.body.appendChild(menu);
+    });
+
     function closeAllMenus() {
         document.querySelectorAll(".btn-settings").forEach(function (b) {
             b.setAttribute("aria-expanded", "false");
