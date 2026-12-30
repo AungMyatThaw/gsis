@@ -667,8 +667,8 @@
     max-width: none;
 }
 .dash-table--wide .pw-text {
-    width: 4.5rem;
-    max-width: 4.5rem;
+    width: 10ch;
+    max-width: 10ch;
 }
 
 /* Click a cut-off cell to see everything */
@@ -791,7 +791,7 @@
     width: 7.5rem;
 }
 .tc-password {
-    width: 9.25rem;
+    width: 8.5rem;
 }
 .tc-actions {
     width: 9.25rem;
@@ -828,18 +828,18 @@
     white-space: nowrap;
 }
 
-/* Password: same width whether hidden or shown */
+/* Password: fixed 10-character width whether hidden or shown (no "...") */
 .dash-col-password {
-    width: auto;
+    width: 8.5rem;
     white-space: nowrap;
 }
 
 .pw-text {
     display: inline-block;
-    width: 4.5rem;
-    max-width: 4.5rem;
+    width: 10ch;
+    max-width: 10ch;
     overflow: hidden;
-    text-overflow: ellipsis;
+    text-overflow: clip;
     white-space: nowrap;
     vertical-align: middle;
 }

@@ -60,10 +60,10 @@ document.querySelectorAll(".btn-toggle-pw").forEach(function (btn) {
 
         if (isHidden) {
             text.textContent = this.dataset.password || "";
-            icon.classList.replace("fa-eye", "fa-eye-slash");
+            icon.classList.replace("ti-eye-closed", "ti-eye");
         } else {
             text.textContent = "••••••••";
-            icon.classList.replace("fa-eye-slash", "fa-eye");
+            icon.classList.replace("ti-eye", "ti-eye-closed");
         }
     });
 });
