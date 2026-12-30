@@ -407,23 +407,26 @@ body:has(dialog[open]) {
     justify-content: center;
     gap: 0.25rem;
     padding: 0.9rem 1rem;
-    border: 2px dashed #CBD5E1;
+    border: 2px dashed #cbd5e1;
     border-radius: 0.75rem;
-    background-color: #F8FAFC;
+    background-color: #f8fafc;
     text-align: center;
     cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .app-dropzone:hover {
     border-color: var(--gsis-primary);
-    background-color: #EEF2FA;
+    background-color: #eef2fa;
 }
 
 .app-dropzone:focus-visible,
 .app-dropzone.is-dragover {
     border-color: var(--gsis-primary);
-    background-color: #EEF2FA;
+    background-color: #eef2fa;
     box-shadow: 0 0 0 3px rgba(36, 59, 130, 0.12);
     outline: none;
 }
@@ -431,7 +434,7 @@ body:has(dialog[open]) {
 .app-dropzone.is-invalid,
 .app-field input.is-invalid,
 .app-field textarea.is-invalid {
-    border-color: #DC2626 !important;
+    border-color: #dc2626 !important;
 }
 
 .app-dropzone-icon {
@@ -447,7 +450,7 @@ body:has(dialog[open]) {
 
 .app-dropzone-hint {
     font-size: 0.78rem;
-    color: #64748B;
+    color: #64748b;
 }
 
 .app-file-list {
@@ -478,8 +481,8 @@ body:has(dialog[open]) {
     opacity: 0.55;
     cursor: not-allowed;
     pointer-events: none;
-    background-color: #F1F5F9;
-    border-color: #CBD5E1;
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
 }
 
 .app-file-row {
@@ -488,10 +491,12 @@ body:has(dialog[open]) {
     gap: 0.75rem;
     padding: 0.45rem 0.75rem;
     border-radius: 0.75rem;
-    border: 1px solid #E2E8F0;
-    background-color: #FFFFFF;
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
     cursor: grab;
-    transition: border-color 0.15s ease, opacity 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        opacity 0.15s ease;
 }
 
 .app-file-row:active {
@@ -506,11 +511,11 @@ body:has(dialog[open]) {
     border-style: dashed;
     border-color: var(--gsis-primary);
     box-shadow: 0 0 0 1px var(--gsis-primary);
-    background-color: #F8FAFC;
+    background-color: #f8fafc;
 }
 
 .app-file-drag {
-    color: #94A3B8;
+    color: #94a3b8;
     font-size: 1rem;
     display: inline-flex;
     align-items: center;
@@ -522,7 +527,7 @@ body:has(dialog[open]) {
     height: 2.75rem;
     border-radius: 0.5rem;
     overflow: hidden;
-    background-color: #EEF2FA;
+    background-color: #eef2fa;
     flex-shrink: 0;
 }
 
@@ -544,7 +549,7 @@ body:has(dialog[open]) {
 .app-file-name {
     font-size: 0.875rem;
     font-weight: 600;
-    color: #1E293B;
+    color: #1e293b;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -552,7 +557,7 @@ body:has(dialog[open]) {
 
 .app-file-size {
     font-size: 0.8rem;
-    color: #64748B;
+    color: #64748b;
     white-space: nowrap;
     flex-shrink: 0;
 }
@@ -563,19 +568,21 @@ body:has(dialog[open]) {
     border-radius: 0.45rem;
     border: 0;
     background: transparent;
-    color: #64748B;
+    color: #64748b;
     font-size: 1.05rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .app-file-remove:hover {
-    background-color: #FEE2E2;
-    color: #DC2626;
+    background-color: #fee2e2;
+    color: #dc2626;
 }
 /* ---------- Job vacancy modals: fixed header/footer, scrollable body ---------- */
 #job-vacancy-add-modal,
@@ -597,7 +604,6 @@ body:has(dialog[open]) {
 #job-vacancy-edit-modal .app-modal-title {
     flex-shrink: 0;
     padding: 1.5rem 1.75rem 1rem;
-    border-bottom: 1px solid var(--gsis-border);
 }
 
 #job-vacancy-add-modal .app-modal-body,
