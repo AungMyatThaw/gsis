@@ -121,15 +121,25 @@ document.querySelectorAll("dialog.app-modal").forEach(function (dialog) {
         mouseDownTarget = null;
     });
     dialog.addEventListener("close", function () {
-        dialog.querySelectorAll(".is-invalid").forEach(function (el) {
-            el.classList.remove("is-invalid");
+        dialog.querySelectorAll(".is-invalid, .gsis-select--error").forEach(function (el) {
+            el.classList.remove("is-invalid", "gsis-select--error");
         });
-        dialog.querySelectorAll(".app-error, .invalid-feedback, .field-error").forEach(function (el) {
-            el.remove();
+        dialog.querySelectorAll("[aria-invalid]").forEach(function (el) {
+            el.removeAttribute("aria-invalid");
         });
+        dialog
+            .querySelectorAll(
+                ".app-error, .gsis-field-error, .invalid-feedback, .field-error",
+            )
+            .forEach(function (el) {
+                el.remove();
+            });
         const form = dialog.querySelector("form");
         if (form) {
             form.reset();
+            form.querySelectorAll("select").forEach(function (select) {
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+            });
         }
         dialog.querySelectorAll("[data-carousel-upload-field]").forEach(function (field) {
             if (typeof field.__resetCarouselDropzone === "function") {
@@ -467,58 +477,404 @@ document.querySelectorAll("[data-carousel-upload-field]").forEach(function (fiel
     updateCounterAndDropzone();
 });
 
-// 6. FAQ Add/Edit modal inline + notification validation (no native browser tooltip)
-["faq-add-modal", "faq-edit-modal"].forEach(function (modalId) {
+// 6. Client-side validation for FAQ, Job Vacancy, and admin dashboard add/edit modals
+function createValidationRule(name, label, options) {
+    return Object.assign(
+        {
+            name: name,
+            label: label,
+            type: "text",
+            required: true,
+        },
+        options || {},
+    );
+}
+
+function adminUserValidationRules(includeEmail, includePassword, passwordOptions) {
+    const rules = [
+        createValidationRule("name", "Name", { max: 250 }),
+    ];
+
+    if (includeEmail) {
+        rules.push(
+            createValidationRule("email", "Email", {
+                type: "email",
+                max: 255,
+            }),
+        );
+    }
+
+    rules.push(createValidationRule("phone", "Phone", { type: "phone" }));
+
+    if (includePassword) {
+        rules.push(
+            createValidationRule(
+                "password",
+                "Password",
+                Object.assign(
+                    {
+                        type: "password",
+                        min: 6,
+                        max: 100,
+                    },
+                    passwordOptions || {},
+                ),
+            ),
+        );
+    }
+
+    return rules;
+}
+
+function studentValidationRules(includeEnrollment) {
+    const rules = [
+        createValidationRule("name", "Name", { max: 250 }),
+        createValidationRule("phone", "Phone", { type: "phone" }),
+        createValidationRule("password", "Password", {
+            type: "password",
+            min: 5,
+            max: 10,
+        }),
+        createValidationRule("dob", "Date of Birth", {
+            type: "date",
+            maxDateMessage: "Date of birth must be in the past.",
+        }),
+        createValidationRule("address", "Township / Address", {
+            type: "select",
+        }),
+    ];
+
+    if (includeEnrollment) {
+        rules.push(
+            createValidationRule("academic_year_id", "Academic Year", {
+                type: "select",
+            }),
+            createValidationRule("class_id", "Class / Grade", {
+                type: "select",
+            }),
+        );
+    }
+
+    return rules;
+}
+
+function academicYearValidationRules() {
+    return [
+        createValidationRule("year_name", "Academic Year", {
+            type: "year",
+            requiredMessage: "Please enter an academic year.",
+            patternMessage: "Use the format 2026-2027.",
+        }),
+    ];
+}
+
+const MODAL_VALIDATION_RULES = {
+    "faq-add-modal": [
+        createValidationRule("question", "Question", { max: 255 }),
+        createValidationRule("answer", "Answer"),
+    ],
+    "faq-edit-modal": [
+        createValidationRule("question", "Question", { max: 255 }),
+        createValidationRule("answer", "Answer"),
+    ],
+    "job-vacancy-add-modal": [
+        createValidationRule("title", "Job Title", { max: 255 }),
+        createValidationRule("published_at", "Published Date", {
+            type: "date",
+            maxDateMessage: "Published Date cannot be in the future.",
+        }),
+        createValidationRule("description", "Description", { type: "rich" }),
+    ],
+    "job-vacancy-edit-modal": [
+        createValidationRule("title", "Job Title", { max: 255 }),
+        createValidationRule("published_at", "Published Date", {
+            type: "date",
+            maxDateMessage: "Published Date cannot be in the future.",
+        }),
+        createValidationRule("description", "Description", { type: "rich" }),
+    ],
+    "page-admin-add-modal": adminUserValidationRules(false, true),
+    "page-admin-edit-modal": adminUserValidationRules(false, false),
+    "page-admin-reset-password-modal": [
+        createValidationRule("password", "Password", {
+            type: "password",
+            min: 6,
+            max: 100,
+        }),
+    ],
+    "super-admin-add-modal": adminUserValidationRules(true, true, {
+        max: 250,
+    }),
+    "super-admin-edit-modal": adminUserValidationRules(true, false),
+    "student-add-modal": studentValidationRules(true),
+    "student-edit-modal": studentValidationRules(false),
+    "year-add-modal": academicYearValidationRules(),
+    "year-edit-modal": academicYearValidationRules(),
+};
+
+function isBlankDescriptionValue(value) {
+    return (
+        String(value ?? "")
+            .replace(/<[^>]*>/g, " ")
+            .replace(/&nbsp;|&#160;/gi, " ")
+            .replace(/\s+/g, " ")
+            .trim() === ""
+    );
+}
+
+function isValidDateValue(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        return false;
+    }
+
+    const parts = value.split("-").map(Number);
+    const date = new Date(parts[0], parts[1] - 1, parts[2]);
+
+    return (
+        date.getFullYear() === parts[0] &&
+        date.getMonth() === parts[1] - 1 &&
+        date.getDate() === parts[2]
+    );
+}
+
+function getValidationMessage(control, rule) {
+    const value = String(control.value ?? "");
+    const trimmed = value.trim();
+    const type = rule.type || "text";
+
+    if (rule.required) {
+        const isBlank =
+            type === "rich" ? isBlankDescriptionValue(value) : trimmed === "";
+
+        if (isBlank) {
+            return rule.requiredMessage || `${rule.label} is required.`;
+        }
+    }
+
+    if (type === "rich" || type === "select") {
+        return null;
+    }
+
+    if (type === "year") {
+        if (!/^\d{4}-\d{4}$/.test(value)) {
+            return (
+                rule.patternMessage || "Use the format 2026-2027."
+            );
+        }
+        return null;
+    }
+
+    if (type === "phone") {
+        if (!/^\d{7,12}$/.test(trimmed)) {
+            return (
+                rule.patternMessage ||
+                "Phone must contain numbers only (7 to 12 digits)."
+            );
+        }
+        return null;
+    }
+
+    if (type === "password") {
+        if (rule.min && value.length < rule.min) {
+            return (
+                rule.minMessage ||
+                `Password must be at least ${rule.min} characters.`
+            );
+        }
+        if (rule.max && value.length > rule.max) {
+            return (
+                rule.maxMessage ||
+                `Password must not be more than ${rule.max} characters.`
+            );
+        }
+        return null;
+    }
+
+    if (rule.max && value.length > rule.max) {
+        return (
+            rule.maxMessage ||
+            `${rule.label} must not be more than ${rule.max} characters.`
+        );
+    }
+
+    if (type === "email") {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+            return (
+                rule.patternMessage ||
+                "Please enter a valid email address."
+            );
+        }
+        return null;
+    }
+
+    if (type === "date") {
+        if (!isValidDateValue(trimmed)) {
+            return rule.patternMessage || "Please enter a valid date.";
+        }
+
+        const maxDate = control.getAttribute("max");
+        if (maxDate && trimmed > maxDate) {
+            return (
+                rule.maxDateMessage ||
+                `${rule.label} cannot be in the future.`
+            );
+        }
+        return null;
+    }
+
+    return null;
+}
+
+function clearValidationError(control) {
+    const selectField = control.closest(".gsis-field");
+    if (selectField) {
+        const trigger = selectField.querySelector(
+            "[data-dropdown-trigger]",
+        );
+        trigger?.classList.remove("gsis-select--error");
+        trigger?.removeAttribute("aria-invalid");
+        selectField
+            .querySelectorAll(".gsis-field-error")
+            .forEach(function (el) {
+                el.remove();
+            });
+        return;
+    }
+
+    control
+        .closest(".job-description-editor")
+        ?.classList.remove("is-invalid");
+    control.classList.remove("is-invalid");
+    control.removeAttribute("aria-invalid");
+
+    control
+        .closest(".app-field")
+        ?.querySelectorAll(".app-error")
+        .forEach(function (el) {
+            el.remove();
+        });
+}
+
+function setValidationError(control, message) {
+    const selectField = control.closest(".gsis-field");
+    if (selectField) {
+        const trigger = selectField.querySelector(
+            "[data-dropdown-trigger]",
+        );
+        trigger?.classList.add("gsis-select--error");
+        trigger?.setAttribute("aria-invalid", "true");
+
+        let errorEl = selectField.querySelector(".gsis-field-error");
+        if (!errorEl) {
+            errorEl = document.createElement("p");
+            errorEl.className = "gsis-field-error";
+            selectField.appendChild(errorEl);
+        }
+        errorEl.textContent = message;
+        return;
+    }
+
+    control.classList.add("is-invalid");
+    control.setAttribute("aria-invalid", "true");
+
+    const descriptionEditor = control.closest(".job-description-editor");
+    if (descriptionEditor) {
+        descriptionEditor.classList.add("is-invalid");
+    }
+
+    const field = control.closest(".app-field");
+    if (!field) {
+        return;
+    }
+
+    let errorEl = field.querySelector(".app-error");
+    if (!errorEl) {
+        errorEl = document.createElement("p");
+        errorEl.className = "app-error";
+        field.appendChild(errorEl);
+    }
+    errorEl.textContent = message;
+}
+
+function focusInvalidControl(control) {
+    const selectField = control.closest(".gsis-field");
+    if (selectField) {
+        const trigger = selectField.querySelector(
+            "[data-dropdown-trigger]",
+        );
+        if (trigger) {
+            trigger.focus();
+            return;
+        }
+    }
+
+    const descriptionEditor = control.closest(".job-description-editor");
+    if (descriptionEditor) {
+        const editable = descriptionEditor.querySelector(".ql-editor");
+        if (editable) {
+            editable.focus();
+            return;
+        }
+    }
+
+    control.focus();
+}
+
+Object.keys(MODAL_VALIDATION_RULES).forEach(function (modalId) {
     const dialog = document.getElementById(modalId);
     const form = dialog?.querySelector("form");
-    if (!dialog || !form) return;
+    if (!dialog || !form) {
+        return;
+    }
 
-    const questionInput = form.querySelector('input[name="question"]');
-    const answerInput = form.querySelector('textarea[name="answer"]');
+    const rules = MODAL_VALIDATION_RULES[modalId];
 
-    function setFaqError(control, message) {
-        if (!control) return;
-        control.classList.add("is-invalid");
-        const field = control.closest(".app-field");
-        if (!field) return;
-        let errEl = field.querySelector(".app-error");
-        if (!errEl) {
-            errEl = document.createElement("p");
-            errEl.className = "app-error";
-            field.appendChild(errEl);
+    rules.forEach(function (rule) {
+        const control = form.querySelector(
+            '[name="' + rule.name + '"]',
+        );
+        if (!control) {
+            return;
         }
-        errEl.textContent = message;
-    }
 
-    function clearFaqError(control) {
-        if (!control) return;
-        control.classList.remove("is-invalid");
-        control.closest(".app-field")?.querySelector(".app-error")?.remove();
-    }
-
-    questionInput?.addEventListener("input", () => clearFaqError(questionInput));
-    answerInput?.addEventListener("input", () => clearFaqError(answerInput));
+        const clear = function () {
+            clearValidationError(control);
+        };
+        control.addEventListener("input", clear);
+        control.addEventListener("change", clear);
+    });
 
     form.addEventListener("submit", function (event) {
-        clearFaqError(questionInput);
-        clearFaqError(answerInput);
-
         let firstInvalid = null;
 
-        if (questionInput && !questionInput.value.trim()) {
-            setFaqError(questionInput, "Question is required.");
-            firstInvalid = firstInvalid || questionInput;
-        }
+        rules.forEach(function (rule) {
+            const control = form.querySelector(
+                '[name="' + rule.name + '"]',
+            );
+            if (!control) {
+                return;
+            }
 
-        if (answerInput && !answerInput.value.trim()) {
-            setFaqError(answerInput, "Answer is required.");
-            firstInvalid = firstInvalid || answerInput;
-        }
+            clearValidationError(control);
+            const message = getValidationMessage(control, rule);
+
+            if (!message) {
+                return;
+            }
+
+            setValidationError(control, message);
+            if (!firstInvalid) {
+                firstInvalid = control;
+            }
+        });
 
         if (firstInvalid) {
             event.preventDefault();
-            window.showGsisAlert?.("error", "Please fill in all required inputs.");
-            firstInvalid.focus();
+            window.showGsisAlert?.(
+                "error",
+                "Please fix the highlighted fields before submitting.",
+            );
+            focusInvalidControl(firstInvalid);
         }
     });
 });

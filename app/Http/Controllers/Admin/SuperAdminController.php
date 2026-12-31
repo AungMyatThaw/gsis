@@ -10,9 +10,8 @@ use Illuminate\Validation\Rule;
 
 class SuperAdminController extends Controller
 {
-
     /**
-     * Auth 
+     * Auth
      */
     // private function authorizeSuperAdmin(): void
     // {
@@ -36,7 +35,7 @@ class SuperAdminController extends Controller
         return [
             'email.required' => 'Email is required for super admins because password reset uses email.',
             'email.unique' => 'This email is already used by another account.',
-            'phone.digits_between' => 'Phone must contain numbers only (7 to 15 digits).',
+            'phone.digits_between' => 'Phone must contain numbers only (7 to 12 digits).',
             'phone.unique' => 'This phone number is already used by another account.',
         ];
     }
@@ -59,7 +58,7 @@ class SuperAdminController extends Controller
         $request->validateWithBag('add_super_admin', [
             'name' => ['required', 'string', 'max:250'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'phone' => ['required', 'digits_between:7,15', 'unique:users,phone'],
+            'phone' => ['required', 'digits_between:7,12', 'unique:users,phone'],
             'password' => ['required', 'string', 'min:6', 'max:250'],
         ], $this->messages());
 
@@ -109,7 +108,7 @@ class SuperAdminController extends Controller
             ],
             'phone' => [
                 'required',
-                'digits_between:7,15',
+                'digits_between:7,12',
                 Rule::unique('users', 'phone')->ignore($superAdmin->id),
             ],
         ], $this->messages());

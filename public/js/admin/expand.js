@@ -58,6 +58,9 @@ document.addEventListener("tablesorted", syncAllTruncateTooltips);
 document.querySelectorAll("[data-digits-only]").forEach(function (input) {
     input.addEventListener("input", function () {
         input.value = input.value.replace(/\D/g, "");
+        if (input.maxLength > 0) {
+            input.value = input.value.slice(0, input.maxLength);
+        }
     });
 });
 

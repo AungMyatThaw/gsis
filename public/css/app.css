@@ -28184,6 +28184,9 @@
   .overflow-x-auto {
     overflow-x: auto;
   }
+  .rounded {
+    border-radius: 0.25rem;
+  }
   .rounded-box {
     border-radius: var(--radius-box);
   }
@@ -29373,7 +29376,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
-  padding-right: 0.25rem;
+  padding-inline: 16px;
 }
 .gsis-modal-header {
   display: flex;
@@ -29437,11 +29440,12 @@ body {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .btn-gsis-modal-cancel, .btn-modal-cancel {
-  background-color: var(--gsis-bg);
-  color: var(--gsis-text-muted);
+  background-color: transparent;
+  border: 1.5px solid var(--gsis-primary);
+  color: var(--gsis-primary);
 }
 .btn-gsis-modal-cancel:hover, .btn-modal-cancel:hover {
-  background-color: var(--gsis-border);
+  background-color: #eef2fa;
 }
 .btn-gsis-modal-save, .btn-modal-save {
   background-color: var(--gsis-primary);
@@ -29451,11 +29455,11 @@ body {
   background-color: var(--gsis-primary-hover);
 }
 .btn-gsis-modal-danger, .btn-modal-danger {
-  background-color: #DC2626;
+  background-color: var(--gsis-primary);
   color: #FFFFFF;
 }
 .btn-gsis-modal-danger:hover, .btn-modal-danger:hover {
-  background-color: #B91C1C;
+  background-color: var(--gsis-primary-hover);
 }
 .gsis-card-shadow {
   box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;

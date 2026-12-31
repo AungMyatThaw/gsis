@@ -23,16 +23,64 @@ document.addEventListener("DOMContentLoaded", function () {
 
         root.dataset.dropdownReady = "true";
 
-        // Dropdowns inside a modal stay inside its scrollable form instead of
-        // floating above the modal with fixed positioning.
-        const inModal = !!root.closest("dialog, .app-modal, .gsis-modal");
-        if (inModal) {
-            root.classList.add("gsis-dropdown--in-modal");
-        }
+        const modal = root.closest("dialog, .app-modal, .gsis-modal");
+        const inModal = !!modal;
 
         let options = [];
         let activeIndex = -1;
         let lastSignature = "";
+        let lockedScrollArea = null;
+        let previousOverflowY = "";
+        let previousPaddingRight = "";
+
+        function modalScrollArea() {
+            if (!inModal) {
+                return null;
+            }
+
+            return (
+                root.closest(".gsis-modal-body") ||
+                root.closest(".app-modal-body") ||
+                root.closest(".gsis-modal-box, .app-modal-box") ||
+                modal
+            );
+        }
+
+        function lockModalScroll() {
+            const area = modalScrollArea();
+            if (!area || lockedScrollArea === area) {
+                return;
+            }
+
+            unlockModalScroll();
+            lockedScrollArea = area;
+            previousOverflowY = area.style.overflowY;
+            previousPaddingRight = area.style.paddingRight;
+
+            // Keep content from shifting when the scrollbar disappears.
+            const scrollbarWidth = area.offsetWidth - area.clientWidth;
+            if (scrollbarWidth > 0) {
+                const currentPadding =
+                    parseFloat(window.getComputedStyle(area).paddingRight) || 0;
+                area.style.paddingRight =
+                    currentPadding + scrollbarWidth + "px";
+            }
+
+            area.classList.add("gsis-dropdown-scroll-locked");
+        }
+
+        function unlockModalScroll() {
+            if (!lockedScrollArea) {
+                return;
+            }
+
+            lockedScrollArea.classList.remove("gsis-dropdown-scroll-locked");
+            lockedScrollArea.style.overflowY = previousOverflowY;
+            lockedScrollArea.style.paddingRight = previousPaddingRight;
+            lockedScrollArea = null;
+            previousOverflowY = "";
+            previousPaddingRight = "";
+        }
 
         function nativeOptions() {
             return Array.from(select.options);
@@ -213,31 +261,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            if (inModal) {
-                // CSS positions this menu absolutely inside the dropdown,
-                // so it scrolls with the modal body and is clipped by it.
-                menu.style.left = "";
-                menu.style.top = "";
-                menu.style.minWidth = "";
-                menu.style.maxWidth = "";
-
-                // Keep the menu inside the visible modal body and let its
-                // options scroll internally instead of scrolling the form.
-                const scrollArea =
-                    root.closest(".gsis-modal-body") || root.closest("dialog");
-                if (scrollArea) {
-                    const triggerRect = trigger.getBoundingClientRect();
-                    const areaRect = scrollArea.getBoundingClientRect();
-                    // Keep enough room for at least ~4 options (plus search).
-                    const available = Math.max(
-                        210,
-                        areaRect.bottom - triggerRect.bottom - 8,
-                    );
-                    menu.style.maxHeight = available + "px";
-                }
-                return;
-            }
-
             const rect = trigger.getBoundingClientRect();
             const gap = 8;
 
@@ -285,6 +308,10 @@ document.addEventListener("DOMContentLoaded", function () {
             root.classList.add("is-open");
             trigger.setAttribute("aria-expanded", "true");
 
+            // Hide the modal form scrollbar while the dropdown is open so only
+            // the dropdown list can scroll, then restore it on close.
+            lockModalScroll();
+
             applySearch();
             position();
 
@@ -304,6 +331,7 @@ document.addEventListener("DOMContentLoaded", function () {
             root.classList.remove("is-open");
             trigger.setAttribute("aria-expanded", "false");
             optionsEl.removeAttribute("aria-activedescendant");
+            unlockModalScroll();
 
             options.forEach(function (item) {
                 item.classList.remove("is-active");
@@ -438,6 +466,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         select.addEventListener("change", syncFromSelect);
 
+        if (modal) {
+            modal.addEventListener("close", function () {
+                close(false);
+            });
+        }
+
         syncFromSelect();
         dropdowns.push({
             root: root,
@@ -458,7 +492,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Close page-level dropdowns when the page/table scrolls (so they don't
-    // stay stuck over the nav), but let modal dropdowns scroll with the modal.
+    // stay stuck over the nav), but keep modal dropdowns aligned to their trigger.
     window.addEventListener(
         "scroll",
         function (event) {
@@ -470,8 +504,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 if (target.closest("dialog, .app-modal, .gsis-modal")) {
-                    // Modal inner scroll keeps its dropdown inside the form;
-                    // just re-fit its height to the visible modal body.
                     dropdowns.forEach(function (dropdown) {
                         if (dropdown.inModal) {
                             dropdown.position();

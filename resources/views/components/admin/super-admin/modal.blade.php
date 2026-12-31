@@ -1,6 +1,7 @@
 {{-- Add Super Admin --}}
 <x-admin.form-modal id="super-admin-add-modal" title="Add Super Admin" :action="route('admin.super-admins.store')" :open="$errors->hasBag('add_super_admin')">
-    <x-admin.admin-user.fields prefix="super-admin-add" bag="add_super_admin" :includeEmail="true" />
+    <x-admin.admin-user.fields prefix="super-admin-add" bag="add_super_admin" :includeEmail="true"
+        password-label="(6 to 250 characters)" :password-maxlength="250" />
 </x-admin.form-modal>
 
 {{-- Edit Super Admin — no password field --}}

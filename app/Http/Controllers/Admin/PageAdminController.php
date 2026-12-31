@@ -24,7 +24,7 @@ class PageAdminController extends Controller
     private function messages(): array
     {
         return [
-            'phone.digits_between' => 'Phone must contain numbers only (7 to 15 digits).',
+            'phone.digits_between' => 'Phone must contain numbers only (7 to 12 digits).',
             'phone.unique' => 'This phone number is already used by another account.',
         ];
     }
@@ -45,7 +45,7 @@ class PageAdminController extends Controller
         $request->validateWithBag('add_page_admin', [
             'name' => ['required', 'string', 'max:250'],
             // 'email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
-            'phone' => ['required', 'digits_between:7,15', 'unique:users,phone'],
+            'phone' => ['required', 'digits_between:7,12', 'unique:users,phone'],
             'password' => ['required', 'string', 'min:6', 'max:100'],
         ], $this->messages());
 
@@ -95,7 +95,7 @@ class PageAdminController extends Controller
             // ],
             'phone' => [
                 'required',
-                'digits_between:7,15',
+                'digits_between:7,12',
                 Rule::unique('users', 'phone')->ignore($pageAdmin->id),
             ],
             // 'password' => ['required', 'string', 'min:6', 'max:100'],
@@ -116,11 +116,10 @@ class PageAdminController extends Controller
     /**
      * Reset Password for page admin
      */
-
     public function resetPassword(Request $request, User $pageAdmin)
     {
         $request->validateWithBag('reset_page_admin', [
-            'user_id'  => ['required', 'exists:users,id'],
+            'user_id' => ['required', 'exists:users,id'],
             'password' => ['required', 'string', 'min:6', 'max:100'],
         ]);
 

@@ -5,7 +5,7 @@
     <x-admin.field name="name" label="Student Name" id="student-add-name" bag="add_student" placeholder="e.g. John Doe"
         :maxlength="250" />
     <x-admin.field name="phone" label="Phone" id="student-add-phone" bag="add_student" placeholder="e.g. 09123456789"
-        :maxlength="12" :digits="true" />
+        :maxlength="12" :digits="true" hint="(Maximum 12 digits number)" />
 
     <div class="app-field password-field-wrapper">
         <label for="student-add-password">Password <span class="app-required" aria-hidden="true">*</span> <span
@@ -24,16 +24,18 @@
         @enderror
     </div>
 
-    <x-admin.field name="dob" label="Date of Birth" type="date" id="student-add-dob" bag="add_student"
-        :max="today()->subDay()->format('Y-m-d')" />
-    {{-- <x-admin.field name="address" label="Address" id="student-add-address" bag="add_student"
-        placeholder="e.g. 123 Street, City" :maxlength="500" /> --}}
-    <x-select name="address" id="student-add-address" label="Township / Address" placeholder="Select township"
-        :options="$townships" bag="add_student" searchable required>
-        @if ($errors->hasBag('add_student') && old('address') && !$townships->contains(old('address')))
-            <option value="{{ old('address') }}" selected>{{ old('address') }}</option>
-        @endif
-    </x-select>
+    <div class="student-form-row">
+        <x-admin.field name="dob" label="Date of Birth" type="date" id="student-add-dob" bag="add_student"
+            :max="today()->subDay()->format('Y-m-d')" />
+        {{-- <x-admin.field name="address" label="Address" id="student-add-address" bag="add_student"
+            placeholder="e.g. 123 Street, City" :maxlength="500" /> --}}
+        <x-select name="address" id="student-add-address" label="Township / Address" placeholder="Select township"
+            :options="$townships" bag="add_student" searchable required>
+            @if ($errors->hasBag('add_student') && old('address') && !$townships->contains(old('address')))
+                <option value="{{ old('address') }}" selected>{{ old('address') }}</option>
+            @endif
+        </x-select>
+    </div>
 
     <div class="student-form-row">
         <x-select name="academic_year_id" id="student-add-year" label="Academic Year" placeholder="Select year"
@@ -51,7 +53,7 @@
     <x-admin.field name="name" label="Student Name" id="student-edit-name" bag="edit_student"
         placeholder="e.g. John Doe" :maxlength="250" />
     <x-admin.field name="phone" label="Phone" id="student-edit-phone" bag="edit_student"
-        placeholder="e.g. 09123456789" :maxlength="12" :digits="true" />
+        placeholder="e.g. 09123456789" :maxlength="12" :digits="true" hint="(Maximum 12 digits number)" />
     <div class="app-field password-field-wrapper">
         <label for="student-edit-password">Password <span class="app-required" aria-hidden="true">*</span> <span
                 class="alert-pw-text">(5 to 10 characters)</span></label>
@@ -68,16 +70,18 @@
             <p class="app-error">{{ $message }}</p>
         @enderror
     </div>
-    <x-admin.field name="dob" label="Date of Birth" type="date" id="student-edit-dob" bag="edit_student"
-        :max="today()->subDay()->format('Y-m-d')" />
-    {{-- <x-admin.field name="address" label="Address" id="student-edit-address" bag="edit_student" placeholder="e.g. Insein"
-        :maxlength="500" /> --}}
-    <x-select name="address" id="student-edit-address" label="Township / Address" placeholder="Select township"
-        :options="$townships" bag="edit_student" searchable required>
-        @if ($errors->hasBag('edit_student') && old('address') && !$townships->contains(old('address')))
-            <option value="{{ old('address') }}" selected>{{ old('address') }}</option>
-        @endif
-    </x-select>
+    <div class="student-form-row">
+        <x-admin.field name="dob" label="Date of Birth" type="date" id="student-edit-dob" bag="edit_student"
+            :max="today()->subDay()->format('Y-m-d')" />
+        {{-- <x-admin.field name="address" label="Address" id="student-edit-address" bag="edit_student" placeholder="e.g. Insein"
+            :maxlength="500" /> --}}
+        <x-select name="address" id="student-edit-address" label="Township / Address" placeholder="Select township"
+            :options="$townships" bag="edit_student" searchable required>
+            @if ($errors->hasBag('edit_student') && old('address') && !$townships->contains(old('address')))
+                <option value="{{ old('address') }}" selected>{{ old('address') }}</option>
+            @endif
+        </x-select>
+    </div>
 
 </x-admin.form-modal>
 

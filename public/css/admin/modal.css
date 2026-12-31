@@ -100,34 +100,34 @@ body:has(dialog[open]) {
 
 .btn-modal-cancel {
     background: transparent;
-    border: 1.5px solid var(--gsis-border);
-    color: var(--gsis-text);
+    border: 1.5px solid var(--gsis-primary);
+    color: var(--gsis-primary);
 }
 
 .btn-modal-cancel:hover {
-    background-color: var(--gsis-bg);
+    background-color: #eef2fa;
 }
 
 .btn-modal-save {
-    background-color: var(--gsis-accent);
-    border: 1.5px solid var(--gsis-accent);
+    background-color: var(--gsis-primary);
+    border: 1.5px solid var(--gsis-primary);
     color: #ffffff;
 }
 
 .btn-modal-save:hover {
-    background-color: var(--gsis-accent-hover);
-    border-color: var(--gsis-accent-hover);
+    background-color: var(--gsis-primary-hover);
+    border-color: var(--gsis-primary-hover);
 }
 
 .btn-modal-danger {
-    background-color: #b42318;
-    border: 1.5px solid #b42318;
+    background-color: var(--gsis-primary);
+    border: 1.5px solid var(--gsis-primary);
     color: #ffffff;
 }
 
 .btn-modal-danger:hover {
-    background-color: #8e1b12;
-    border-color: #8e1b12;
+    background-color: var(--gsis-primary-hover);
+    border-color: var(--gsis-primary-hover);
 }
 
 /* ---------- Notice modal: X close button ---------- */
@@ -646,6 +646,14 @@ body:has(dialog[open]) {
 .job-description-editor:focus-within {
     outline: 2px solid var(--gsis-accent);
     outline-offset: 1px;
+}
+
+.job-description-editor.is-invalid {
+    border-color: #dc2626;
+}
+
+.job-description-editor.is-invalid:focus-within {
+    outline-color: #dc2626;
 }
 
 .job-description-editor .ql-toolbar.ql-snow {

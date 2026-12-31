@@ -1,4 +1,12 @@
-@props(['title' => null, 'subtitle' => null, 'wide' => false, 'tableClass' => ''])
+@props([
+    'title' => null,
+    'subtitle' => null,
+    'wide' => false,
+    'tableClass' => '',
+    'isEmpty' => false,
+    'emptyTitle' => null,
+    'emptyText' => null,
+])
 
 @php
 $hasHeaderText = (bool) ($title || $subtitle || isset($info));
@@ -43,21 +51,35 @@ $hasHeaderText = (bool) ($title || $subtitle || isset($info));
         @endisset
     </header>
 
+    @if (! $isEmpty)
     @isset($toolbar)
     <div class="dash-toolbar">{{ $toolbar }}</div>
     @endisset
-    @elseif (isset($toolbar) || isset($actions))
-    <div class="dash-toolbar-row {{ ! isset($toolbar) ? 'dash-toolbar-row--end' : '' }}">
+    @endif
+    @else
+    @if (isset($actions) || (! $isEmpty && isset($toolbar)))
+    <div class="dash-toolbar-row {{ $isEmpty || ! isset($toolbar) ? 'dash-toolbar-row--end' : '' }}">
+        @if (! $isEmpty)
         @isset($toolbar)
         <div class="dash-toolbar dash-toolbar--inline">{{ $toolbar }}</div>
         @endisset
+        @endif
 
         @isset($actions)
         <div class="dash-card-actions">{{ $actions }}</div>
         @endisset
     </div>
     @endif
+    @endif
 
+    @if ($isEmpty)
+    <div class="dash-empty-state">
+        @if ($emptyTitle)
+        <h2>{{ $emptyTitle }}</h2>
+        @endif
+        <p>{{ $emptyText ?? 'No records yet.' }}</p>
+    </div>
+    @else
     <section class="dash-card">
         <div class="dash-table-wrap">
             <table class="dash-table {{ $wide ? 'dash-table--wide' : '' }} {{ $tableClass }}">
@@ -71,4 +93,5 @@ $hasHeaderText = (bool) ($title || $subtitle || isset($info));
         </div>
         @endisset
     </section>
+    @endif
 </div>

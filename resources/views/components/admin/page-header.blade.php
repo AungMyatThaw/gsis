@@ -1,9 +1,14 @@
-@props(['title', 'second_title' => null, 'subtitle' => null, 'items' => null])
+@props(['title', 'second_title' => null, 'titleUrl' => null, 'subtitle' => null, 'items' => null])
 
 @php
     $breadcrumbItems =
         $items ??
-        array_values(array_filter([['label' => $title], $second_title !== null ? ['label' => $second_title] : null]));
+        array_values(
+            array_filter([
+                array_filter(['label' => $title, 'url' => $titleUrl], fn ($value) => $value !== null),
+                $second_title !== null ? ['label' => $second_title] : null,
+            ]),
+        );
 @endphp
 
 <header class="dash-header">

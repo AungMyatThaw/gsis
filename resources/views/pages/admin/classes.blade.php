@@ -26,7 +26,8 @@
             <div class="dash-grid dash-grid--single">
 
                 {{-- Academic years --}}
-                <x-admin.table-card table-class="years-table">
+                <x-admin.table-card table-class="years-table" :isEmpty="$academicYears->isEmpty()"
+                    empty-title="No academic years yet" empty-text='Click "Add Academic Year" to create one.'>
                     <x-slot:actions>
                         <button type="button" class="btn-dash-add" data-modal-open="year-add-modal">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
@@ -72,7 +73,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($academicYears as $year)
+                        @foreach ($academicYears as $year)
                             <tr data-row data-search="{{ strtolower($year->year_name) }}">
                                 <td class="dash-col-no" data-row-no>{{ $loop->iteration }}</td>
                                 <td class="dash-strong">{{ $year->year_name }}</td>
@@ -91,12 +92,7 @@
                                     </div>
                                 </td>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="dash-empty">No academic years yet. Click "Add Year" to create one.
-                                </td>
-                            </tr>
-                        @endforelse
+                        @endforeach
                         <tr data-filter-empty hidden>
                             <td colspan="5" class="dash-empty">No academic years match your search.</td>
                         </tr>

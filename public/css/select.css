@@ -7,7 +7,7 @@
     --gsis-select-radius: 0.75rem;
     --gsis-select-border: var(--gsis-border, #e5e7eb);
     --gsis-select-bg: #ffffff;
-    --gsis-select-ring: rgba(232, 93, 69, 0.18);
+    --gsis-select-ring: rgba(36, 59, 130, 0.14);
     --gsis-select-chevron: #64748b;
 }
 
@@ -310,16 +310,10 @@
     display: none;
 }
 
-/* Dropdowns inside modals: absolute inside the modal form, always opening
-   downward, with their own inner scroll (not the modal form scroll). */
-.gsis-dropdown--in-modal .gsis-dropdown-menu {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    left: 0;
-    z-index: 50;
-    width: 100%;
-    min-width: 100%;
-    max-width: 100%;
+/* Hide the modal form scrollbar while a dropdown is open so only the
+   dropdown list scrolls. Restored when the dropdown closes. */
+.gsis-dropdown-scroll-locked {
+    overflow-y: hidden !important;
 }
 
 .gsis-dropdown-menu:focus {
@@ -370,7 +364,7 @@
 
 .gsis-dropdown-search-input:focus {
     outline: none;
-    border-color: var(--gsis-accent);
+    border-color: var(--gsis-primary);
     background-color: #ffffff;
     box-shadow: 0 0 0 3px var(--gsis-select-ring);
 }

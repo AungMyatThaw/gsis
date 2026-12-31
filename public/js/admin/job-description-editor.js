@@ -40,20 +40,27 @@ document.addEventListener("DOMContentLoaded", function () {
                 quill.setContents(delta, "silent");
             }
 
-            function syncHiddenInput() {
+            function syncHiddenInput(shouldNotify) {
                 if (quill.getText().trim() === "") {
                     hiddenInput.value = "";
-                    return;
+                } else {
+                    hiddenInput.value = quill.getSemanticHTML();
                 }
 
-                hiddenInput.value = quill.getSemanticHTML();
+                if (shouldNotify) {
+                    hiddenInput.dispatchEvent(
+                        new Event("input", { bubbles: true }),
+                    );
+                }
             }
 
             // Fill editor from old input or existing value.
             setEditorHtml(hiddenInput.value);
             syncHiddenInput();
 
-            quill.on("text-change", syncHiddenInput);
+            quill.on("text-change", function () {
+                syncHiddenInput(true);
+            });
 
             // modal.js notifies us when the Edit modal fills the hidden input.
             hiddenInput.addEventListener("description:fill", function () {

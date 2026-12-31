@@ -12,12 +12,8 @@
     <section class="dash-page gsis-bg-gradient">
         <div class="dash-container">
 
-            <a href="{{ route('admin.students.index') }}" class="assign-back">
-                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                <span>Back to Students</span>
-            </a>
-
             <x-admin.page-header title="Students" second_title="Assign Classes"
+                :titleUrl="route('admin.students.index')"
                 subtitle="Filter the students you want to move, choose their new academic year and class, then confirm.">
                 <x-slot:info>
                     <h2 style="color:red;">သတိပြုရန်**</h2>

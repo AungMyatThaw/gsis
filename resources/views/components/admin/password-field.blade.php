@@ -1,6 +1,6 @@
 @props([
     'name' => 'password',
-    'label' => '(5 to 10 characters)',
+    'label' => '(6 to 100 characters)',
     'id',
     'bag',
     'maxlength' => 100,

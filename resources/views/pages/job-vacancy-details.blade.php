@@ -16,11 +16,6 @@
     <main class="gsis-job-vacancies-page gsis-bg-gradient">
         <div class="job-vacancies-container">
 
-            <a href="{{ $listUrl }}" class="job-vacancy-back-link">
-                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                <span>Back to Job Vacancies</span>
-            </a>
-
             <header class="job-vacancies-header job-vacancy-details-header">
                 <x-breadcrumb class="job-vacancies-breadcrumb" :items="[
                     ['label' => 'Home', 'url' => $homeUrl],

@@ -347,7 +347,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
-    padding-right: 0.25rem;
+    padding-inline: 16px;
 }
 
 .gsis-modal-header {
@@ -428,13 +428,14 @@ body {
 
 .btn-gsis-modal-cancel,
 .btn-modal-cancel {
-    background-color: var(--gsis-bg);
-    color: var(--gsis-text-muted);
+    background-color: transparent;
+    border: 1.5px solid var(--gsis-primary);
+    color: var(--gsis-primary);
 }
 
 .btn-gsis-modal-cancel:hover,
 .btn-modal-cancel:hover {
-    background-color: var(--gsis-border);
+    background-color: #eef2fa;
 }
 
 .btn-gsis-modal-save,
@@ -450,13 +451,13 @@ body {
 
 .btn-gsis-modal-danger,
 .btn-modal-danger {
-    background-color: #DC2626;
+    background-color: var(--gsis-primary);
     color: #FFFFFF;
 }
 
 .btn-gsis-modal-danger:hover,
 .btn-modal-danger:hover {
-    background-color: #B91C1C;
+    background-color: var(--gsis-primary-hover);
 }
 
 /* ================================
